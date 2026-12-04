@@ -7,6 +7,8 @@ two fonts, the same stylesheet and the same runtime.
 from pathlib import Path
 from html import escape
 
+import markdown  # pip install markdown (only needed to build the PRD page)
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://novra-finance.vercel.app"
 FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap"
@@ -74,5 +76,16 @@ for slug, script, title, desc in APP_PAGES:
 
 page("index.html", "Novra · All versions", "Every version of the Novra prototype, plus its design system.", "/",
      (ROOT / "src/hub.html").read_text(), CORE + ["/assets/pages/hub.js"])
+# PRD page: src/prd.md rendered with a table of contents
+md = markdown.Markdown(extensions=["tables", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2"}})
+prd_html = md.convert((ROOT / "src/prd.md").read_text())
+prd_toc = "".join(
+    f'<a class="toc-link" href="#{t["id"]}">{escape(t["name"])}</a>'
+    for top in md.toc_tokens for t in (top["children"] or [top])
+)
+prd_body = (ROOT / "src/prd.html").read_text().replace("{{toc}}", prd_toc).replace("{{content}}", prd_html)
+page("prd/index.html", "Product requirements · Novra", "Novra product requirements (v1): scope, global requirements and each product.", "/prd",
+     prd_body, CORE + ["/assets/pages/doc.js"])
+
 page("design-system/index.html", "Design system · Novra", "Fonts, tokens and components behind every Novra page.", "/design-system",
      (ROOT / "src/design-system.html").read_text(), CORE + ["/assets/pages/design-system.js"])

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product requirements · Novra</title>
+<meta name="description" content="Novra product requirements (v1): scope, global requirements and each product.">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/novra/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Product requirements · Novra">
+<meta property="og:description" content="Novra product requirements (v1): scope, global requirements and each product.">
+<meta property="og:url" content="https://novra-finance.vercel.app/prd">
+<meta property="og:image" content="https://novra-finance.vercel.app/novra/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('novra.theme')||'"system"');if(p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()</script>
+</head>
+<body>
+<nav class="nav scrolled" aria-label="Documentation">
+  <div class="nav-left">
+    <a class="brand" href="/" aria-label="All versions" data-brand></a>
+    <div class="nav-tabs"><a class="nav-tab" href="/">Versions</a><a class="nav-tab active" href="/prd" aria-current="page">PRD</a><a class="nav-tab" href="/design-system">Design system</a></div>
+  </div>
+  <div class="nav-center"></div>
+  <div class="nav-right"><a class="btn btn-primary btn-pill" href="/v4/">Open v4</a></div>
+</nav>
+
+<main class="page doc">
+  <aside class="doc-toc" aria-label="Contents">
+    <div class="t-label-sm n2">Contents</div>
+    <nav class="col mt-8"><a class="toc-link" href="#1-goal-and-scope">1. Goal and scope</a><a class="toc-link" href="#2-global-requirements">2. Global requirements</a><a class="toc-link" href="#3-onboarding-and-funding">3. Onboarding and funding</a><a class="toc-link" href="#4-stocks-ondo-us-stocks-perps-spot">4. Stocks (Ondo: US stocks, perps + spot)</a><a class="toc-link" href="#5-trade-hyperliquid-crypto-commodities-fx">5. Trade (Hyperliquid: crypto, commodities, FX)</a><a class="toc-link" href="#6-invest-midas">6. Invest (Midas)</a><a class="toc-link" href="#7-earn-pendle-pt">7. Earn (Pendle PT)</a><a class="toc-link" href="#8-portfolio-portfolio">8. Portfolio (/portfolio)</a><a class="toc-link" href="#9-settings">9. Settings</a><a class="toc-link" href="#10-notifications-v1">10. Notifications (v1)</a><a class="toc-link" href="#11-analytics-events-minimum">11. Analytics events (minimum)</a></nav>
+  </aside>
+  <article class="prose">
+    <h1 id="novra-product-requirements-v1">Novra — Product Requirements (v1)</h1>
+<h2 id="1-goal-and-scope">1. Goal and scope</h2>
+<p>Novra is a non-custodial <strong>website</strong> where users trade, invest and earn from a single wallet. There is no native mobile app in v1: the same site serves desktop and mobile browsers.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>What the user does</th>
+<th>Venue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stocks</strong></td>
+<td>trade US stocks, ETFs and indices as perps or spot (tokenized)</td>
+<td>Ondo</td>
+</tr>
+<tr>
+<td><strong>Trade</strong></td>
+<td>trade crypto, commodity and FX perps</td>
+<td>Hyperliquid</td>
+</tr>
+<tr>
+<td><strong>Invest</strong></td>
+<td>buy tokenized T-bill and yield funds</td>
+<td>Midas</td>
+</tr>
+<tr>
+<td><strong>Earn</strong></td>
+<td>lock a fixed APY on stablecoins</td>
+<td>Pendle PT</td>
+</tr>
+<tr>
+<td><strong>Portfolio</strong></td>
+<td>see everything in one place</td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Users:</strong> crypto-native retail traders outside the US and other restricted regions.</p>
+<hr />
+<h2 id="2-global-requirements">2. Global requirements</h2>
+<p>Every product must meet these.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td><strong>Wallet:</strong> connect with Privy (embedded or external wallet), then one SIWE signature creates the Novra session.</td>
+</tr>
+<tr>
+<td>G2</td>
+<td><strong>Geo gate:</strong> users in blocked regions see a restricted page before connecting. Per-product blocks show a reason inside the product.</td>
+</tr>
+<tr>
+<td>G3</td>
+<td><strong>Fee breakdown before every signature:</strong> venue fee (at the user's real rate), Novra fee, gas or network cost, total. The Novra fee is never merged into "fees".</td>
+</tr>
+<tr>
+<td>G4</td>
+<td><strong>Readable signing:</strong> before each wallet prompt, show in plain words what the user is signing (action, amount, contract or venue).</td>
+</tr>
+<tr>
+<td>G5</td>
+<td><strong>Transaction status:</strong> one shared progress component with the steps (approve → action → confirm), the current step, an explorer link and a retry on failure. Never auto-retry orders or transactions.</td>
+</tr>
+<tr>
+<td>G6</td>
+<td><strong>States:</strong> every data block supports <code>loading</code>, <code>empty</code>, <code>error (retry)</code>, <code>venue degraded</code> and <code>stale</code>. One failing venue never blanks the page.</td>
+</tr>
+<tr>
+<td>G7</td>
+<td><strong>Numbers:</strong> USD to 2 decimals, prices to market tick size, sizes to venue size decimals, APY to 2 decimals. Show data age when it is older than 60 s.</td>
+</tr>
+<tr>
+<td>G8</td>
+<td><strong>Market session badge</strong> on every non-crypto market: <code>Open</code>, <code>Closed · opens in Xh</code>, <code>Holiday</code>.</td>
+</tr>
+<tr>
+<td>G9</td>
+<td><strong>Website, responsive:</strong> desktop first, fully usable in mobile browsers at 375 px width. On mobile, trade screens use tabs (Chart · Book · Order) instead of side-by-side panels.</td>
+</tr>
+<tr>
+<td>G10</td>
+<td><strong>PWA (optional, nice-to-have):</strong> web manifest + icons so users can "add to home screen". Required on iOS for browser push notifications to work.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-onboarding-and-funding">3. Onboarding and funding</h2>
+<p><strong>Flow</strong></p>
+<ol>
+<li>Land → geo check → <strong>Connect wallet</strong> → sign SIWE → session.</li>
+<li>Sanctions screen runs silently. A blocked wallet sees "This wallet can't use Novra".</li>
+<li>Accept Novra terms (first time only).</li>
+<li><strong>Fund:</strong> the site detects USDC across supported chains. If the user's funds are on the wrong chain, offer a bridge route (LI.FI) as step 1 of the deposit.</li>
+<li>Product-specific setup happens lazily, the first time a user opens that product:<ul>
+<li>Trade: enable trading</li>
+<li>Stocks: Ondo login and terms</li>
+<li>Invest: KYC if required</li>
+</ul>
+</li>
+</ol>
+<p><strong>Data points:</strong> wallet address, Novra session status, USDC balance per chain, bridge quote (route, ETA, fee, amount received).</p>
+<p><strong>Acceptance</strong></p>
+<ul>
+<li>A new user can connect and reach a tradable state on Trade in ≤ 4 wallet prompts (SIWE, set referrer, builder approval, agent approval), not counting funding transactions.</li>
+<li>Rejecting any signature returns to the previous step with no broken state.</li>
+</ul>
+<hr />
+<h2 id="4-stocks-ondo-us-stocks-perps-spot">4. Stocks (Ondo: US stocks, perps + spot)</h2>
+<h3 id="41-screens-and-data-points">4.1 Screens and data points</h3>
+<p><strong>Stocks list (<code>/stocks</code>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Source</th>
+<th>Refresh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ticker, name, logo, sector, type (stock / ETF / index)</td>
+<td>Novra catalog</td>
+<td>on load</td>
+</tr>
+<tr>
+<td>Last price, 24h change %</td>
+<td>Ondo WS</td>
+<td>live</td>
+</tr>
+<tr>
+<td>Perp available / spot available</td>
+<td>catalog</td>
+<td>on load</td>
+</tr>
+<tr>
+<td>Session badge</td>
+<td>Novra sessions</td>
+<td>1 min</td>
+</tr>
+</tbody>
+</table>
+<p>Filters: All · Stocks · ETFs · Indices · sector. Search by ticker or name.</p>
+<p><strong>Stock detail (<code>/stocks/[symbol]</code>)</strong> has <strong>Spot | Perp</strong> tabs.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>ticker, name, mark price, 24h change, session badge, risk label</td>
+</tr>
+<tr>
+<td>Chart</td>
+<td>candles (1m–1D)</td>
+</tr>
+<tr>
+<td>Order book + trades</td>
+<td>price, size, cumulative</td>
+</tr>
+<tr>
+<td>Order form, <strong>Perp</strong> tab</td>
+<td>side, order type (market / limit / stop), size (USD or units), leverage (≤ class cap), TP/SL, estimated liquidation price, margin required, fee breakdown, funding rate</td>
+</tr>
+<tr>
+<td>Order form, <strong>Spot</strong> tab</td>
+<td>buy / sell, market / limit, amount (USD or shares), estimated tokens received (after fee), fee breakdown</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>Ondo USDC balance, stock token balances, open orders, positions (perp), withdraw token button (spot)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-flows">4.2 Flows</h3>
+<p><strong>First use:</strong> open Stocks → Ondo SIWE login → accept Ondo terms → accept equity disclosure (once) → deposit USDC to Ondo (Ethereum or Arbitrum).</p>
+<p><strong>Perp order:</strong> fill form → eligibility + session check → fee breakdown → submit → status → position appears.</p>
+<p><strong>Spot buy:</strong> enter amount → see tokens received after fee → submit → balance updates. <strong>Withdraw</strong> sends stock tokens to the user's Ethereum wallet.</p>
+<h3 id="43-requirements">4.3 Requirements</h3>
+<ul>
+<li>S1: Market closed → apply the class off-hours mode (warn, or limit-only). Show the reason.</li>
+<li>S2: Leverage slider capped at Novra's class cap, and never above the venue cap.</li>
+<li>S3: Show the per-market max position ($1M default) and reject larger orders before submit.</li>
+<li>S4: Show the weekend pricing note on perps when trading outside US market hours.</li>
+<li>S5: Spot fee display: "Fee taken from tokens received" on buys, "from USDC proceeds" on sells.</li>
+</ul>
+<p><strong>Acceptance:</strong> a user places, modifies and cancels a perp limit order, buys and sells a spot stock, and withdraws a stock token. Each action shows the correct fee breakdown.</p>
+<hr />
+<h2 id="5-trade-hyperliquid-crypto-commodities-fx">5. Trade (Hyperliquid: crypto, commodities, FX)</h2>
+<h3 id="51-screen-data-points-tradesymbol">5.1 Screen data points (<code>/trade/[symbol]</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market selector</td>
+<td>symbol, class chip (Crypto / Commodities / FX), price, 24h change, volume, funding, "low fee" badge (HIP-3 growth mode), deployer (HIP-3)</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>mark price, oracle price, 24h change, 24h volume, open interest, funding rate + countdown</td>
+</tr>
+<tr>
+<td>Chart, book, trades</td>
+<td>as for Stocks</td>
+</tr>
+<tr>
+<td>Order form</td>
+<td>side, type (market / limit / stop / TP-SL), size, leverage + cross/isolated, reduce-only, post-only, est. liquidation price, margin, fee breakdown (user's real HL rate + Novra fee)</td>
+</tr>
+<tr>
+<td>Account panel</td>
+<td>equity, available margin, positions (size, entry, mark, PnL, liq. price, margin), open orders, fills, funding history</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-flows">5.2 Flows</h3>
+<p><strong>Enable trading (once per device):</strong> one step with up to 3 signatures: set referrer (if none), approve builder fee, approve agent key. Then no more wallet prompts for trading.</p>
+<p><strong>Order:</strong> form → checks → submit (agent key signs) → fill/rest status → account updates live.</p>
+<p><strong>Deposit / withdraw:</strong> deposit USDC from Arbitrum (bridge first if needed). Withdraw is signed by the main wallet and shows the withdrawal fee.</p>
+<h3 id="53-requirements">5.3 Requirements</h3>
+<ul>
+<li>T1: Market data and orders go directly to Hyperliquid. Trading must work even if the Novra backend is down.</li>
+<li>T2: The agent key is stored per device. Settings has "Revoke / rotate".</li>
+<li>T3: If the builder approval is missing or revoked, re-prompt with an explanation. Never fail silently.</li>
+<li>T4: Report per-order errors from batch responses individually.</li>
+<li>T5: Show a liquidation-risk warning when the liquidation price is within 5% of mark.</li>
+</ul>
+<p><strong>Acceptance:</strong> after enabling trading, the user places market, limit and TP/SL orders, changes leverage, closes a position and withdraws, all with no backend call in the trading path.</p>
+<hr />
+<h2 id="6-invest-midas">6. Invest (Midas)</h2>
+<h3 id="61-screen-data-points">6.1 Screen data points</h3>
+<p><strong>Product list (<code>/invest</code>):</strong> name, token (e.g. mTBILL), class (Treasury / Yield strategy), current APY, NAV, TVL, risk label, KYC required (yes/no), min deposit, chains.</p>
+<p><strong>Product detail (<code>/invest/[product]</code>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>description, underlying, issuer, APY history chart, NAV history, fees (deposit fee, instant fee), redemption time (instant vs request)</td>
+</tr>
+<tr>
+<td>Deposit form</td>
+<td>payment token, amount, est. tokens received (NAV − fees), instant vs request option (instant if within daily limit), min amount check</td>
+</tr>
+<tr>
+<td>Redeem form</td>
+<td>amount, output token, est. received, instant vs request</td>
+</tr>
+<tr>
+<td>My position</td>
+<td>balance, current value, cost basis, yield earned, pending requests (status, submitted date, expected settle)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-flow">6.2 Flow</h3>
+<p>Eligibility check → (KYC if required) → approve token → deposit (instant, or request) → instant: balance updates / request: shows as <strong>Pending</strong> until settled (notified).</p>
+<h3 id="63-requirements">6.3 Requirements</h3>
+<ul>
+<li>I1: Read fees, min amount and daily limit on-chain before quoting. Default to "request" when instant isn't possible, and explain why.</li>
+<li>I2: Pending requests are visible in Invest and in Portfolio, with status changes pushed live (SSE).</li>
+<li>I3: KYC flow is embedded (vendor SDK). The status is visible in Settings.</li>
+</ul>
+<p><strong>Acceptance:</strong> a user deposits instantly into one product, submits one request deposit, sees it pending and then settled, and redeems.</p>
+<hr />
+<h2 id="7-earn-pendle-pt">7. Earn (Pendle PT)</h2>
+<h3 id="71-screen-data-points">7.1 Screen data points</h3>
+<p><strong>Markets list (<code>/earn</code>):</strong> asset (USDC, USDe…), <strong>fixed APY</strong>, maturity date, days left, liquidity, chain, underlying class badge.</p>
+<p><strong>Market detail (<code>/earn/[market]</code>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buy form</td>
+<td>token in, amount, PT received, <strong>amount at maturity</strong>, fixed APY locked, price impact, swap fee, gas</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>PT held, value now, value at maturity, maturity countdown</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>sell before maturity (market price, may differ from locked APY); redeem after maturity (no fee)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-requirements">7.2 Requirements</h3>
+<ul>
+<li>E1: Always show "Fixed APY applies only if held to maturity" on the buy and sell forms.</li>
+<li>E2: Show a warning above 1% price impact. Block above 5% unless the user confirms.</li>
+<li>E3: Send notifications 7 days and 1 day before maturity, and at maturity ("Redeem now").</li>
+<li>E4: Validate the router address in returned calldata against the allowlist.</li>
+</ul>
+<p><strong>Acceptance:</strong> a user buys a PT, sees the amount at maturity, sells part early, and redeems after maturity (tested on a fork).</p>
+<hr />
+<h2 id="8-portfolio-portfolio">8. Portfolio (<code>/portfolio</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Summary</td>
+<td>total value, 24h change, available cash (USDC per venue/chain)</td>
+</tr>
+<tr>
+<td>Allocation</td>
+<td>by asset class (crypto, US stocks, commodities, FX, treasury, yield, stable yield) and by product</td>
+</tr>
+<tr>
+<td>Positions</td>
+<td>one table across venues: asset, product, venue, size, value, PnL, status</td>
+</tr>
+<tr>
+<td>Pending</td>
+<td>Midas requests, bridges in progress, PTs near maturity</td>
+</tr>
+<tr>
+<td>History</td>
+<td>fills, deposits, withdrawals, redemptions, PT trades, filters by product, date, CSV export</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Requirements</strong></p>
+<ul>
+<li>P1: Live data overrides cached data. A failing source shows "unavailable" for its rows only.</li>
+<li>P2: Totals are labeled as estimates when any source is stale.</li>
+</ul>
+<hr />
+<h2 id="9-settings">9. Settings</h2>
+<p>Linked wallets, KYC status + start KYC, Hyperliquid agent (revoke/rotate), builder fee approval (current max, revoke), accepted disclosures, notification channels (email, Telegram, browser notifications) and thresholds, referral code and stats.</p>
+<hr />
+<h2 id="10-notifications-v1">10. Notifications (v1)</h2>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Channel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order filled / liquidation risk (&lt; 5% to liq.) / liquidated</td>
+<td>in-site toast + browser notification + Telegram/email</td>
+</tr>
+<tr>
+<td>Midas request approved / rejected</td>
+<td>in-site + email</td>
+</tr>
+<tr>
+<td>PT maturity: 7d, 1d, matured</td>
+<td>in-site + email</td>
+</tr>
+<tr>
+<td>Bridge completed / failed</td>
+<td>in-site</td>
+</tr>
+<tr>
+<td>Market opens (opt-in, per stock)</td>
+<td>browser notification or email</td>
+</tr>
+</tbody>
+</table>
+<p>There is no native app, so there are no app push notifications. Browser notifications (Web Push) need the user's permission and on iOS only work after "add to home screen" (G10). Anything critical (liquidation risk, maturity) must also go by <strong>email or Telegram</strong>, not only browser notifications. In-site toasts only reach users who have the site open.</p>
+<hr />
+<h2 id="11-analytics-events-minimum">11. Analytics events (minimum)</h2>
+<p><code>wallet_connected</code>, <code>session_created</code>, <code>kyc_started</code> / <code>kyc_completed</code>, <code>trading_enabled</code> (venue), <code>deposit_completed</code> (venue, amount), <code>order_submitted</code> / <code>order_failed</code> (venue, class, type, error code), <code>invest_deposit</code> (product, mode), <code>earn_buy</code> (market), <code>withdraw_completed</code>, <code>signature_rejected</code> (step). No private keys or full addresses go to analytics. Use hashed wallet id.</p>
+  </article>
+</main>
+
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/pages/doc.js"></script>
+</body>
+</html>

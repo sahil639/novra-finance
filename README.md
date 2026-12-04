@@ -5,6 +5,7 @@ Static prototype of the Novra product screens. All figures are sample data.
 | Route | What it is |
 |---|---|
 | `/` | Version hub. Lists the current version and links to the design system |
+| `/prd` | Product requirements, rendered from `src/prd.md` |
 | `/design-system` | Fonts, type scale, colour, spacing, sizes, radius, shadow, breakpoints and every component with states and usage notes |
 | `/v4/` | Current version: Home, `/v4/trade`, `/v4/stocks`, `/v4/invest`, `/v4/earn`, `/v4/portfolio`, `/v4/login` |
 
@@ -28,6 +29,6 @@ src/design-system.html    design system body
 scripts/build.py          writes every index.html with one shared <head>
 ```
 
-Run `python3 scripts/build.py` after changing a page list or `src/*.html`. Serve locally with `python3 -m http.server 8000`.
+Run `python3 scripts/build.py` (needs `pip install markdown`) after changing a page list or `src/*.html`. Serve locally with `python3 -m http.server 8000`.
 
 Login is a demo: one click signs in with a sample account. Nothing is sent anywhere; state lives in `localStorage`.

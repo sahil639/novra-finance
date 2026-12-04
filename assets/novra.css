@@ -651,6 +651,29 @@ a.trow:hover, .trow.click:hover { background: var(--surface2); cursor: pointer; 
 /* Earn */
 .earn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: stretch; }
 .earn-cols { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(var(--col-xs), 1fr)); }
+/* Document page (PRD) */
+.doc { display: grid; grid-template-columns: var(--col-xl) minmax(0, 1fr); gap: var(--space-48); align-items: start; padding-top: var(--space-32); }
+.doc-toc { position: sticky; top: calc(var(--size-nav) + var(--space-24)); max-height: calc(100vh - var(--size-nav) - var(--space-48)); overflow: auto; }
+.toc-link { display: block; padding: var(--space-6) var(--space-12); margin-left: calc(-1 * var(--space-12)); border-radius: var(--radius-8); font-size: var(--text-small-size); line-height: var(--text-small-lh); color: var(--neutral2); transition: background var(--duration-fast), color var(--duration-fast); }
+.toc-link:hover { background: var(--surface2); color: var(--neutral1); }
+.toc-link.active { background: var(--accent2); color: var(--neutral1); }
+.prose { max-width: var(--width-text); min-width: 0; font-size: var(--text-body-size); line-height: var(--text-body-lh); color: var(--neutral1); }
+.prose h1 { font-family: var(--font-display); font-size: var(--text-h1-size); line-height: var(--text-h1-lh); letter-spacing: var(--text-h1-ls); font-weight: var(--weight-book); margin: 0 0 var(--space-32); }
+.prose h2 { font-family: var(--font-display); font-size: var(--text-h3-size); line-height: var(--text-h3-lh); letter-spacing: var(--text-h3-ls); font-weight: var(--weight-medium); margin: var(--space-48) 0 var(--space-16); scroll-margin-top: calc(var(--size-nav) + var(--space-16)); }
+.prose h3 { font-family: var(--font-display); font-size: var(--text-h5-size); line-height: var(--text-h5-lh); letter-spacing: var(--text-h5-ls); font-weight: var(--weight-medium); margin: var(--space-32) 0 var(--space-12); scroll-margin-top: calc(var(--size-nav) + var(--space-16)); }
+.prose p { margin: 0 0 var(--space-12); color: var(--neutral1); }
+.prose ul, .prose ol { margin: 0 0 var(--space-16); padding-left: var(--space-20); display: flex; flex-direction: column; gap: var(--space-6); }
+.prose li > ul, .prose li > ol { margin: var(--space-6) 0 0; }
+.prose strong { font-weight: var(--weight-medium); }
+.prose code { font-family: var(--font-body); font-size: var(--text-caption-size); line-height: var(--text-caption-lh); background: var(--surface3); border-radius: var(--radius-4); padding: var(--space-2) var(--space-4); white-space: nowrap; }
+.prose hr { border: 0; height: var(--border-width); background: var(--surface3); margin: var(--space-48) 0 0; }
+.prose-table { margin: var(--space-12) 0 var(--space-20); border: var(--border-width) solid var(--surface3); border-radius: var(--radius-16); overflow-x: auto; background: var(--surface1); }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--text-small-size); line-height: var(--text-small-lh); }
+.prose th { text-align: left; font-weight: var(--weight-medium); color: var(--neutral2); background: var(--surface2); padding: var(--space-8) var(--space-12); border-bottom: var(--border-width) solid var(--surface3); white-space: nowrap; }
+.prose td { padding: var(--space-12); vertical-align: top; border-top: var(--border-width) solid var(--surface3); }
+.prose tr:first-child td { border-top: 0; }
+.prose td:first-child { white-space: nowrap; font-weight: var(--weight-medium); }
+
 /* Version hub */
 .hub-hero { padding-top: var(--space-48); }
 .hub-ds { display: flex; align-items: center; gap: var(--space-16); }
@@ -756,6 +779,9 @@ a.trow:hover, .trow.click:hover { background: var(--surface2); cursor: pointer; 
   .ds-font-sample { font-size: var(--size-avatar-lg); }
   .ds-demo { padding: var(--space-16); }
   .ds-shell { grid-template-columns: minmax(0, 1fr); }
+  .doc { grid-template-columns: minmax(0, 1fr); gap: var(--space-16); padding-top: var(--space-16); }
+  .doc-toc { display: none; }
+  .prose td:first-child { white-space: normal; }
   .app-main .page { padding: var(--space-20) var(--space-16) var(--space-48); }
   .balance-pill { display: none; }
   .home-top, .home-products, .pf-hero, .pf-tiles, .trade-grid { grid-template-columns: minmax(0, 1fr); }
