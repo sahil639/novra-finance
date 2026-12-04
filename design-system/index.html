@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design system · Novra</title>
 <meta name="description" content="Fonts, tokens and components behind every Novra page.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/novra/apple-touch-icon.png">
@@ -31,15 +31,15 @@
   <div class="nav-center"></div>
   <div class="nav-right">
     <div class="seg" data-theme-seg></div>
-    <a class="btn btn-soft btn-pill" href="/v3/">Open v3</a>
+    <a class="btn btn-primary btn-pill" href="/v4/">Open v4</a>
   </div>
 </nav>
 
 <main class="page ds">
   <header class="ds-hero">
-    <span class="badge accent">Design system · v3</span>
+    <span class="badge accent">Design system · v4</span>
     <h1 class="t-h1 mt-16">Novra design system</h1>
-    <p class="t-body-lg n2 mt-12 ds-lede">The tokens and components every Novra page is built from. Everything here renders from <code class="ds-code">/assets/novra.css</code>. Colour, radius, shadow and weight values follow Uniswap's published system. Values shown are read live from the CSS, so this page always matches the product.</p>
+    <p class="t-body-lg n2 mt-12 ds-lede">The tokens and components every Novra page is built from. Everything here renders from <code class="ds-code">/assets/novra.css</code>. The brand is Novra lime on ink. The structure follows Uniswap's design principles: semantic surface and neutral tokens, a fixed type scale, a 4px spacing grid, generous radii and soft shadows. Values shown are read live from the CSS, so this page always matches the product.</p>
     <nav class="row gap-8 wrap mt-24" aria-label="Sections">
       <a class="chip" href="#typography">Typography</a><a class="chip" href="#color">Colour</a><a class="chip" href="#spacing">Spacing</a><a class="chip" href="#radius">Radius</a><a class="chip" href="#shadow">Shadow</a><a class="chip" href="#breakpoints">Breakpoints</a><a class="chip" href="#components">Components</a>
     </nav>
@@ -75,7 +75,7 @@
   <!-- ================= Colour ================= -->
   <section id="color" class="ds-section">
     <h2 class="t-h2">Colour</h2>
-    <p class="t-body n2 mt-8 ds-lede">Semantic tokens switch between light and dark automatically. Use surfaces for backgrounds, neutrals for text and icons, accent for the main action, and status colours only for meaning. Use the theme switch above to see both modes.</p>
+    <p class="t-body n2 mt-8 ds-lede">Semantic tokens switch between light and dark automatically. Use surfaces for backgrounds, neutrals for text and icons, lime for the main action and active states, ink for hero cards, and status colours only for meaning. Lime is never used for text on light backgrounds; use the accent-text token instead. Use the theme switch above to see both modes.</p>
     <div data-swatches></div>
   </section>
 
@@ -123,11 +123,12 @@
         <button class="btn btn-primary btn-sm">Small 32</button><button class="btn btn-primary">Default 40</button><button class="btn btn-primary btn-lg">Large 56</button><button class="btn btn-soft btn-pill">Pill</button>
       </div>
       <ul class="ds-notes t-small n2">
-        <li><b class="n1">Primary</b>: the one main action in a view (Review, Confirm, Invest). Use at most one per view.</li>
-        <li><b class="n1">Soft</b>: prominent entry points that aren't the final step (Log in, Get started).</li>
+        <li><b class="n1">Primary (lime)</b>: the one main action in a view (Log in, Review, Buy / Long). Use at most one per view.</li>
+        <li><b class="n1">Ink</b>: strong neutral actions that aren't trades, such as Add funds.</li>
+        <li><b class="n1">Soft</b>: lime-tinted secondary entry points.</li>
         <li><b class="n1">Secondary</b>: alternative actions next to a primary (Earn next to Buy).</li>
         <li><b class="n1">Ghost</b>: low-emphasis actions such as View all and Cancel.</li>
-        <li><b class="n1">Success / Critical</b>: only for direction-carrying trades (Long/Buy, Short/Sell) and destructive confirmations.</li>
+        <li><b class="n1">Critical</b>: Short / Sell and destructive confirmations. <b class="n1">Success</b> is reserved for confirmations that aren't trades.</li>
         <li>Large (56) is for the final CTA in a panel or modal. Default (40) is for toolbars and the nav. Small (32) is for inline links in section headers. Disabled buttons say why, for example “Enter an amount”.</li>
       </ul>
     </article>
@@ -240,21 +241,25 @@
 
     <!-- Navigation -->
     <article class="ds-comp" id="navigation">
-      <div class="ds-comp-head"><h3 class="t-h3">Navigation</h3><code class="ds-code">.nav .nav-tab .account .bottom-bar .menu</code></div>
-      <div class="ds-frame">
-        <div class="nav ds-static-nav">
-          <div class="nav-left"><span class="brand" data-brand></span><div class="nav-tabs"><span class="nav-tab active">Trade</span><span class="nav-tab">Stocks</span><span class="nav-tab">Invest</span></div></div>
-          <div class="nav-center"><label class="search" style="width: var(--width-field)"><span data-icon="search"></span><input placeholder="Search" aria-label="Search demo"></label></div>
-          <div class="nav-right"><span class="icon-btn"><span data-icon="settings"></span></span><button class="btn btn-soft btn-pill">Log in</button></div>
+      <div class="ds-comp-head"><h3 class="t-h3">Navigation</h3><code class="ds-code">.sidebar .side-item .topbar .balance-pill .bottom-bar .menu</code></div>
+      <div class="ds-frame ds-shell">
+        <div class="sidebar ds-static-side">
+          <span class="brand" data-brand></span>
+          <span class="side-item"><span data-icon="home"></span>Home</span>
+          <span class="side-item soon"><span data-icon="spend"></span>Spend<span class="badge">Soon</span></span>
+          <span class="side-item active"><span data-icon="trade"></span>Trade</span>
+          <span class="side-item"><span data-icon="earn"></span>Earn</span>
         </div>
+        <div class="topbar ds-static-top"><label class="search" style="width: var(--width-field)"><span data-icon="search"></span><input placeholder="Search" aria-label="Search demo"></label><div class="topbar-right"><span class="balance-pill"><span data-icon="wallet" data-size="18"></span>$92,612.96</span><button class="btn btn-primary">Log in</button></div></div>
       </div>
       <div class="grid-2 mt-16">
         <div class="ds-frame"><nav class="bottom-bar ds-static-bar" aria-label="Bottom bar demo"><a class="active"><span data-icon="home" data-size="24"></span>Home</a><a><span data-icon="trade" data-size="24"></span>Trade</a><a><span data-icon="stocks" data-size="24"></span>Stocks</a><a><span data-icon="earn" data-size="24"></span>Earn</a><a><span data-icon="portfolio" data-size="24"></span>Portfolio</a></nav></div>
         <div class="menu ds-static-menu"><div class="menu-item"><span data-icon="portfolio"></span>Portfolio</div><div class="menu-item"><span data-icon="grid"></span>Design system</div><div class="menu-sep"></div><div class="menu-item"><span data-icon="logout"></span>Log out</div></div>
       </div>
       <ul class="ds-notes t-small n2">
-        <li><b class="n1">Top nav</b>: 72px. Wordmark and section tabs on the left, search in the centre, preferences and account on the right. The active tab turns neutral1, the rest stay neutral2.</li>
-        <li><b class="n1">Bottom bar</b>: replaces the tabs below 768px. Five destinations, icon above label.</li>
+        <li><b class="n1">Sidebar</b>: 240px. Wordmark at the top, one 44px row per product, Referrals pinned to the bottom. The active row fills with lime. Unreleased products stay visible but greyed with a “Soon” badge.</li>
+        <li><b class="n1">Top bar</b>: 64px. Search on the left, then balance, preferences and account on the right.</li>
+        <li><b class="n1">Bottom bar</b>: replaces the sidebar below 1024px. Five destinations, icon above label.</li>
         <li><b class="n1">Menu</b>: account and preferences dropdowns. Rows are 40px, with separators between groups.</li>
       </ul>
     </article>

@@ -24,29 +24,31 @@
     let range = '1D', chartType = 'line';
     const st = { side: 'long', type: 'market', margin: '', lev: 5, limit: '' };
 
-    main.innerHTML = `<div class="page wide">
-      <nav class="row gap-4 t-small n2" aria-label="Breadcrumb"><a href="${N.APP}/stocks" class="n2">Explore</a>${icon('chevronRight', 16)}<span data-crumb class="n1"></span></nav>
-      <div class="trade-grid mt-16">
-        <div class="col gap-24 trade-main">
-          <div class="col gap-12">
-            <button class="row gap-12 trade-picker" data-picker aria-haspopup="dialog"></button>
-            <div class="row gap-12 wrap" style="align-items: baseline"><span class="t-h1 tnum" data-price></span><span class="t-body-lg" data-delta></span></div>
-          </div>
-          <div>
-            <div data-chart></div>
-            <div class="row between mt-12 wrap gap-8">
-              <div class="pills" data-ranges>${Object.keys(RANGES).map(r => `<button class="pill ${r === range ? 'active' : ''}" data-r="${r}">${r}</button>`).join('')}</div>
-              <div class="seg"><button class="pill active" data-ct="line" aria-label="Line chart">${icon('line', 16)}</button><button class="pill" data-ct="candles" aria-label="Candlestick chart">${icon('candles', 16)}</button></div>
-            </div>
-          </div>
-          <section><h2 class="t-h3">Stats</h2><div class="grid-4 mt-16" data-stats></div></section>
-          <section>
-            <div class="pills" data-btabs><button class="pill active" data-bt="book">Order book</button><button class="pill" data-bt="trades">Recent trades</button><button class="pill" data-bt="positions">Your positions</button></div>
-            <div class="mt-16" data-bottom></div>
-          </section>
-        </div>
-        <aside class="trade-side" data-side></aside>
+    main.innerHTML = `<div class="page">
+      <div class="ticker-row" data-tickers></div>
+      <div class="market-head mt-16">
+        <button class="trade-picker" data-picker aria-haspopup="dialog"></button>
+        <div class="row gap-8" style="align-items: baseline"><span class="t-h2 tnum" data-price></span><span data-delta></span></div>
+        <div class="market-stats" data-stats></div>
       </div>
+      <div class="trade-grid mt-16">
+        <section class="card pad chart-card">
+          <div class="row between wrap gap-8">
+            <div class="pills" data-ranges>${Object.keys(RANGES).map(r => `<button class="pill ${r === range ? 'active' : ''}" data-r="${r}">${r}</button>`).join('')}</div>
+            <div class="seg"><button class="pill active" data-ct="line" aria-label="Line chart">${icon('line', 16)}</button><button class="pill" data-ct="candles" aria-label="Candlestick chart">${icon('candles', 16)}</button></div>
+          </div>
+          <div class="mt-16" data-chart></div>
+        </section>
+        <section class="card book-card" style="overflow:hidden">
+          <div class="pills" style="padding: var(--space-12)" data-btabs><button class="pill active" data-bt="book">Order book</button><button class="pill" data-bt="trades">Trades</button></div>
+          <div data-bottom></div>
+        </section>
+        <aside data-side></aside>
+      </div>
+      <section class="card pad-lg mt-16">
+        <h2 class="t-h5">Your positions</h2>
+        <div class="mt-12" data-positions></div>
+      </section>
     </div>
     <div class="trade-mobile-bar"><button class="btn btn-primary btn-lg btn-full" data-jump>Trade</button></div>`;
 
@@ -54,21 +56,22 @@
     let hoverIdx = null, data = [];
 
     function renderHeader() {
-      $('[data-crumb]').textContent = mkt.sym;
-      $('[data-picker]').innerHTML = `${logo(mkt.base, mkt.mark, 'lg')}<span class="col" style="align-items:flex-start"><span class="t-h3">${esc(mkt.name)}</span><span class="t-small n2">${esc(mkt.sym)} · ${mkt.kind === 'perp' ? 'Perpetual' : esc(mkt.type)}</span></span><span class="n2">${icon('chevronDown', 20)}</span>`;
+      $('[data-tickers]').innerHTML = all.slice(0, 9).map(m => `<a class="chip ${m.sym === mkt.sym ? 'active' : ''}" href="?m=${encodeURIComponent(m.sym)}" data-tick="${esc(m.sym)}">${esc(m.base)} <span class="${m.sym === mkt.sym ? '' : m.chg >= 0 ? 'up' : 'down'}">${N.fmt.signedPct(m.chg)}</span></a>`).join('');
+      $('[data-picker]').innerHTML = `${logo(mkt.base, mkt.mark, 'md')}<span class="col" style="align-items:flex-start"><span class="t-h5">${esc(mkt.sym)}</span><span class="t-small n2">${mkt.kind === 'perp' ? 'Perpetual' : esc(mkt.type)} · ${esc(mkt.name)}</span></span><span class="n2">${icon('chevronDown', 20)}</span>`;
       document.title = `${mkt.sym} ${fmt.usd(mkt.price)} · Novra`;
     }
     function showPrice(i) {
       const p = i === null ? mkt.price : data[i];
       const chg = ((p - data[0]) / data[0]) * 100;
       $('[data-price]').textContent = fmt.usd(p);
-      $('[data-delta]').innerHTML = `${delta(chg)} <span class="n2 t-body">${i === null ? range === '1D' ? 'today' : 'past ' + range : ''}</span>`;
+      $('[data-price]').className = 't-h2 tnum ' + (chg >= 0 ? 'up' : 'down');
+      $('[data-delta]').innerHTML = `<span class="badge ${chg >= 0 ? 'success' : 'critical'}">${N.fmt.signedPct(chg)}</span>`;
     }
     function renderChart() {
       const [n, mult] = RANGES[range];
       data = series(mkt.sym + range, n, mkt.price, mkt.chg * mult, 1.2);
       const el = $('[data-chart]');
-      const H = window.innerWidth < 768 ? 240 : 360;
+      const H = window.innerWidth < 768 ? 240 : 420;
       if (chartType === 'line') N.lineChart(el, { data, height: H, label: mkt.sym + ' price', onHover: i => showPrice(i) });
       else { const cs = N.toCandles(data, mkt.sym + range); N.candleChart(el, { candles: cs, height: H, label: mkt.sym + ' candles', onHover: i => showPrice(i === null ? null : i + 1) }); }
       showPrice(null);
@@ -77,33 +80,39 @@
       const s = mkt.kind === 'perp'
         ? [['24h volume', fmt.compact(mkt.vol)], ['Open interest', fmt.compact(mkt.oi)], ['Funding / 8h', `<span class="${mkt.funding >= 0 ? 'up' : 'down'}">${(mkt.funding >= 0 ? '+' : '') + mkt.funding.toFixed(4)}%</span>`], ['Max leverage', mkt.maxLev + 'x']]
         : [['Market cap', fmt.compact(mkt.cap)], ['24h volume', fmt.compact(mkt.vol)], ['Sector', esc(mkt.sector)], ['Session', `<span class="${marketSession().open ? 'up' : 'n2'}">${marketSession().label}</span>`]];
-      $('[data-stats]').innerHTML = s.map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+      const r = N.rng(mkt.sym + 'hl'), hi = mkt.price * (1 + 0.01 + r() * 0.02), lo = mkt.price * (1 - 0.01 - r() * 0.02);
+      $('[data-stats]').innerHTML = [['24h high', fmt.usd(hi)], ['24h low', fmt.usd(lo)], ...s].map(([k, v]) => `<div class="market-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
     }
 
     let btab = 'book';
     function renderBottom() {
       const el = $('[data-bottom]'), r = N.rng(mkt.sym + 'book'), p = mkt.price, tick = p > 1000 ? 0.5 : p > 10 ? 0.01 : 0.0001, dec = p > 10 ? 2 : 4;
       if (btab === 'book') {
-        const asks = Array.from({ length: 8 }, (_, i) => ({ px: p + tick * (i + 1) * (1 + r() * 3), sz: r() * 4 + 0.2 })).reverse();
-        const bids = Array.from({ length: 8 }, (_, i) => ({ px: p - tick * (i + 1) * (1 + r() * 3), sz: r() * 4 + 0.2 }));
+        const asks = Array.from({ length: 10 }, (_, i) => ({ px: p + tick * (i + 1) * (1 + r() * 3), sz: r() * 4 + 0.2 })).reverse();
+        const bids = Array.from({ length: 10 }, (_, i) => ({ px: p - tick * (i + 1) * (1 + r() * 3), sz: r() * 4 + 0.2 }));
         const mx = Math.max(...asks.concat(bids).map(x => x.sz));
-        const row = (x, side) => `<div class="trow book-row book-cols" style="--depth:${(x.sz / mx * 100).toFixed(0)}%" data-book="${side}"><span class="${side === 'ask' ? 'down' : 'up'}">${fmt.num(x.px, dec)}</span><span class="r">${fmt.num(x.sz, 3)}</span><span class="r n2">${fmt.num(x.sz * x.px, 0)}</span></div>`;
-        el.innerHTML = `<div class="table"><div class="trow thead book-cols"><span>Price (USD)</span><span class="r">Size (${esc(mkt.base)})</span><span class="r">Total (USD)</span></div>
+        const tick2 = tick; const row = (x, side) => `<div class="trow book-row book-cols" style="--depth:${(x.sz / mx * 100).toFixed(0)}%" data-book="${side}"><span class="${side === 'ask' ? 'down' : 'up'}">${fmt.num(x.px, dec)}</span><span class="r">${fmt.num(x.sz, 3)}</span><span class="r n2">${fmt.compact(x.sz * x.px).replace('$', '')}</span></div>`;
+        el.innerHTML = `<div class="table"><div class="trow thead book-cols"><span>Price (USD)</span><span class="r">Size</span><span class="r">Total</span></div>
           ${asks.map(a => row(a, 'ask')).join('')}
-          <div class="trow book-cols book-mid"><span class="t-label">${fmt.num(p, dec)}</span><span class="r n2 t-small">Spread ${fmt.num(tick * 2, dec)}</span><span></span></div>
+          <div class="trow book-cols book-mid"><span class="t-label">${fmt.num(p, dec)}</span><span></span><span class="r n2 t-caption">Spread ${fmt.num(tick2 * 2, dec)}</span></div>
           ${bids.map(b => row(b, 'bid')).join('')}</div>`;
       } else if (btab === 'trades') {
-        el.innerHTML = `<div class="table"><div class="trow thead book-cols"><span>Price (USD)</span><span class="r">Size</span><span class="r">Time</span></div>${Array.from({ length: 12 }, (_, i) => {
+        el.innerHTML = `<div class="table"><div class="trow thead book-cols"><span>Price (USD)</span><span class="r">Size</span><span class="r">Time</span></div>${Array.from({ length: 20 }, (_, i) => {
           const up = r() > 0.5; const d = new Date(Date.now() - i * 37000 - r() * 20000);
           return `<div class="trow book-row book-cols"><span class="${up ? 'up' : 'down'}">${fmt.num(p + (r() - 0.5) * tick * 10, dec)}</span><span class="r">${fmt.num(r() * 2 + 0.01, 3)}</span><span class="r n2">${d.toLocaleTimeString('en-US', { hour12: false })}</span></div>`;
         }).join('')}</div>`;
-      } else {
-        if (!N.auth.user()) { el.innerHTML = `<div class="card empty"><div class="t-body n2">Log in to see your positions.</div><button class="btn btn-soft btn-pill mt-16" data-login-inline>Log in</button></div>`; el.querySelector('[data-login-inline]').onclick = () => N.loginModal(); return; }
+      }
+      renderPositions();
+    }
+    function renderPositions() {
+      const el = $('[data-positions]');
+      {
+        if (!N.auth.user()) { el.innerHTML = `<div class="empty"><div class="t-body n2">Log in to see your positions.</div><button class="btn btn-primary mt-16" data-login-inline>Log in</button></div>`; el.querySelector('[data-login-inline]').onclick = () => N.loginModal(); return; }
         const pos = D.positions;
-        el.innerHTML = pos.length ? `<div class="table table-scroll"><div class="trow thead pos-cols"><span>Market</span><span class="r">Size</span><span class="r">Entry</span><span class="r">Mark</span><span class="r">PnL</span></div>${pos.map(ps => {
+        el.innerHTML = pos.length ? `<div class="table table-scroll"><div style="min-width: var(--width-table)"><div class="trow thead pos-cols"><span>Market</span><span class="r">Size</span><span class="r">Entry</span><span class="r">Mark</span><span class="r">PnL</span></div>${pos.map(ps => {
           const m = all.find(x => x.sym === ps.sym) || mkt, pnl = (m.price - ps.entry) * ps.size * (ps.side === 'Long' ? 1 : -1);
           return `<a class="trow pos-cols" href="?m=${encodeURIComponent(ps.sym)}"><span class="cell-name">${logo(m.base, ps.mark, 'sm')}<span>${esc(ps.sym)}</span><span class="badge ${ps.side === 'Long' ? 'success' : 'critical'}">${ps.side} ${ps.lev}x</span></span><span class="r">${fmt.num(ps.size, 3)}</span><span class="r">${fmt.usd(ps.entry)}</span><span class="r">${fmt.usd(m.price)}</span><span class="r ${pnl >= 0 ? 'up' : 'down'}">${pnl >= 0 ? '+' : ''}${fmt.usd(pnl)}</span></a>`;
-        }).join('')}</div>` : `<div class="card empty t-body">No open positions yet.</div>`;
+        }).join('')}</div></div>` : `<div class="empty t-body">No open positions yet.</div>`;
       }
     }
 
@@ -125,7 +134,7 @@
     function renderSide() {
       const side = $('[data-side]');
       const spot = mkt.kind === 'spot', sess = spot ? marketSession() : null;
-      side.innerHTML = `<div class="card pad trade-panel" id="order">
+      side.innerHTML = `<div class="card pad" id="order">
         <div class="seg full">${spot
           ? `<button class="pill long ${st.side === 'long' ? 'active' : ''}" data-s="long">Buy</button><button class="pill short ${st.side === 'short' ? 'active' : ''}" data-s="short">Sell</button>`
           : `<button class="pill long ${st.side === 'long' ? 'active' : ''}" data-s="long">Long</button><button class="pill short ${st.side === 'short' ? 'active' : ''}" data-s="short">Short</button>`}</div>
@@ -187,14 +196,14 @@
       else if (c.margin > bal) { cta.textContent = 'Not enough USDC'; cta.disabled = true; }
       else if (spot && c.margin < 1) { cta.textContent = 'Minimum is $1'; cta.disabled = true; }
       else {
-        cta.classList.add(st.side === 'long' ? 'btn-success' : 'btn-critical');
+        cta.classList.add(st.side === 'long' ? 'btn-primary' : 'btn-critical');
         cta.textContent = spot ? `Review ${st.side === 'long' ? 'buy' : 'sell'}` : `Review ${st.side}`;
       }
       $('[data-jump]').textContent = spot ? `Buy or sell ${mkt.sym}` : `Trade ${mkt.sym}`;
     }
 
     function onCta() {
-      if (!N.auth.user()) { N.loginModal(() => { renderSide(); renderBottom(); }); return; }
+      if (!N.auth.user()) { N.loginModal(() => { renderSide(); renderPositions(); }); return; }
       const c = calc(), spot = mkt.kind === 'spot';
       const sentence = spot
         ? `You are ${st.side === 'long' ? 'buying' : 'selling'} about <b>${fmt.num(c.qty, 4)} ${esc(mkt.sym)}</b> for <b>${fmt.usd(c.margin)}</b>.`
@@ -208,13 +217,13 @@
           <div class="well pad t-body">${sentence}</div>
           <div class="details">${lines.map(([k, v]) => `<div class="line"><span>${k}</span><span>${v}</span></div>`).join('')}</div>
           ${!spot && c.liqDist < 5 ? `<div class="callout critical">${icon('alert', 20)}<span><b>Liquidation is ${c.liqDist.toFixed(1)}% away.</b> Small price moves can close this position.</span></div>` : ''}
-          <button class="btn btn-lg btn-full ${st.side === 'long' ? 'btn-success' : 'btn-critical'}" data-ok>${spot ? 'Confirm' : 'Confirm ' + st.side}</button>
+          <button class="btn btn-lg btn-full ${st.side === 'long' ? 'btn-primary' : 'btn-critical'}" data-ok>${spot ? 'Confirm' : 'Confirm ' + st.side}</button>
         </div>` });
       m.body.querySelector('[data-ok]').onclick = () => {
         m.close();
         if (!spot) D.positions.unshift({ sym: mkt.sym, side: st.side === 'long' ? 'Long' : 'Short', size: c.size, entry: c.entry, lev: st.lev, mark: mkt.mark });
         N.toast(spot ? 'Order placed' : 'Position opened', spot ? `${st.side === 'long' ? 'Bought' : 'Sold'} ${fmt.num(c.qty, 4)} ${mkt.sym}` : `${st.lev}x ${st.side} ${mkt.base} · ${fmt.usd(c.notional)}`);
-        st.margin = ''; renderSide(); if (!spot) { btab = 'positions'; syncBtabs(); renderBottom(); }
+        st.margin = ''; renderSide(); if (!spot) { renderPositions(); $('[data-positions]').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       };
     }
 
@@ -245,7 +254,8 @@
     main.querySelectorAll('[data-ct]').forEach(b => b.onclick = () => { chartType = b.dataset.ct; main.querySelectorAll('[data-ct]').forEach(x => x.classList.toggle('active', x === b)); renderChart(); });
     main.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { btab = b.dataset.bt; syncBtabs(); renderBottom(); });
     $('[data-jump]').onclick = () => { document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    document.addEventListener('novra:auth', () => { renderSide(); renderBottom(); });
+    document.addEventListener('novra:auth', () => { renderSide(); renderPositions(); });
+    main.querySelector('[data-tickers]').addEventListener('click', e => { const t = e.target.closest('[data-tick]'); if (!t) return; e.preventDefault(); select(t.dataset.tick); });
     renderAll();
   });
 })();

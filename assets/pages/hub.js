@@ -6,15 +6,20 @@
   // Newest first. Only versions built on the current design system are served live.
   const versions = [
     {
-      id: 'v3', title: 'Uniswap design language', date: 'Dec 4, 2026', status: 'Current', href: '/v3/', live: true,
-      desc: 'Full rebuild on the Novra design system. Colours, radii, shadows and weights follow Uniswap; type is Inter Tight and Inter.',
-      notes: ['New token-based design system with a documented component library', 'Home, Trade, Stocks, Invest, Earn and Portfolio rebuilt from scratch', 'One-click demo login, no email or password', 'Light and dark themes, bottom tab bar and sheets on mobile'],
-      pages: [['Home', '/v3/'], ['Trade', '/v3/trade'], ['Stocks', '/v3/stocks'], ['Invest', '/v3/invest'], ['Earn', '/v3/earn'], ['Portfolio', '/v3/portfolio'], ['Log in', '/v3/login']],
+      id: 'v4', title: 'Novra layout, Uniswap principles', date: 'Dec 4, 2026', status: 'Current', href: '/v4/', live: true,
+      desc: 'Back to the original Novra app layout and neon-lime brand, rebuilt on the token design system with Uniswap’s design principles.',
+      notes: ['Original sidebar, top bar and page structure restored', 'Novra lime (#dcff34) and ink brand colours', 'Uniswap principles kept: type scale, 4px spacing grid, radii, soft surfaces, swap-style inputs', 'One-click demo login, light and dark themes, mobile bottom bar'],
+      pages: [['Home', '/v4/'], ['Trade', '/v4/trade'], ['Stocks', '/v4/stocks'], ['Invest', '/v4/invest'], ['Earn', '/v4/earn'], ['My Portfolio', '/v4/portfolio'], ['Log in', '/v4/login']],
+    },
+    {
+      id: 'v3', title: 'Uniswap clone', date: 'Dec 4, 2026', status: 'Archived', href: REPO + '3e7f054', live: false,
+      desc: 'Rebuild that copied Uniswap’s layout and pink accent too closely. Replaced by v4.',
+      notes: ['Introduced the token design system and design system page', 'Top-nav layout and pink accent dropped in v4', 'Opens the source snapshot.'],
     },
     {
       id: 'v2', title: 'Lime and ink redesign', date: 'Dec 3, 2026', status: 'Archived', href: REPO + '0e96195', live: false,
       desc: 'First Uniswap-inspired pass in Novra’s lime and ink colours, on top of the compiled original pages.',
-      notes: ['Redesigned Home, Portfolio and Trade; added Stocks', 'Email and password sign-up flow (replaced in v3)', 'Predates the design system, so it isn’t served live. Opens the source snapshot.'],
+      notes: ['Redesigned Home, Portfolio and Trade; added Stocks', 'Email and password sign-up flow (replaced later)', 'Predates the design system, so it isn’t served live. Opens the source snapshot.'],
     },
     {
       id: 'v1', title: 'Original screens', date: 'Dec 2, 2026', status: 'Archived', href: REPO + '5dd42c0', live: false,
@@ -22,6 +27,7 @@
       notes: ['Static copy of the original compiled pages', 'Predates the design system, so it isn’t served live. Opens the source snapshot.'],
     },
   ];
+
 
   document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, +(el.dataset.size || 20)); });
   document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.brandMark + '<span class="brand-word">novra</span>'; });

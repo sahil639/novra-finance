@@ -61,7 +61,7 @@
       $('[data-tier-desc]').textContent = t ? t.desc : 'Try any rate to compare. Actual rates vary with market demand.';
       $('[data-custom-wrap]').classList.toggle('hide', tier !== 'custom');
       const pts = Array.from({ length: 40 }, (_, i) => dep * Math.pow(1 + r, yrs * i / 39));
-      N.lineChart($('[data-chart]'), { data: pts.length > 1 && pts[39] !== pts[0] ? pts : pts.map((v, i) => v + i * 0.0001), height: 160, color: 'var(--accent1)', baseline: false, label: 'Projected balance' });
+      N.lineChart($('[data-chart]'), { data: pts.length > 1 && pts[39] !== pts[0] ? pts : pts.map((v, i) => v + i * 0.0001), height: 160, color: 'var(--chart-brand)', baseline: false, label: 'Projected balance' });
     }
 
     const dep = $('[data-dep]');

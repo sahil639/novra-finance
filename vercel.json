@@ -2,13 +2,55 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/trade", "destination": "/v3/trade", "permanent": false },
-    { "source": "/stocks", "destination": "/v3/stocks", "permanent": false },
-    { "source": "/invest", "destination": "/v3/invest", "permanent": false },
-    { "source": "/earn", "destination": "/v3/earn", "permanent": false },
-    { "source": "/portfolio", "destination": "/v3/portfolio", "permanent": false },
-    { "source": "/login", "destination": "/v3/login", "permanent": false },
-    { "source": "/signup", "destination": "/v3/login", "permanent": false },
-    { "source": "/signup/:path*", "destination": "/v3/login", "permanent": false }
+    {
+      "source": "/v3",
+      "destination": "/v4/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/:path*",
+      "destination": "/v4/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/trade",
+      "destination": "/v4/trade",
+      "permanent": false
+    },
+    {
+      "source": "/stocks",
+      "destination": "/v4/stocks",
+      "permanent": false
+    },
+    {
+      "source": "/invest",
+      "destination": "/v4/invest",
+      "permanent": false
+    },
+    {
+      "source": "/earn",
+      "destination": "/v4/earn",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/v4/portfolio",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/v4/login",
+      "permanent": false
+    },
+    {
+      "source": "/signup",
+      "destination": "/v4/login",
+      "permanent": false
+    },
+    {
+      "source": "/signup/:path*",
+      "destination": "/v4/login",
+      "permanent": false
+    }
   ]
 }

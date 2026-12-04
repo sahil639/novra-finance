@@ -27,8 +27,8 @@ def head(title, desc, path):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/novra/apple-touch-icon.png">
@@ -68,8 +68,8 @@ APP_PAGES = [
 ]
 
 for slug, script, title, desc in APP_PAGES:
-    out = f"v3/{slug}/index.html" if slug else "v3/index.html"
-    path = f"/v3/{slug}" if slug else "/v3/"
+    out = f"v4/{slug}/index.html" if slug else "v4/index.html"
+    path = f"/v4/{slug}" if slug else "/v4/"
     page(out, title, desc, path, "<main></main>", CORE + [f"/assets/pages/{script}.js"])
 
 page("index.html", "Novra · All versions", "Every version of the Novra prototype, plus its design system.", "/",

@@ -46,9 +46,9 @@
 
   // Swatches
   const groups = [
-    ['Surfaces', 'Backgrounds and fills', ['surface1', 'surface1-hovered', 'surface2', 'surface2-hovered', 'surface3', 'surface3-hovered', 'surface3-solid']],
+    ['Surfaces', 'Backgrounds and fills', ['bg-page', 'surface1', 'surface1-hovered', 'surface2', 'surface2-hovered', 'surface3', 'surface3-hovered', 'surface3-solid']],
     ['Neutrals', 'Text and icons', ['neutral1', 'neutral1-hovered', 'neutral2', 'neutral3']],
-    ['Accent', 'Primary actions, focus, brand', ['accent1', 'accent1-hovered', 'accent2', 'accent2-hovered', 'accent2-solid', 'on-accent']],
+    ['Brand', 'Novra lime, ink and their supporting tones', ['accent1', 'accent1-hovered', 'accent2', 'accent2-hovered', 'accent2-solid', 'accent-text', 'on-accent', 'chart-brand', 'ink', 'ink-raised', 'on-ink', 'on-ink-muted']],
     ['Status', 'Gains, warnings, losses and errors', ['success', 'success-secondary', 'warning', 'warning-secondary', 'critical', 'critical-hovered', 'critical-secondary', 'scrim']],
     ['Asset marks', 'Logo and avatar fills', Array.from({ length: 12 }, (_, i) => 'mark-' + (i + 1))],
   ];
@@ -72,7 +72,7 @@
     ['size-icon-sm', 'Small icons in pills and deltas'], ['size-icon', 'Default icons'], ['size-icon-lg', 'Bottom bar and large icons'],
     ['size-control-sm', 'Small buttons, pills, chips'], ['size-control', 'Default buttons, search, icon buttons'], ['size-control-lg', 'Large CTAs, inputs'],
     ['size-avatar-sm', 'Logo in token pill'], ['size-avatar-md', 'Logo in lists'], ['size-avatar', 'Default logo'], ['size-avatar-lg', 'Header logo, flip button'],
-    ['size-row', 'Table row height'], ['size-nav', 'Top nav height'], ['size-switch', 'Switch width'], ['size-tile-sm', 'Small tiles'], ['size-tile', 'Product tiles'], ['size-specimen', 'Specimen blocks'],
+    ['size-row', 'Table row height'], ['size-nav-item', 'Sidebar row'], ['size-topbar', 'Top bar height'], ['width-sidebar', 'Sidebar width'], ['width-book', 'Order book column'], ['width-order', 'Order form column'], ['width-app', 'App content max width'], ['size-donut', 'Donut charts'], ['size-switch', 'Switch width'], ['size-tile-sm', 'Small tiles'], ['size-tile', 'Product tiles'], ['size-specimen', 'Specimen blocks'],
     ['col-xs', 'Narrow numeric column'], ['col-sm', 'Numeric column'], ['col-md', 'Price or chart column'], ['col-lg', 'Wide numeric column'], ['col-xl', 'Name column minimum'],
     ['width-field', 'Inline search and filters'], ['width-menu', 'Dropdown menus'], ['width-search', 'Nav search'], ['width-modal', 'Modals, order panel'], ['width-panel', 'Buy card'],
     ['width-text', 'Readable paragraph width'], ['width-table', 'Minimum width of scrolling tables'], ['width-content', 'Page content'], ['width-wide', 'Wide pages (Trade)'],
@@ -92,7 +92,7 @@
   ].map(([k, d]) => `<div class="trow ds-bp-cols"><code class="ds-code">--bp-${k}</code><span class="r tnum">${v('--bp-' + k)}</span><span class="t-small n2">${d}</span></div>`).join('');
 
   // Buttons matrix
-  const kinds = [['btn-primary', 'Primary'], ['btn-soft', 'Soft'], ['btn-secondary', 'Secondary'], ['btn-ghost', 'Ghost'], ['btn-success', 'Success'], ['btn-critical', 'Critical']];
+  const kinds = [['btn-primary', 'Primary'], ['btn-ink', 'Ink'], ['btn-soft', 'Soft'], ['btn-secondary', 'Secondary'], ['btn-ghost', 'Ghost'], ['btn-success', 'Success'], ['btn-critical', 'Critical']];
   document.querySelector('[data-buttons]').innerHTML = `<div class="ds-state-row t-caption n2"><span></span><span>Default</span><span>Hover (forced)</span><span>Active (forced)</span><span>Disabled</span></div>` +
     kinds.map(([k, l]) => `<div class="ds-state-row"><span class="t-label-sm">${l}</span><button class="btn ${k}">${l}</button><button class="btn ${k} is-hover">${l}</button><button class="btn ${k} is-active">${l}</button><button class="btn ${k}" disabled>${l}</button></div>`).join('');
 

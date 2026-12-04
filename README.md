@@ -6,14 +6,14 @@ Static prototype of the Novra product screens. All figures are sample data.
 |---|---|
 | `/` | Version hub. Lists every version with notes and links to the design system |
 | `/design-system` | Fonts, type scale, colour, spacing, sizes, radius, shadow, breakpoints and every component with states and usage notes |
-| `/v3/` | Current version: Home, `/v3/trade`, `/v3/stocks`, `/v3/invest`, `/v3/earn`, `/v3/portfolio`, `/v3/login` |
+| `/v4/` | Current version: Home, `/v4/trade`, `/v4/stocks`, `/v4/invest`, `/v4/earn`, `/v4/portfolio`, `/v4/login` |
 
-Old top-level routes (`/trade`, `/login`, `/signup`, …) redirect to v3 (see `vercel.json`).
+Old top-level routes (`/trade`, `/login`, `/signup`, …) redirect to v4 (see `vercel.json`).
 
 ## Design system
 
 - **Two fonts only:** Inter Tight (`--font-display`) for headings, display text and large numbers, and Inter (`--font-body`) for everything else.
-- **Tokens:** every colour, type style, spacing step, size, radius, shadow and breakpoint is a CSS variable in `assets/novra.css`. Colour, radius, shadow and weight values follow Uniswap's published system.
+- **Tokens:** every colour, type style, spacing step, size, radius, shadow and breakpoint is a CSS variable in `assets/novra.css`. Brand is Novra lime (#dcff34) on ink. Structure follows Uniswap's design principles: type scale, 4px grid, radii, soft surfaces.
 - **Rule:** pages and components use tokens only. No one-off values.
 
 ## Structure

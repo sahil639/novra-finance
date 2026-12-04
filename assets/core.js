@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const APP = '/v3';
+  const APP = '/v4';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
@@ -107,6 +107,12 @@
     candles: '<path d="M7 4v16M17 4v16"/><rect x="5" y="8" width="4" height="7" rx="1"/><rect x="15" y="6" width="4" height="9" rx="1"/>',
     line: '<path d="M3 17l5-5 4 3 9-9"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    spend: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+    account: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+    activity: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/>',
   };
   function icon(name, size, cls) {
@@ -121,7 +127,7 @@
   function delta(v, cls) {
     return `<span class="delta ${v >= 0 ? 'up' : 'down'} ${cls || ''}">${deltaArrow(v)}${fmt.pct(v)}</span>`;
   }
-  const brandMark = '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9.5 23V9h2.6l7.4 9.6V9h2.6v14h-2.6l-7.4-9.6V23z" fill="var(--on-accent)"/></svg>';
+  const brandMark = '<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent1)"/><path d="M9.5 23V9h2.6l7.4 9.6V9h2.6v14h-2.6l-7.4-9.6V23z" fill="var(--on-accent)"/></svg>';
 
   // Logo chip for an asset: colour comes from the --mark-* palette
   function logo(sym, mark, size, square) {
@@ -178,73 +184,102 @@
     return m;
   }
 
-  /* ---------- Navigation ---------- */
+  /* ---------- App shell (Novra layout: sidebar + top bar) ---------- */
   const TABS = [
     { id: 'home', label: 'Home', href: APP + '/', icon: 'home' },
+    { id: 'spend', label: 'Spend', icon: 'spend', soon: true },
     { id: 'trade', label: 'Trade', href: APP + '/trade', icon: 'trade' },
     { id: 'stocks', label: 'Stocks', href: APP + '/stocks', icon: 'stocks' },
-    { id: 'invest', label: 'Invest', href: APP + '/invest', icon: 'invest' },
     { id: 'earn', label: 'Earn', href: APP + '/earn', icon: 'earn' },
-    { id: 'portfolio', label: 'Portfolio', href: APP + '/portfolio', icon: 'portfolio' },
+    { id: 'invest', label: 'Invest', href: APP + '/invest', icon: 'invest' },
+    { id: 'portfolio', label: 'My Portfolio', short: 'Portfolio', href: APP + '/portfolio', icon: 'portfolio' },
+    { id: 'account', label: 'Account', icon: 'account', soon: true },
+    { id: 'activity', label: 'Activity', icon: 'activity', soon: true },
   ];
 
-  function renderNav(active) {
-    const nav = h(`<nav class="nav" aria-label="Main">
-      <div class="nav-left">
-        <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
-        <div class="nav-tabs">${TABS.filter(t => t.id !== 'home').map(t => `<a class="nav-tab ${t.id === active ? 'active' : ''}" href="${t.href}" ${t.id === active ? 'aria-current="page"' : ''}>${t.label}</a>`).join('')}</div>
-      </div>
-      <div class="nav-center">
-        <label class="search" data-search>
-          ${icon('search', 20)}
-          <input type="search" placeholder="Search stocks, markets and funds" aria-label="Search" autocomplete="off">
-          <span class="kbd">/</span>
-        </label>
-      </div>
-      <div class="nav-right">
-        <button class="icon-btn nav-search-icon" data-open-search aria-label="Search">${icon('search', 24)}</button>
+  function totalBalance() {
+    const D = window.NovraData; if (!D) return 0;
+    const t = D.holdings.reduce((a, x) => a + x.qty * x.price, 0);
+    return t + perpValue() + D.invested.reduce((a, i) => a + i.value, 0) + D.earnBalance;
+  }
+  // Margin plus open PnL across perp positions
+  function perpValue() {
+    const D = window.NovraData; if (!D) return 0;
+    return D.positions.reduce((a, p) => { const m = D.markets.find(x => x.sym === p.sym); return a + (p.size * p.entry) / p.lev + (m.price - p.entry) * p.size * (p.side === 'Long' ? 1 : -1); }, 0);
+  }
+
+  function renderShell(active, main) {
+    const app = h('<div class="app"></div>');
+    const side = h(`<aside class="sidebar" aria-label="Main">
+      <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
+      ${TABS.map(t => t.soon
+        ? `<span class="side-item soon" aria-disabled="true">${icon(t.icon)}${t.label}<span class="badge">Soon</span></span>`
+        : `<a class="side-item ${t.id === active ? 'active' : ''}" href="${t.href}" ${t.id === active ? 'aria-current="page"' : ''}>${icon(t.icon)}${t.label}</a>`).join('')}
+      <div class="side-foot"><button class="side-item" data-referral style="width:100%">${icon('gift')}Referrals</button></div>
+    </aside>`);
+    const col = h('<div class="app-main"></div>');
+    const top = h(`<header class="topbar">
+      <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
+      <label class="search" data-search>${icon('search', 18)}<input type="search" placeholder="Search assets, markets or actions" aria-label="Search" autocomplete="off"><span class="kbd">/</span></label>
+      <div class="topbar-right">
+        <button class="icon-btn nav-search-icon" data-open-search aria-label="Search">${icon('search', 22)}</button>
+        <div data-bal></div>
         <div style="position:relative"><button class="icon-btn" data-settings aria-label="Preferences" aria-haspopup="menu">${icon('settings', 22)}</button></div>
         <div data-acct></div>
       </div>
-    </nav>`);
-    document.body.prepend(nav);
+    </header>`);
+    app.appendChild(side); app.appendChild(col);
+    col.appendChild(top); col.appendChild(main);
+    document.body.prepend(app);
 
-    const bar = h(`<nav class="bottom-bar" aria-label="Main">${TABS.filter(t => t.id !== 'invest').map(t => `<a href="${t.href}" class="${t.id === active ? 'active' : ''}">${icon(t.icon, 24)}<span>${t.label}</span></a>`).join('')}</nav>`);
+    const bar = h(`<nav class="bottom-bar" aria-label="Main">${TABS.filter(t => !t.soon && t.id !== 'invest').map(t => `<a href="${t.href}" class="${t.id === active ? 'active' : ''}">${icon(t.icon, 24)}<span>${t.short || t.label}</span></a>`).join('')}</nav>`);
     document.body.appendChild(bar);
     document.body.classList.add('has-bottom-bar');
 
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 0), { passive: true });
-
     function renderAcct() {
-      const slot = nav.querySelector('[data-acct]');
       const u = auth.user();
-      slot.innerHTML = u
-        ? `<div style="position:relative"><button class="account" data-acct-btn aria-haspopup="menu">
-             <span class="logo md" style="background: var(--mark-10)">${esc(u.initials)}</span>
-             <span class="acct-name t-label">${esc(u.handle)}</span></button></div>`
-        : `<button class="btn btn-soft btn-pill" data-login>Log in</button>`;
+      top.querySelector('[data-bal]').innerHTML = u ? `<span class="balance-pill">${icon('wallet', 18)}${fmt.usd(totalBalance())}</span>` : '';
+      top.querySelector('[data-acct]').innerHTML = u
+        ? `<div style="position:relative"><button class="account" data-acct-btn aria-haspopup="menu"><span class="logo md" style="background: var(--ink); color: var(--accent1)">${esc(u.initials)}</span><span class="acct-name t-label">${esc(u.handle)}</span>${icon('chevronDown', 16)}</button></div>`
+        : `<button class="btn btn-primary" data-login>Log in</button>`;
     }
     renderAcct();
     document.addEventListener('novra:auth', renderAcct);
 
-    nav.addEventListener('click', e => {
-      if (e.target.closest('[data-login]')) loginModal();
-      const ab = e.target.closest('[data-acct-btn]');
-      if (ab) openMenu(ab, acctMenu());
-      const sb = e.target.closest('[data-settings]');
-      if (sb) openMenu(sb, settingsMenu());
+    app.addEventListener('click', e => {
+      if (e.target.closest('[data-login]') && e.target.closest('.topbar')) loginModal();
+      const ab = e.target.closest('[data-acct-btn]'); if (ab) openMenu(ab, acctMenu());
+      const sb = e.target.closest('[data-settings]'); if (sb) openMenu(sb, settingsMenu());
       if (e.target.closest('[data-open-search]')) openSearchModal();
+      if (e.target.closest('[data-referral]')) referralModal();
     });
-
-    // Search
-    const input = nav.querySelector('[data-search] input');
-    wireSearch(nav.querySelector('[data-search]'), input);
+    const input = top.querySelector('[data-search] input');
+    wireSearch(top.querySelector('[data-search]'), input);
     document.addEventListener('keydown', e => {
-      if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) {
+      if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) {
         e.preventDefault();
-        if (getComputedStyle(nav.querySelector('.nav-center')).display === 'none') openSearchModal(); else input.focus();
+        if (getComputedStyle(top.querySelector('[data-search]')).display === 'none') openSearchModal(); else input.focus();
       }
     });
+  }
+
+  function referralModal() {
+    const code = 'ALEX-7K2M';
+    const m = modal({ title: 'Invite friends', body: `<div class="col gap-16">
+      <p class="t-body n2">Share your code or link. Friends get a smoother onboarding, and you earn trading perks when they join.</p>
+      <div class="well pad"><span class="t-small n2">Referral reward</span><div class="t-h4 mt-4">1 month of fee-free trading for every 5 friends</div></div>
+      <div class="field"><span class="field-label">Your referral code</span><div class="row gap-8"><input class="input" value="${code}" readonly aria-label="Referral code"><button class="btn btn-secondary btn-lg" data-copy="${code}">${icon('copy', 18)}Copy</button></div></div>
+      <div class="field"><span class="field-label">Referral link</span><div class="row gap-8"><input class="input" value="https://novra.app/r/${code}" readonly aria-label="Referral link"><button class="btn btn-secondary btn-lg" data-copy="https://novra.app/r/${code}">${icon('copy', 18)}Copy</button></div></div>
+    </div>` });
+    m.body.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { try { navigator.clipboard.writeText(b.dataset.copy); } catch (e) { /* clipboard unavailable */ } toast('Copied', b.dataset.copy); });
+  }
+
+  // Donut chart. parts: [{value, color}]
+  function donut(parts, center, ringColor) {
+    const total = parts.reduce((a, p) => a + p.value, 0) || 1, r = 15.5, c = 2 * Math.PI * r;
+    let off = 0;
+    const segs = parts.map(p => { const len = (p.value / total) * c; const seg = `<circle r="${r}" cx="18" cy="18" fill="none" stroke="${p.color}" stroke-width="4" stroke-dasharray="${Math.max(0, len - 0.6)} ${c}" stroke-dashoffset="${-off}"/>`; off += len; return seg; }).join('');
+    return `<div class="donut"><svg viewBox="0 0 36 36" aria-hidden="true"><circle r="${r}" cx="18" cy="18" fill="none" stroke="${ringColor || 'var(--surface3)'}" stroke-width="4"/>${segs}</svg><div class="donut-center">${center || ''}</div></div>`;
   }
 
   let openMenuEl = null;
@@ -264,7 +299,7 @@
     const u = auth.user();
     const el = h(`<div class="menu" role="menu">
       <div class="row gap-12" style="padding: var(--space-8) var(--space-12) var(--space-12)">
-        <span class="logo" style="background: var(--mark-10)">${esc(u.initials)}</span>
+        <span class="logo" style="background: var(--ink); color: var(--accent1)">${esc(u.initials)}</span>
         <div><div class="t-label">${esc(u.name)}</div><div class="t-small n2">${esc(u.handle)}</div></div>
       </div>
       <a class="menu-item" href="${APP}/portfolio" role="menuitem">${icon('portfolio')}Portfolio</a>
@@ -421,19 +456,20 @@
     return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
   }
 
-  function footer() {
-    document.body.appendChild(h(`<footer class="footer">
-      <div class="row gap-8 accent">${brandMark}<span class="n2">© 2026 Novra · Prototype. All figures are sample data.</span></div>
-      <div class="row gap-24 wrap"><a href="/">All versions</a><a href="/design-system">Design system</a><a href="${APP}/login">Log in</a></div>
+  function footer(col) {
+    col.appendChild(h(`<footer class="footer">
+      <span>© 2026 Novra · Prototype. All figures are sample data.</span>
+      <div class="row gap-24 wrap"><a href="/">All versions</a><a href="/design-system">Design system</a></div>
     </footer>`));
   }
 
   function mount(active, render) {
-    renderNav(active);
-    const main = $('main') || document.body.appendChild(h('<main></main>'));
+    const main = document.querySelector('main') || h('<main></main>');
+    main.remove();
+    renderShell(active, main);
     render(main);
-    footer();
+    footer(main.parentElement);
   }
 
-  window.Novra = { APP, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
+  window.Novra = { APP, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
 })();
