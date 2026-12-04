@@ -67,6 +67,7 @@ APP_PAGES = [
     ("earn", "earn", "Earn · Novra", "Earn yield on idle USDC while it stays available to trade."),
     ("portfolio", "portfolio", "Portfolio · Novra", "Your stocks, positions, investments and earnings in one place."),
     ("login", "login", "Log in · Novra", "Log in to the Novra demo with one click."),
+    ("signup", "signup", "Create your account · Novra", "Create a Novra account: verify your email, set a password, verify your identity and secure your account."),
 ]
 
 for slug, script, title, desc in APP_PAGES:

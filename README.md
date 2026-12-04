@@ -7,7 +7,7 @@ Static prototype of the Novra product screens. All figures are sample data.
 | `/` | Version hub. Lists the current version and links to the design system |
 | `/prd` | Product requirements, rendered from `src/prd.md` |
 | `/design-system` | Fonts, type scale, colour, spacing, sizes, radius, shadow, breakpoints and every component with states and usage notes |
-| `/v4/` | Current version: Home, `/v4/trade`, `/v4/stocks`, `/v4/invest`, `/v4/earn`, `/v4/portfolio`, `/v4/login` |
+| `/v4/` | Current version: Home, `/v4/trade`, `/v4/stocks`, `/v4/invest`, `/v4/earn`, `/v4/portfolio`, `/v4/login`, `/v4/signup` |
 
 Old top-level routes (`/trade`, `/login`, `/signup`, …) redirect to v4 (see `vercel.json`).
 

@@ -44,12 +44,12 @@
     },
     {
       "source": "/signup",
-      "destination": "/v4/login",
+      "destination": "/v4/signup",
       "permanent": false
     },
     {
       "source": "/signup/:path*",
-      "destination": "/v4/login",
+      "destination": "/v4/signup",
       "permanent": false
     }
   ]

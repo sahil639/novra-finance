@@ -4,7 +4,7 @@
   const versions = [
     {
       id: 'v4', title: 'Novra app', date: 'Dec 4, 2026', href: '/v4/',
-      pages: [['Home', '/v4/'], ['Trade', '/v4/trade'], ['Stocks', '/v4/stocks'], ['Invest', '/v4/invest'], ['Earn', '/v4/earn'], ['My Portfolio', '/v4/portfolio'], ['Log in', '/v4/login']],
+      pages: [['Home', '/v4/'], ['Trade', '/v4/trade'], ['Stocks', '/v4/stocks'], ['Invest', '/v4/invest'], ['Earn', '/v4/earn'], ['My Portfolio', '/v4/portfolio'], ['Log in', '/v4/login'], ['Sign up', '/v4/signup']],
     },
   ];
 
