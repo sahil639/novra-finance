@@ -1,9 +1,9 @@
 /* ==========================================================================
    Novra Design System — tokens + components
    Single source of truth for every page. Documented at /design-system.
-   Brand: Novra lime (#dcff34) on ink (#0b0b0a). Structure follows Uniswap's
-   design principles: semantic surface/neutral tokens, a fixed type scale with
-   485/535 weights, a 4px spacing grid, generous radii and soft shadows.
+   Brand: Novra lime (#dcff34) on ink (#0b0b0a). Semantic surface/neutral
+   tokens, a fixed type scale with 485/535 weights, a 4px spacing grid,
+   consistent radii and soft shadows.
    Rule: components and pages reference tokens only — no one-off values.
    ========================================================================== */
 
