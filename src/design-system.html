@@ -1,0 +1,260 @@
+<nav class="nav scrolled" aria-label="Documentation">
+  <div class="nav-left">
+    <a class="brand" href="/" aria-label="All versions" data-brand></a>
+    <div class="nav-tabs"><a class="nav-tab" href="/">Versions</a><a class="nav-tab active" href="/design-system" aria-current="page">Design system</a></div>
+  </div>
+  <div class="nav-center"></div>
+  <div class="nav-right">
+    <div class="seg" data-theme-seg></div>
+    <a class="btn btn-soft btn-pill" href="/v3/">Open v3</a>
+  </div>
+</nav>
+
+<main class="page ds">
+  <header class="ds-hero">
+    <span class="badge accent">Design system · v3</span>
+    <h1 class="t-h1 mt-16">Novra design system</h1>
+    <p class="t-body-lg n2 mt-12 ds-lede">The tokens and components every Novra page is built from. Everything here renders from <code class="ds-code">/assets/novra.css</code>. Colour, radius, shadow and weight values follow Uniswap's published system. Values shown are read live from the CSS, so this page always matches the product.</p>
+    <nav class="row gap-8 wrap mt-24" aria-label="Sections">
+      <a class="chip" href="#typography">Typography</a><a class="chip" href="#color">Colour</a><a class="chip" href="#spacing">Spacing</a><a class="chip" href="#radius">Radius</a><a class="chip" href="#shadow">Shadow</a><a class="chip" href="#breakpoints">Breakpoints</a><a class="chip" href="#components">Components</a>
+    </nav>
+  </header>
+
+  <!-- ================= Typography ================= -->
+  <section id="typography" class="ds-section">
+    <h2 class="t-h2">Typography</h2>
+    <p class="t-body n2 mt-8 ds-lede">Exactly two fonts. Inter Tight sets headings, display text and large numbers. Inter sets body text, UI labels and captions. Both use two weights: Book (485) and Medium (535). Never load or reference any other font.</p>
+    <div class="grid-2 mt-24">
+      <div class="card pad-lg">
+        <div class="row between"><span class="badge accent">Primary · display</span><code class="ds-code">--font-display</code></div>
+        <div class="ds-font-sample mt-24" style="font-family: var(--font-display)">Aa</div>
+        <div class="t-h3 mt-16">Inter Tight</div>
+        <p class="t-small n2 mt-8">Headings H1–H6, display, prices, balances, heading tabs and the wordmark.</p>
+        <div class="t-h4 mt-16" style="font-weight: var(--weight-book)">Book 485 · ABCDEFG abcdefg 0123456789</div>
+        <div class="t-h4 mt-4" style="font-weight: var(--weight-medium)">Medium 535 · ABCDEFG abcdefg 0123456789</div>
+      </div>
+      <div class="card pad-lg">
+        <div class="row between"><span class="badge">Secondary · body</span><code class="ds-code">--font-body</code></div>
+        <div class="ds-font-sample mt-24" style="font-family: var(--font-body)">Aa</div>
+        <div class="t-h3 mt-16" style="font-family: var(--font-body)">Inter</div>
+        <p class="t-small n2 mt-8">Paragraphs, labels, buttons, inputs, table cells, captions and helper text.</p>
+        <div class="t-body-lg mt-16">Book 485 · ABCDEFG abcdefg 0123456789</div>
+        <div class="t-label-lg mt-4">Medium 535 · ABCDEFG abcdefg 0123456789</div>
+      </div>
+    </div>
+    <h3 class="t-h4 mt-48">Type scale</h3>
+    <p class="t-small n2 mt-4">Use the classes in the first column. Sizes, line heights and tracking are fixed tokens. Display, H1, H2 and H3 step down below 768px.</p>
+    <div class="table mt-16"><div class="table-scroll"><div class="ds-type" data-type-scale></div></div></div>
+  </section>
+
+  <!-- ================= Colour ================= -->
+  <section id="color" class="ds-section">
+    <h2 class="t-h2">Colour</h2>
+    <p class="t-body n2 mt-8 ds-lede">Semantic tokens switch between light and dark automatically. Use surfaces for backgrounds, neutrals for text and icons, accent for the main action, and status colours only for meaning. Use the theme switch above to see both modes.</p>
+    <div data-swatches></div>
+  </section>
+
+  <!-- ================= Spacing ================= -->
+  <section id="spacing" class="ds-section">
+    <h2 class="t-h2">Spacing</h2>
+    <p class="t-body n2 mt-8 ds-lede">A 4px grid with 2px and 6px half-steps for tight UI. Use the same step for related gaps: 4–8 inside a control, 12–16 between controls, 24–48 between sections, 64–96 between page bands.</p>
+    <div class="card pad-lg mt-24 col gap-12" data-spacing></div>
+    <h3 class="t-h4 mt-48">Sizes and widths</h3>
+    <p class="t-small n2 mt-4">Fixed dimensions for controls, avatars, rows, table columns and layout widths.</p>
+    <div class="table mt-16"><div class="table-scroll"><div class="ds-type" data-sizes></div></div></div>
+  </section>
+
+  <!-- ================= Radius ================= -->
+  <section id="radius" class="ds-section">
+    <h2 class="t-h2">Radius</h2>
+    <p class="t-body n2 mt-8 ds-lede">Larger surfaces get larger radii. Badges 8, buttons and menu rows 12, inputs and wells 16, cards, panels and tables 20, modals 24, pills and avatars full.</p>
+    <div class="ds-grid-6 mt-24" data-radius></div>
+  </section>
+
+  <!-- ================= Shadow ================= -->
+  <section id="shadow" class="ds-section">
+    <h2 class="t-h2">Shadow</h2>
+    <p class="t-body n2 mt-8 ds-lede">Shadows are subtle and mark elevation, not decoration. Short for raised controls (token pill, toggle knob), medium for hover and focus, large for floating layers (menus, modals, toasts).</p>
+    <div class="grid-3 mt-24" data-shadow></div>
+  </section>
+
+  <!-- ================= Breakpoints ================= -->
+  <section id="breakpoints" class="ds-section">
+    <h2 class="t-h2">Breakpoints</h2>
+    <p class="t-body n2 mt-8 ds-lede">Five breakpoints, shared with Uniswap. CSS can't read variables inside media queries, so every <code class="ds-code">@media</code> rule uses exactly these values.</p>
+    <div class="table mt-24" data-bps></div>
+  </section>
+
+  <!-- ================= Components ================= -->
+  <section id="components" class="ds-section">
+    <h2 class="t-h2">Components</h2>
+    <p class="t-body n2 mt-8 ds-lede">Each component lists its states and when to use it. States marked “forced” use a helper class so you can see them side by side.</p>
+
+    <!-- Buttons -->
+    <article class="ds-comp" id="buttons">
+      <div class="ds-comp-head"><h3 class="t-h3">Buttons</h3><code class="ds-code">.btn .btn-primary | -soft | -secondary | -ghost | -success | -critical</code></div>
+      <div class="card ds-demo"><div class="table-scroll"><div class="ds-states" data-buttons></div></div></div>
+      <div class="row gap-12 wrap mt-16">
+        <button class="btn btn-primary btn-sm">Small 32</button><button class="btn btn-primary">Default 40</button><button class="btn btn-primary btn-lg">Large 56</button><button class="btn btn-soft btn-pill">Pill</button>
+      </div>
+      <ul class="ds-notes t-small n2">
+        <li><b class="n1">Primary</b>: the one main action in a view (Review, Confirm, Invest). Use at most one per view.</li>
+        <li><b class="n1">Soft</b>: prominent entry points that aren't the final step (Log in, Get started).</li>
+        <li><b class="n1">Secondary</b>: alternative actions next to a primary (Earn next to Buy).</li>
+        <li><b class="n1">Ghost</b>: low-emphasis actions such as View all and Cancel.</li>
+        <li><b class="n1">Success / Critical</b>: only for direction-carrying trades (Long/Buy, Short/Sell) and destructive confirmations.</li>
+        <li>Large (56) is for the final CTA in a panel or modal. Default (40) is for toolbars and the nav. Small (32) is for inline links in section headers. Disabled buttons say why, for example “Enter an amount”.</li>
+      </ul>
+    </article>
+
+    <!-- Inputs -->
+    <article class="ds-comp" id="inputs">
+      <div class="ds-comp-head"><h3 class="t-h3">Form inputs</h3><code class="ds-code">.field .input .search .panel</code></div>
+      <div class="card ds-demo">
+        <div class="grid-4">
+          <div class="field"><label class="field-label" for="i1">Default</label><input id="i1" class="input" placeholder="Placeholder"></div>
+          <div class="field"><label class="field-label" for="i2">Focus (forced)</label><input id="i2" class="input is-focus" value="alex@novra.app"></div>
+          <div class="field"><label class="field-label" for="i3">Error</label><input id="i3" class="input is-error" value="12"><span class="field-hint is-error">Minimum is $100</span></div>
+          <div class="field"><label class="field-label" for="i4">Disabled</label><input id="i4" class="input" value="Locked" disabled></div>
+        </div>
+        <div class="grid-2 mt-24">
+          <div class="field"><span class="field-label">Select</span><select class="input select" aria-label="Sort"><option>Featured</option><option>Lowest minimum</option></select></div>
+          <div class="field"><span class="field-label">Search</span><label class="search" style="width: 100%"><span data-icon="search"></span><input type="search" placeholder="Search stocks, markets and funds" aria-label="Search demo"><span class="kbd">/</span></label></div>
+        </div>
+        <div class="grid-2 mt-24">
+          <div class="swap-card">
+            <div class="panel"><div class="panel-label">You pay</div><div class="amount-row"><input class="amount" placeholder="0" inputmode="decimal" aria-label="Amount demo"><span class="token-pill"><span class="logo sm" style="background: var(--mark-4)">U</span>USD</span></div><div class="panel-foot"><span>Balance $18,240.55</span><button class="max-btn">Max</button></div></div>
+            <button class="flip" aria-label="Flip"><span data-icon="arrowDown"></span></button>
+            <div class="panel"><div class="panel-label">You receive</div><div class="amount-row"><div class="amount n3">0</div><button class="token-pill"><span class="logo sm" style="background: var(--mark-7)">N</span>NVDA<span data-icon="chevronDown"></span></button></div><div class="panel-foot"><span>1 NVDA = $142.18</span></div></div>
+          </div>
+          <ul class="ds-notes t-small n2" style="margin-top: var(--space-0)">
+            <li><b class="n1">Input</b>: one field per value, with a label above it. Show errors below in critical text and keep the value.</li>
+            <li><b class="n1">Search</b>: the global search in the nav and filters on list pages. The <span class="kbd">/</span> key focuses it.</li>
+            <li><b class="n1">Amount panel</b>: money entry in buy, trade, invest and earn flows. The amount uses the display font at H2 size, the asset sits in a token pill, and the footer holds balance and quick amounts.</li>
+            <li><b class="n1">Flip button</b>: overlaps two panels to switch or pick the asset.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Selection -->
+    <article class="ds-comp" id="selection">
+      <div class="ds-comp-head"><h3 class="t-h3">Selection controls</h3><code class="ds-code">.pills .seg .chip .htabs .switch .slider</code></div>
+      <div class="card ds-demo col gap-24">
+        <div class="row gap-48 wrap">
+          <div class="col gap-8"><span class="t-caption n2">Pills: default, active, disabled</span><div class="pills"><button class="pill">1H</button><button class="pill active">1D</button><button class="pill">1W</button><button class="pill" disabled>All</button></div></div>
+          <div class="col gap-8"><span class="t-caption n2">Segmented control</span><div class="seg"><button class="pill long active">Long</button><button class="pill short">Short</button></div></div>
+          <div class="col gap-8"><span class="t-caption n2">Segmented, short active</span><div class="seg"><button class="pill long">Long</button><button class="pill short active">Short</button></div></div>
+        </div>
+        <div class="col gap-8"><span class="t-caption n2">Filter chips: active, default</span><div class="row gap-8 wrap"><button class="chip active">All</button><button class="chip">Fixed income</button><button class="chip">ETFs</button><button class="chip"><span data-icon="filter" data-size="16"></span>All sectors<span data-icon="chevronDown" data-size="16"></span></button></div></div>
+        <div class="col gap-8"><span class="t-caption n2">Heading tabs</span><div class="htabs"><button class="htab active">All</button><button class="htab">Stocks</button><button class="htab">ETFs</button></div></div>
+        <div class="row gap-48 wrap">
+          <div class="col gap-8"><span class="t-caption n2">Switch</span><div class="row gap-12"><button class="switch" role="switch" aria-checked="true" aria-label="On" data-toggle></button><button class="switch" role="switch" aria-checked="false" aria-label="Off" data-toggle></button></div></div>
+          <div class="col gap-8 grow" style="max-width: var(--width-menu)"><span class="t-caption n2">Slider (leverage)</span><input type="range" class="slider" min="1" max="50" value="5" aria-label="Slider demo"></div>
+        </div>
+      </div>
+      <ul class="ds-notes t-small n2">
+        <li><b class="n1">Pills</b>: switch a view in place, such as chart ranges or order type. Keep labels short.</li>
+        <li><b class="n1">Segmented</b>: two to four mutually exclusive modes inside a form. Long/Short tints green or red.</li>
+        <li><b class="n1">Chips</b>: filters that narrow a list. The active chip inverts to neutral.</li>
+        <li><b class="n1">Heading tabs</b>: switch between top-level datasets on a page, such as Overview and Holdings.</li>
+        <li><b class="n1">Switch</b>: settings that apply immediately. <b class="n1">Slider</b>: bounded numbers where the range matters, such as leverage. Always show the value next to it.</li>
+      </ul>
+    </article>
+
+    <!-- Cards & data -->
+    <article class="ds-comp" id="cards">
+      <div class="ds-comp-head"><h3 class="t-h3">Cards, stats and wells</h3><code class="ds-code">.card .stat .well .details</code></div>
+      <div class="grid-3">
+        <div class="card pad-lg col gap-12"><span class="t-h5">Static card</span><span class="t-small n2">Bordered surface1 container. Groups related content.</span></div>
+        <a class="card pad-lg col gap-12" href="#cards"><span class="t-h5">Interactive card</span><span class="t-small n2">Links lift on hover with a medium shadow.</span></a>
+        <div class="col gap-12"><div class="stat"><div class="k">24h volume</div><div class="v">$8.1B</div></div><div class="well pad t-small">Well: inset surface2 area for a summary inside a card or modal.</div></div>
+      </div>
+      <div class="card pad mt-16" style="max-width: var(--width-modal)"><div class="details"><div class="line"><span>Entry price</span><span>$97,412.50</span></div><div class="line"><span>Trading fee (0.05%)</span><span>$2.44</span></div><div class="line"><span>Network fee</span><span class="up">Free</span></div></div></div>
+      <ul class="ds-notes t-small n2">
+        <li><b class="n1">Card</b>: groups related content. Use <code class="ds-code">pad</code> (16) for dense content and <code class="ds-code">pad-lg</code> (24) for feature content.</li>
+        <li><b class="n1">Stat</b>: one headline number with a label. Use in rows of 2–4.</li>
+        <li><b class="n1">Detail lines</b>: label and value pairs for costs and order details. List every fee on its own line.</li>
+      </ul>
+    </article>
+
+    <!-- Badges -->
+    <article class="ds-comp" id="badges">
+      <div class="ds-comp-head"><h3 class="t-h3">Badges, deltas and asset logos</h3><code class="ds-code">.badge .delta .logo</code></div>
+      <div class="card ds-demo col gap-24">
+        <div class="row gap-8 wrap"><span class="badge">Neutral</span><span class="badge success"><span class="dot"></span>Market open</span><span class="badge warning">Closing soon</span><span class="badge critical">Short 3x</span><span class="badge accent">5x</span></div>
+        <div class="row gap-24 wrap" data-deltas></div>
+        <div class="row gap-12 wrap" data-logos></div>
+      </div>
+      <ul class="ds-notes t-small n2">
+        <li><b class="n1">Badge</b>: short status or metadata, 1–3 words. Colour only when it carries meaning (open, closing soon, long/short).</li>
+        <li><b class="n1">Delta</b>: price change with an arrow and colour, so the change doesn't rely on colour alone.</li>
+        <li><b class="n1">Asset logo</b>: a circle for tradable assets and a rounded square for funds. Sizes are 24, 32, 40 and 48, coloured from the mark palette.</li>
+      </ul>
+    </article>
+
+    <!-- Table -->
+    <article class="ds-comp" id="table">
+      <div class="ds-comp-head"><h3 class="t-h3">Table</h3><code class="ds-code">.table .trow .thead</code></div>
+      <div class="table"><div class="trow thead ds-table-cols"><span>Name</span><button class="sortable r sorted">↓ Price</button><span class="r">1D</span></div><a class="trow ds-table-cols" href="#table"><span class="cell-name"><span class="logo md" style="background: var(--mark-7)">NVD</span>NVIDIA<span class="n2">NVDA</span></span><span class="r">$142.18</span><span class="r" data-delta="3.42"></span></a><a class="trow ds-table-cols" href="#table"><span class="cell-name"><span class="logo md" style="background: var(--mark-6)">TSL</span>Tesla<span class="n2">TSLA</span></span><span class="r">$357.09</span><span class="r" data-delta="-2.18"></span></a></div>
+      <ul class="ds-notes t-small n2">
+        <li>Use for lists of comparable items. Rows are 64px and the whole row is the link. Numbers align right with tabular figures. Sortable headers show an arrow on the active column. Wide tables scroll sideways inside the frame, never the page.</li>
+      </ul>
+    </article>
+
+    <!-- Callouts -->
+    <article class="ds-comp" id="callouts">
+      <div class="ds-comp-head"><h3 class="t-h3">Callouts</h3><code class="ds-code">.callout.info | .warning | .critical</code></div>
+      <div class="col gap-8" style="max-width: var(--width-panel)">
+        <div class="callout info"><span data-icon="info"></span><span>This offering is fully subscribed. Join the waitlist to hear about the next round.</span></div>
+        <div class="callout warning"><span data-icon="alert"></span><span><b>Read the terms.</b> 12-month lock-up, then quarterly.</span></div>
+        <div class="callout critical"><span data-icon="alert"></span><span><b>High liquidation risk.</b> A 1.9% move against you closes this position.</span></div>
+      </div>
+      <ul class="ds-notes t-small n2"><li>Inline messages about the current action. Put them right above the CTA they affect. Lead with a bold sentence, then say what to do.</li></ul>
+    </article>
+
+    <!-- Navigation -->
+    <article class="ds-comp" id="navigation">
+      <div class="ds-comp-head"><h3 class="t-h3">Navigation</h3><code class="ds-code">.nav .nav-tab .account .bottom-bar .menu</code></div>
+      <div class="ds-frame">
+        <div class="nav ds-static-nav">
+          <div class="nav-left"><span class="brand" data-brand></span><div class="nav-tabs"><span class="nav-tab active">Trade</span><span class="nav-tab">Stocks</span><span class="nav-tab">Invest</span></div></div>
+          <div class="nav-center"><label class="search" style="width: var(--width-field)"><span data-icon="search"></span><input placeholder="Search" aria-label="Search demo"></label></div>
+          <div class="nav-right"><span class="icon-btn"><span data-icon="settings"></span></span><button class="btn btn-soft btn-pill">Log in</button></div>
+        </div>
+      </div>
+      <div class="grid-2 mt-16">
+        <div class="ds-frame"><nav class="bottom-bar ds-static-bar" aria-label="Bottom bar demo"><a class="active"><span data-icon="home" data-size="24"></span>Home</a><a><span data-icon="trade" data-size="24"></span>Trade</a><a><span data-icon="stocks" data-size="24"></span>Stocks</a><a><span data-icon="earn" data-size="24"></span>Earn</a><a><span data-icon="portfolio" data-size="24"></span>Portfolio</a></nav></div>
+        <div class="menu ds-static-menu"><div class="menu-item"><span data-icon="portfolio"></span>Portfolio</div><div class="menu-item"><span data-icon="grid"></span>Design system</div><div class="menu-sep"></div><div class="menu-item"><span data-icon="logout"></span>Log out</div></div>
+      </div>
+      <ul class="ds-notes t-small n2">
+        <li><b class="n1">Top nav</b>: 72px. Wordmark and section tabs on the left, search in the centre, preferences and account on the right. The active tab turns neutral1, the rest stay neutral2.</li>
+        <li><b class="n1">Bottom bar</b>: replaces the tabs below 768px. Five destinations, icon above label.</li>
+        <li><b class="n1">Menu</b>: account and preferences dropdowns. Rows are 40px, with separators between groups.</li>
+      </ul>
+    </article>
+
+    <!-- Overlays -->
+    <article class="ds-comp" id="overlays">
+      <div class="ds-comp-head"><h3 class="t-h3">Modal, sheet and toast</h3><code class="ds-code">.scrim .modal .toast</code></div>
+      <div class="grid-2">
+        <div class="modal static"><div class="modal-head"><div class="t-h5">Review buy</div><span class="icon-btn"><span data-icon="close"></span></span></div><div class="col gap-12"><div class="well pad col gap-4"><span class="t-small n2">You pay</span><span class="t-h2">$100.00</span></div><button class="btn btn-primary btn-lg btn-full">Confirm buy</button></div></div>
+        <div class="col gap-16">
+          <div class="toast static"><span class="up"><span data-icon="check" data-size="24"></span></span><div><div class="t-label">Order placed</div><div class="t-small n2">Bought 0.7026 NVDA</div></div></div>
+          <div class="row gap-8 wrap"><button class="btn btn-secondary" data-demo-modal>Open modal</button><button class="btn btn-ghost" data-demo-toast>Show toast</button></div>
+        </div>
+      </div>
+      <ul class="ds-notes t-small n2">
+        <li><b class="n1">Modal</b>: focused tasks such as review, select and log in. Max width 420px, title on the left and close on the right. Escape and a tap outside close it. Below 768px it becomes a bottom sheet.</li>
+        <li><b class="n1">Toast</b>: confirms a completed action and disappears after 4 seconds. Never put a required decision in a toast.</li>
+      </ul>
+    </article>
+
+    <!-- Charts -->
+    <article class="ds-comp" id="charts">
+      <div class="ds-comp-head"><h3 class="t-h3">Charts</h3><code class="ds-code">Novra.lineChart · Novra.candleChart · Novra.sparkline</code></div>
+      <div class="grid-2"><div class="card pad"><div data-demo-line></div></div><div class="card pad"><div data-demo-candles></div></div></div>
+      <ul class="ds-notes t-small n2"><li>The line is green when the range is up and red when it's down. Earn projections use the accent. Hover or drag to scrub, and the headline number follows. A dashed baseline marks the starting value. Sparklines are for table rows only.</li></ul>
+    </article>
+  </section>
+</main>

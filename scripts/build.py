@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Generate every HTML page from one shared <head>, so all pages load the same
+two fonts, the same stylesheet and the same runtime.
+
+    python3 scripts/build.py
+"""
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://novra-finance.vercel.app"
+FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap"
+
+# Applied before first paint so dark mode never flashes light.
+THEME_BOOT = (
+    "<script>(function(){try{var p=JSON.parse(localStorage.getItem('novra.theme')||'\"system\"');"
+    "if(p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))"
+    "document.documentElement.classList.add('dark')}catch(e){}})()</script>"
+)
+
+
+def head(title, desc, path):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/novra/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}/novra/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="/assets/novra.css">
+{THEME_BOOT}
+</head>"""
+
+
+def page(out, title, desc, path, body, scripts):
+    tags = "\n".join(f'<script src="{s}"></script>' for s in scripts)
+    html = f"{head(title, desc, path)}\n<body>\n{body}\n{tags}\n</body>\n</html>\n"
+    target = ROOT / out
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html)
+    print("wrote", out)
+
+
+CORE = ["/assets/data.js", "/assets/core.js"]
+
+APP_PAGES = [
+    ("", "home", "Novra · Trade stocks, crypto and funds", "Buy US stocks from $1, trade perps with clear fees, and earn on idle cash."),
+    ("trade", "trade", "Trade · Novra", "Trade crypto perpetuals and US stocks with every fee shown before you sign."),
+    ("stocks", "stocks", "Stocks · Novra", "Browse US stocks and ETFs with prices, market cap and market hours."),
+    ("invest", "invest", "Invest · Novra", "Compare curated bonds, funds, ETFs and pre-IPO deals by terms and liquidity."),
+    ("earn", "earn", "Earn · Novra", "Earn yield on idle USDC while it stays available to trade."),
+    ("portfolio", "portfolio", "Portfolio · Novra", "Your stocks, positions, investments and earnings in one place."),
+    ("login", "login", "Log in · Novra", "Log in to the Novra demo with one click."),
+]
+
+for slug, script, title, desc in APP_PAGES:
+    out = f"v3/{slug}/index.html" if slug else "v3/index.html"
+    path = f"/v3/{slug}" if slug else "/v3/"
+    page(out, title, desc, path, "<main></main>", CORE + [f"/assets/pages/{script}.js"])
+
+page("index.html", "Novra · All versions", "Every version of the Novra prototype, plus its design system.", "/",
+     (ROOT / "src/hub.html").read_text(), CORE + ["/assets/pages/hub.js"])
+page("design-system/index.html", "Design system · Novra", "Fonts, tokens and components behind every Novra page.", "/design-system",
+     (ROOT / "src/design-system.html").read_text(), CORE + ["/assets/pages/design-system.js"])
