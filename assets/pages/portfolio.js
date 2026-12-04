@@ -101,7 +101,7 @@
 
       main.querySelectorAll('[data-spark]').forEach(el => {
         const x = tiles[+el.dataset.spark];
-        N.lineChart(el, { data: series('tile' + x.k, 24, x.v, 4 + +el.dataset.spark, 0.6), height: 72, color: x.lime ? 'var(--on-accent)' : 'var(--chart-brand)', baseline: false, label: x.k + ' trend' });
+        N.lineChart(el, { data: series('tile' + x.k, 24, x.v, 4 + +el.dataset.spark, 0.6), height: 56, color: x.lime ? 'var(--on-accent)' : 'var(--chart-brand)', baseline: false, label: x.k + ' trend' });
       });
       const [n, mult] = RANGES[range];
       const data = series('pf' + range, n, t.total, t.dayPct * mult, 0.8);
@@ -109,7 +109,7 @@
         const v = i === null ? t.total : data[i], d = v - data[0];
         main.querySelector('[data-chg]').innerHTML = `<span class="${d >= 0 ? 'up' : 'down'} tnum">${d >= 0 ? '+' : '-'}${fmt.usd(Math.abs(d))} (${N.fmt.signedPct(d / data[0] * 100)})</span> <span class="n2">over ${range}${i === null ? '' : ' · ' + fmt.usd(v)}</span>`;
       };
-      N.lineChart(main.querySelector('[data-chart]'), { data, height: 220, color: 'var(--chart-brand)', label: 'Portfolio value', onHover: show });
+      N.lineChart(main.querySelector('[data-chart]'), { data, height: 200, color: 'var(--chart-brand)', label: 'Portfolio value', onHover: show });
       show(null);
       main.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { range = b.dataset.r; render(); });
       if (location.hash === '#activity') setTimeout(() => document.getElementById('activity').scrollIntoView(), 0);

@@ -80,7 +80,7 @@
   ];
   document.querySelector('[data-sizes]').innerHTML = `<div class="trow thead ds-bp-cols"><span>Token</span><span class="r">Value</span><span>Use</span></div>` +
     sizes.map(([t, u]) => `<div class="trow ds-bp-cols"><code class="ds-code">--${t}</code><span class="r tnum t-small">${v('--' + t)}</span><span class="t-small n2">${u}</span></div>`).join('');
-  const radii = [['4', 'Bars, kbd'], ['8', 'Badges, max button'], ['12', 'Buttons, menu rows'], ['16', 'Inputs, wells, menus'], ['20', 'Cards, panels, tables'], ['24', 'Modals'], ['full', 'Pills, avatars']];
+  const radii = [['4', 'Badges, kbd'], ['8', 'Buttons, inputs, menu rows'], ['12', 'Amount panels, large buttons'], ['16', 'Cards, wells, tables, menus'], ['20', 'Modals'], ['full', 'Pills, avatars']];
   document.querySelector('[data-radius]').innerHTML = radii.map(([r, u]) => `<div class="col gap-8"><div class="ds-radius" style="border-radius: var(--radius-${r})"></div><code class="ds-code">--radius-${r}</code><span class="t-caption n2">${u}</span></div>`).join('');
   document.querySelector('[data-shadow]').innerHTML = [['short', 'Raised controls'], ['medium', 'Hover, focus'], ['large', 'Menus, modals, toasts']].map(([s, u]) => `<div class="ds-shadow" style="box-shadow: var(--shadow-${s})"><code class="ds-code">--shadow-${s}</code><span class="t-small n2">${u}</span></div>`).join('');
   document.querySelector('[data-bps]').innerHTML = `<div class="trow thead ds-bp-cols"><span>Token</span><span class="r">Width</span><span>What changes</span></div>` + [

@@ -86,7 +86,7 @@
           main.querySelector('[data-bal]').textContent = fmt.usd(v);
           main.querySelector('[data-chg]').innerHTML = `<span class="${d >= 0 ? 'up' : 'down'} tnum">${d >= 0 ? '+' : '-'}${fmt.usd(Math.abs(d))} (${N.fmt.signedPct(d / data[0] * 100)})</span> <span class="n2">${range === '1D' ? 'Today' : range}</span>`;
         };
-        N.lineChart(main.querySelector('[data-chart]'), { data, height: 140, color: 'var(--chart-brand)', label: 'Balance', onHover: show });
+        N.lineChart(main.querySelector('[data-chart]'), { data, height: 120, color: 'var(--chart-brand)', label: 'Balance', onHover: show });
         show(null);
         main.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { range = b.dataset.r; render(); });
       }

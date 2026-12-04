@@ -92,7 +92,7 @@
   <!-- ================= Radius ================= -->
   <section id="radius" class="ds-section">
     <h2 class="t-h2">Radius</h2>
-    <p class="t-body n2 mt-8 ds-lede">Larger surfaces get larger radii. Badges 8, buttons and menu rows 12, inputs and wells 16, cards, panels and tables 20, modals 24, pills and avatars full.</p>
+    <p class="t-body n2 mt-8 ds-lede">Larger surfaces get larger radii. Badges 4, buttons, inputs and menu rows 8, amount panels and large buttons 12, cards, wells and tables 16, modals 20, pills and avatars full.</p>
     <div class="ds-grid-6 mt-24" data-radius></div>
   </section>
 
@@ -120,7 +120,7 @@
       <div class="ds-comp-head"><h3 class="t-h3">Buttons</h3><code class="ds-code">.btn .btn-primary | -soft | -secondary | -ghost | -success | -critical</code></div>
       <div class="card ds-demo"><div class="table-scroll"><div class="ds-states" data-buttons></div></div></div>
       <div class="row gap-12 wrap mt-16">
-        <button class="btn btn-primary btn-sm">Small 32</button><button class="btn btn-primary">Default 40</button><button class="btn btn-primary btn-lg">Large 56</button><button class="btn btn-soft btn-pill">Pill</button>
+        <button class="btn btn-primary btn-sm">Small 28</button><button class="btn btn-primary">Default 36</button><button class="btn btn-primary btn-lg">Large 44</button><button class="btn btn-soft btn-pill">Pill</button>
       </div>
       <ul class="ds-notes t-small n2">
         <li><b class="n1">Primary (lime)</b>: the one main action in a view (Log in, Review, Buy / Long). Use at most one per view.</li>
@@ -129,7 +129,7 @@
         <li><b class="n1">Secondary</b>: alternative actions next to a primary (Earn next to Buy).</li>
         <li><b class="n1">Ghost</b>: low-emphasis actions such as View all and Cancel.</li>
         <li><b class="n1">Critical</b>: Short / Sell and destructive confirmations. <b class="n1">Success</b> is reserved for confirmations that aren't trades.</li>
-        <li>Large (56) is for the final CTA in a panel or modal. Default (40) is for toolbars and the nav. Small (32) is for inline links in section headers. Disabled buttons say why, for example “Enter an amount”.</li>
+        <li>Large (44) is for the final CTA in a panel or modal. Default (36) is for toolbars and the top bar. Small (28) is for inline links in section headers. Disabled buttons say why, for example “Enter an amount”.</li>
       </ul>
     </article>
 
@@ -224,7 +224,7 @@
       <div class="ds-comp-head"><h3 class="t-h3">Table</h3><code class="ds-code">.table .trow .thead</code></div>
       <div class="table"><div class="trow thead ds-table-cols"><span>Name</span><button class="sortable r sorted">↓ Price</button><span class="r">1D</span></div><a class="trow ds-table-cols" href="#table"><span class="cell-name"><span class="logo md" style="background: var(--mark-7)">NVD</span>NVIDIA<span class="n2">NVDA</span></span><span class="r">$142.18</span><span class="r" data-delta="3.42"></span></a><a class="trow ds-table-cols" href="#table"><span class="cell-name"><span class="logo md" style="background: var(--mark-6)">TSL</span>Tesla<span class="n2">TSLA</span></span><span class="r">$357.09</span><span class="r" data-delta="-2.18"></span></a></div>
       <ul class="ds-notes t-small n2">
-        <li>Use for lists of comparable items. Rows are 64px and the whole row is the link. Numbers align right with tabular figures. Sortable headers show an arrow on the active column. Wide tables scroll sideways inside the frame, never the page.</li>
+        <li>Use for lists of comparable items. Rows are 52px and the whole row is the link. Numbers align right with tabular figures. Sortable headers show an arrow on the active column. Wide tables scroll sideways inside the frame, never the page.</li>
       </ul>
     </article>
 
@@ -257,10 +257,10 @@
         <div class="menu ds-static-menu"><div class="menu-item"><span data-icon="portfolio"></span>Portfolio</div><div class="menu-item"><span data-icon="grid"></span>Design system</div><div class="menu-sep"></div><div class="menu-item"><span data-icon="logout"></span>Log out</div></div>
       </div>
       <ul class="ds-notes t-small n2">
-        <li><b class="n1">Sidebar</b>: 240px. Wordmark at the top, one 44px row per product, Referrals pinned to the bottom. The active row fills with lime. Unreleased products stay visible but greyed with a “Soon” badge.</li>
-        <li><b class="n1">Top bar</b>: 64px. Search on the left, then balance, preferences and account on the right.</li>
+        <li><b class="n1">Sidebar</b>: 220px. Wordmark at the top, one 36px row per product, Referrals pinned to the bottom. The active row fills with lime. Unreleased products stay visible but greyed with a “Soon” badge.</li>
+        <li><b class="n1">Top bar</b>: 56px. Search on the left, then balance, preferences and account on the right.</li>
         <li><b class="n1">Bottom bar</b>: replaces the sidebar below 1024px. Five destinations, icon above label.</li>
-        <li><b class="n1">Menu</b>: account and preferences dropdowns. Rows are 40px, with separators between groups.</li>
+        <li><b class="n1">Menu</b>: account and preferences dropdowns. Rows are 36px, with separators between groups.</li>
       </ul>
     </article>
 
@@ -275,7 +275,7 @@
         </div>
       </div>
       <ul class="ds-notes t-small n2">
-        <li><b class="n1">Modal</b>: focused tasks such as review, select and log in. Max width 420px, title on the left and close on the right. Escape and a tap outside close it. Below 768px it becomes a bottom sheet.</li>
+        <li><b class="n1">Modal</b>: focused tasks such as review, select and log in. Max width 400px, title on the left and close on the right. Escape and a tap outside close it. Below 768px it becomes a bottom sheet.</li>
         <li><b class="n1">Toast</b>: confirms a completed action and disappears after 4 seconds. Never put a required decision in a toast.</li>
       </ul>
     </article>

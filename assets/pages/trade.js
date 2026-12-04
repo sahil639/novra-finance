@@ -71,7 +71,7 @@
       const [n, mult] = RANGES[range];
       data = series(mkt.sym + range, n, mkt.price, mkt.chg * mult, 1.2);
       const el = $('[data-chart]');
-      const H = window.innerWidth < 768 ? 240 : 420;
+      const H = window.innerWidth < 768 ? 220 : 360;
       if (chartType === 'line') N.lineChart(el, { data, height: H, label: mkt.sym + ' price', onHover: i => showPrice(i) });
       else { const cs = N.toCandles(data, mkt.sym + range); N.candleChart(el, { candles: cs, height: H, label: mkt.sym + ' candles', onHover: i => showPrice(i === null ? null : i + 1) }); }
       showPrice(null);

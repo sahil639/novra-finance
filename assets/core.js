@@ -116,7 +116,7 @@
     book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/>',
   };
   function icon(name, size, cls) {
-    const s = size || 20;
+    const s = size || 18;
     return `<svg class="${cls || ''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
   }
   function deltaArrow(v) {
@@ -132,7 +132,7 @@
   // Logo chip for an asset: colour comes from the --mark-* palette
   function logo(sym, mark, size, square) {
     const base = sym.replace(/-.*$/, '');
-    const label = base.slice(0, size === 'sm' ? 1 : size === 'lg' ? 4 : 3);
+    const label = base.slice(0, size === 'sm' || size === 'md' ? 1 : size === 'lg' ? 3 : 2);
     return `<span class="logo ${size || ''} ${square ? 'sq' : ''}" style="background: var(--mark-${mark || 5})" aria-hidden="true">${esc(label)}</span>`;
   }
 
@@ -220,7 +220,7 @@
     const col = h('<div class="app-main"></div>');
     const top = h(`<header class="topbar">
       <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
-      <label class="search" data-search>${icon('search', 18)}<input type="search" placeholder="Search assets, markets or actions" aria-label="Search" autocomplete="off"><span class="kbd">/</span></label>
+      <label class="search" data-search>${icon('search', 18)}<input type="search" placeholder="Search assets and markets" aria-label="Search" autocomplete="off"><span class="kbd">/</span></label>
       <div class="topbar-right">
         <button class="icon-btn nav-search-icon" data-open-search aria-label="Search">${icon('search', 22)}</button>
         <div data-bal></div>
