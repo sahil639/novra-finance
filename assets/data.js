@@ -69,3 +69,58 @@ window.NovraData = {
     { type: 'Sold', what: '5 TSLA', amount: 1801.4, when: 'Nov 26, 11:09' },
   ],
 };
+
+/* ---------- Multi-venue markets ----------
+   cls: crypto | stocks | commodities | fx      kind: perp | spot
+   venue: hyperliquid | ondo-perps | ondo-gm   sector: crypto sectors / stock sectors */
+(function (D) {
+  const crypto = [
+    ['BTC', 'Bitcoin', 'Layer 1', 1, 97412.5, 2.34, 4.21e9, 2.84e9, 0.0102, 40],
+    ['ETH', 'Ethereum', 'Layer 1', 2, 3628.4, -1.12, 2.03e9, 1.42e9, 0.0084, 25],
+    ['SOL', 'Solana', 'Layer 1', 3, 212.37, 5.86, 8.7e8, 4.1e8, 0.0151, 20],
+    ['HYPE', 'Hyperliquid', 'Layer 1', 11, 27.84, 8.42, 6.4e8, 5.2e8, 0.0213, 10],
+    ['AVAX', 'Avalanche', 'Layer 1', 6, 48.62, 1.45, 1.6e8, 7.4e7, 0.0067, 10],
+    ['ARB', 'Arbitrum', 'Layer 2', 4, 1.0821, -2.71, 9.8e7, 6.1e7, 0.0041, 10],
+    ['OP', 'Optimism', 'Layer 2', 6, 2.341, -0.84, 7.2e7, 4.8e7, 0.0052, 10],
+    ['AAVE', 'Aave', 'DeFi', 3, 341.2, 3.18, 1.2e8, 8.1e7, 0.0077, 10],
+    ['UNI', 'Uniswap', 'DeFi', 10, 14.62, -1.95, 8.4e7, 5.5e7, 0.0045, 10],
+    ['LINK', 'Chainlink', 'DeFi', 4, 23.41, 0.92, 1.1e8, 7.7e7, 0.0061, 10],
+    ['TAO', 'Bittensor', 'AI', 5, 486.3, 6.77, 1.4e8, 9.2e7, 0.0188, 5],
+    ['FET', 'Artificial Superintelligence', 'AI', 3, 1.482, 4.11, 6.6e7, 3.9e7, 0.0103, 5],
+    ['DOGE', 'Dogecoin', 'Meme', 12, 0.4127, 7.91, 3.1e8, 1.2e8, 0.0213, 10],
+    ['PEPE', 'Pepe', 'Meme', 11, 0.00002184, 11.3, 1.9e8, 8.8e7, 0.0298, 5],
+    ['WIF', 'dogwifhat', 'Meme', 12, 2.914, -4.62, 1.1e8, 6.2e7, 0.0176, 5],
+  ];
+  const cryptoSpot = [['BTC', 'Bitcoin', 1, 97398.1, 2.31, 1.8e8], ['ETH', 'Ethereum', 2, 3627.2, -1.1, 9.1e7], ['HYPE', 'Hyperliquid', 11, 27.86, 8.4, 2.4e8], ['SOL', 'Solana', 3, 212.2, 5.8, 4.4e7], ['PURR', 'Purr', 12, 0.2214, 3.2, 1.2e7]];
+  const commodities = [
+    ['GOLD', 'Gold', 'Metals', 12, 2648.3, 0.42, 3.1e8, 1.6e8, 0.0031, 20],
+    ['SILVER', 'Silver', 'Metals', 5, 31.24, 1.08, 9.4e7, 4.2e7, 0.0042, 20],
+    ['COPPER', 'Copper', 'Metals', 6, 4.182, -0.36, 2.8e7, 1.1e7, 0.0028, 10],
+    ['WTI', 'Crude oil (WTI)', 'Energy', 5, 69.84, -1.24, 1.4e8, 6.6e7, -0.0018, 20],
+    ['NATGAS', 'Natural gas', 'Energy', 9, 3.214, 2.86, 3.6e7, 1.4e7, 0.0064, 10],
+  ];
+  const fx = [
+    ['EUR', 'Euro / US dollar', 4, 1.05412, 0.18, 2.4e8, 1.1e8, 0.0012],
+    ['GBP', 'British pound / US dollar', 8, 1.27183, -0.22, 1.2e8, 5.4e7, 0.0009],
+    ['JPY', 'US dollar / Japanese yen', 6, 150.214, 0.31, 1.6e8, 7.1e7, -0.0021, true],
+    ['AUD', 'Australian dollar / US dollar', 3, 0.63814, -0.41, 6.1e7, 2.4e7, 0.0014],
+    ['CHF', 'US dollar / Swiss franc', 6, 0.88512, 0.07, 4.3e7, 1.8e7, -0.0011, true],
+  ];
+  const m = [];
+  crypto.forEach(([b, n, sec, mark, price, chg, vol, oi, funding, maxLev]) => m.push({ sym: b + '-USD', base: b, quote: 'USD', name: n, cls: 'crypto', kind: 'perp', venue: 'hyperliquid', sector: sec, mark, price, chg, vol, oi, funding, maxLev }));
+  cryptoSpot.forEach(([b, n, mark, price, chg, vol]) => m.push({ sym: b + '/USDC', base: b, quote: 'USDC', name: n, cls: 'crypto', kind: 'spot', venue: 'hyperliquid', sector: 'Spot', mark, price, chg, vol }));
+  commodities.forEach(([b, n, sec, mark, price, chg, vol, oi, funding, maxLev]) => m.push({ sym: b + '-USD', base: b, quote: 'USD', name: n, cls: 'commodities', kind: 'perp', venue: 'hyperliquid', sector: sec, mark, price, chg, vol, oi, funding, maxLev, hip3: true, lowFee: b === 'GOLD' || b === 'WTI', deployer: 'xyz' }));
+  fx.forEach(([b, n, mark, price, chg, vol, oi, funding, inv]) => m.push({ sym: inv ? 'USD/' + b : b + '/USD', base: inv ? 'USD' : b, quote: inv ? b : 'USD', name: n, cls: 'fx', kind: 'perp', venue: 'hyperliquid', sector: 'Majors', mark, price, chg, vol, oi, funding, maxLev: 20, hip3: true, deployer: 'fxlabs', session: 'fx' }));
+  D.stocks.forEach(s => {
+    m.push({ sym: s.sym + '-PERP', base: s.sym, quote: 'USD', name: s.name, cls: 'stocks', kind: 'perp', venue: 'ondo-perps', sector: s.type === 'ETF' ? 'ETFs' : s.sector, mark: s.mark, price: s.price, chg: s.chg, vol: s.vol * 0.04, oi: s.vol * 0.02, funding: 0.0035, maxLev: s.type === 'ETF' ? 10 : 5, session: 'us', type: s.type });
+    m.push({ sym: s.sym + 'on', base: s.sym, quote: 'USDC', name: s.name, cls: 'stocks', kind: 'spot', venue: 'ondo-gm', sector: s.type === 'ETF' ? 'ETFs' : s.sector, mark: s.mark, price: s.price, chg: s.chg, vol: s.vol * 0.01, session: 'us', type: s.type, cap: s.cap });
+  });
+  D.allMarkets = m;
+  D.venues = {
+    'hyperliquid': { name: 'Hyperliquid', takerFee: 0.045, makerFee: 0.015, spotTaker: 0.07, chain: 'Hyperliquid L1' },
+    'ondo-perps': { name: 'Ondo Perps', takerFee: 0.05, makerFee: 0.02, chain: 'Ondo Chain' },
+    'ondo-gm': { name: 'Ondo Global Markets', takerFee: 0.1, chain: 'Ethereum' },
+  };
+  D.novraFee = 0.02; // % on top of the venue fee, always shown separately (PRD G3)
+  D.maxPosition = 1e6; // per-market cap for stock perps (PRD S3)
+})(window.NovraData);

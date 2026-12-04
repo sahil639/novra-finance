@@ -266,6 +266,27 @@
       </ul>
     </article>
 
+    <!-- Trading terminal -->
+    <article class="ds-comp" id="terminal">
+      <div class="ds-comp-head"><h3 class="t-h3">Trading terminal</h3><code class="ds-code">.tt-classbar .tt-header .tt-pop .tt-field .tt-steps</code></div>
+      <div class="grid-2">
+        <div class="card ds-demo col gap-12">
+          <div class="seg"><button class="pill active">Crypto</button><button class="pill">US Stocks</button><button class="pill">Commodities</button><button class="pill">Forex</button></div>
+          <div class="tt-field"><span class="t-caption n2">Size</span><input value="2500" aria-label="Size demo"><button class="max-btn">USD</button></div>
+          <div class="row gap-8 wrap"><span class="badge accent">40x</span><span class="badge">Spot</span><span class="badge success"><span class="dot"></span>Open</span><span class="badge warning"><span class="dot"></span>Closed · opens in 6h</span><span class="badge success">Low fee</span></div>
+        </div>
+        <div class="card ds-demo"><ol class="tt-steps"><li class="done"><span class="tt-step-dot"></span><span class="t-body grow">Sign with trading key</span><span class="t-caption n2">Done</span></li><li class="active"><span class="tt-step-dot"></span><span class="t-body grow">Submit to Hyperliquid</span><span class="t-caption n2">In progress</span></li><li><span class="tt-step-dot"></span><span class="t-body grow">Filled</span><span class="t-caption n2"></span></li></ol></div>
+      </div>
+      <ul class="ds-notes t-small n2">
+        <li><b class="n1">Asset-class bar</b>: Crypto, US Stocks, Commodities and Forex. Each class shows its venue (“Powered by Hyperliquid / Ondo Perps / Ondo Global Markets”). HIP-3 markets carry a HIP-3 badge.</li>
+        <li><b class="n1">Market header</b>: the selector (symbol, max leverage or Spot) plus the venue's stats. Perps show mark, oracle, 24h change, volume, open interest and funding with countdown. Spot shows price, change, volume and market cap. Non-crypto markets add a session badge.</li>
+        <li><b class="n1">Market selector</b>: search across every market, class tabs, Perps / Spot / favourites, then sector chips (Layer 1, Layer 2, DeFi, AI, Meme; Technology, ETFs; Metals, Energy).</li>
+        <li><b class="n1">Order field</b>: compact labelled input for price and size. The unit button switches USD and asset units.</li>
+        <li><b class="n1">Status steps</b>: one shared component for every venue: approve → action → confirm, with the current step, an explorer link and no auto-retry.</li>
+        <li>Fees always list the venue fee, Novra fee and network fee on separate lines, then the total.</li>
+      </ul>
+    </article>
+
     <!-- Charts -->
     <article class="ds-comp" id="charts">
       <div class="ds-comp-head"><h3 class="t-h3">Charts</h3><code class="ds-code">Novra.lineChart · Novra.candleChart · Novra.sparkline</code></div>

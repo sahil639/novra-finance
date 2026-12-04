@@ -97,7 +97,7 @@
       if (!N.auth.user()) { el.innerHTML = '<p class="t-small n2">Log in to see what you hold.</p>'; return; }
       const list = D.holdings.filter(h => assetTab === 'All' || h.kind === assetTab);
       el.innerHTML = `<div class="table"><div class="trow thead assets-cols"><span>Asset</span><span class="r">Price</span><span class="r">24h</span><span class="r hide-sm">Balance</span><span class="r hide-sm">Value</span></div>
-        ${list.map(h => `<a class="trow assets-cols" href="${h.kind === 'Cash' ? N.APP + '/earn' : N.APP + '/trade?m=' + encodeURIComponent(h.kind === 'Crypto' ? h.sym + '-PERP' : h.sym)}">
+        ${list.map(h => `<a class="trow assets-cols" href="${h.kind === 'Cash' ? N.APP + '/earn' : (h.kind === 'Crypto' ? N.APP + '/trade?m=' + h.sym + '-USD' : N.APP + '/stocks?s=' + h.sym)}">
           <span class="cell-name">${logo(h.sym, h.mark, 'md')}<span class="col" style="min-width:0"><span class="ellipsis">${esc(h.sym)}</span><span class="t-small n2 ellipsis">${esc(h.name)}</span></span></span>
           <span class="r">${fmt.usd(h.price)}</span><span class="r">${h.chg ? delta(h.chg) : '<span class="n2">0.00%</span>'}</span>
           <span class="r hide-sm">${fmt.num(h.qty, h.qty < 10 ? 4 : 2)}</span><span class="r hide-sm">${fmt.usd(h.qty * h.price)}</span></a>`).join('') || '<div class="empty t-small">Nothing here yet.</div>'}</div>`;

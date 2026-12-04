@@ -117,7 +117,7 @@
 
     function holdingsRows() {
       return `<div class="trow thead hold-cols"><span>Asset</span><span class="r">Price</span><span class="r hide-sm">Amount</span><span class="r">Value</span></div>` +
-        D.holdings.map(h => `<a class="trow hold-cols" href="${h.kind === 'Cash' ? N.APP + '/earn' : N.APP + '/trade?m=' + encodeURIComponent(h.kind === 'Crypto' ? h.sym + '-PERP' : h.sym)}">
+        D.holdings.map(h => `<a class="trow hold-cols" href="${h.kind === 'Cash' ? N.APP + '/earn' : (h.kind === 'Crypto' ? N.APP + '/trade?m=' + h.sym + '-USD' : N.APP + '/stocks?s=' + h.sym)}">
           <span class="cell-name">${logo(h.sym, h.mark, 'md')}<span class="col" style="min-width:0"><span class="ellipsis">${esc(h.name)}</span><span class="t-small n2">${esc(h.sym)} · ${esc(h.kind)}</span></span></span>
           <span class="r col" style="align-items:flex-end"><span>${fmt.usd(h.price)}</span>${h.chg ? delta(h.chg, 't-small') : '<span class="t-small n2">–</span>'}</span>
           <span class="r hide-sm">${fmt.num(h.qty, h.qty < 10 ? 4 : 2)}</span>

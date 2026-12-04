@@ -38,7 +38,8 @@
 
   const fmt = {
     usd(n, d) {
-      const dec = d !== undefined ? d : (Math.abs(n) >= 1 ? 2 : 4);
+      // USD to 2 decimals (PRD G7); sub-cent prices keep enough precision to be readable
+      const dec = d !== undefined ? d : (Math.abs(n) >= 0.01 || n === 0 ? 2 : 6);
       return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     },
     compact(n) {
@@ -207,7 +208,7 @@
     { id: 'home', label: 'Home', href: APP + '/', icon: 'home' },
     { id: 'spend', label: 'Spend', icon: 'spend', soon: true },
     { id: 'trade', label: 'Trade', href: APP + '/trade', icon: 'trade' },
-    { id: 'stocks', label: 'Stocks', href: APP + '/stocks', icon: 'stocks' },
+    { id: 'stocks', label: 'Stocks & ETFs', short: 'Stocks', href: APP + '/stocks', icon: 'stocks' },
     { id: 'earn', label: 'Earn', href: APP + '/earn', icon: 'earn' },
     { id: 'invest', label: 'Invest', href: APP + '/invest', icon: 'invest' },
     { id: 'portfolio', label: 'My Portfolio', short: 'Portfolio', href: APP + '/portfolio', icon: 'portfolio' },
@@ -355,8 +356,8 @@
     const D = window.NovraData;
     if (!D) return [];
     return [
-      ...D.markets.map(m => ({ sym: m.sym, name: m.name, mark: m.mark, price: m.price, chg: m.chg, href: APP + '/trade?m=' + encodeURIComponent(m.sym), kind: 'Perp' })),
-      ...D.stocks.map(s => ({ sym: s.sym, name: s.name, mark: s.mark, price: s.price, chg: s.chg, href: APP + '/trade?m=' + encodeURIComponent(s.sym), kind: s.type })),
+      ...D.stocks.map(s => ({ sym: s.sym, name: s.name, mark: s.mark, price: s.price, chg: s.chg, href: APP + '/stocks?s=' + encodeURIComponent(s.sym), kind: s.type === 'ETF' ? 'ETF · Ondo' : 'Stock · Ondo' })),
+      ...(D.allMarkets || []).filter(m => m.kind === 'perp').map(m => ({ sym: m.sym, name: m.name, mark: m.mark, price: m.price, chg: m.chg, href: APP + '/trade?m=' + encodeURIComponent(m.sym), kind: ({ crypto: 'Crypto perp', stocks: 'Stock perp', commodities: 'Commodity perp', fx: 'FX perp' })[m.cls] })),
       ...D.products.map(p => ({ sym: p.initials, name: p.name, mark: p.mark, href: APP + '/invest#' + p.id, kind: 'Fund' })),
     ];
   }
