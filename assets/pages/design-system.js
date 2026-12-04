@@ -91,6 +91,9 @@
     ['xl', 'Search narrows to 280px'],
   ].map(([k, d]) => `<div class="trow ds-bp-cols"><code class="ds-code">--bp-${k}</code><span class="r tnum">${v('--bp-' + k)}</span><span class="t-small n2">${d}</span></div>`).join('');
 
+  // Icons
+  document.querySelector('[data-icons]').innerHTML = N.iconNames.map(n => `<div class="ds-icon">${icon(n, 24)}<span class="t-caption n2">${n}</span></div>`).join('');
+
   // Buttons matrix
   const kinds = [['btn-primary', 'Primary'], ['btn-ink', 'Ink'], ['btn-soft', 'Soft'], ['btn-secondary', 'Secondary'], ['btn-ghost', 'Ghost'], ['btn-success', 'Success'], ['btn-critical', 'Critical']];
   document.querySelector('[data-buttons]').innerHTML = `<div class="ds-state-row t-caption n2"><span></span><span>Default</span><span>Hover (forced)</span><span>Active (forced)</span><span>Disabled</span></div>` +
