@@ -263,7 +263,6 @@
 
     function renderAcct() {
       const u = auth.user();
-      top.querySelector('[data-bal]').innerHTML = u ? `<span class="balance-pill">${icon('wallet', 18)}${fmt.usd(totalBalance())}</span>` : '';
       top.querySelector('[data-acct]').className = 'row gap-8';
       top.querySelector('[data-acct]').innerHTML = u
         ? `<div style="position:relative"><button class="account" data-acct-btn aria-haspopup="menu"><span class="logo md" style="background: var(--ink); color: var(--accent1)">${esc(u.initials)}</span><span class="acct-name t-label">${esc(u.handle)}</span>${icon('chevronDown', 16)}</button></div>`
@@ -357,7 +356,7 @@
         <div class="v2-side-foot">
           ${u ? `<div style="position:relative"><button class="v2-user" data-v2-acct aria-haspopup="menu">
               <span class="logo md" style="background: var(--ink); color: var(--accent1)">${esc(u.initials)}</span>
-              <span class="col grow" style="align-items:flex-start;min-width:0"><span class="t-label ellipsis">${esc(u.name)}</span><span class="t-caption n2 tnum">${fmt.usd(totalBalance())}</span></span>${icon('chevronDown', 16)}</button></div>`
+              <span class="col grow" style="align-items:flex-start;min-width:0"><span class="t-label ellipsis">${esc(u.name)}</span><span class="t-caption n2 ellipsis">${esc(u.handle)}</span></span>${icon('chevronDown', 16)}</button></div>`
             : `<div class="col gap-8"><button class="btn btn-primary btn-full" data-login>Log in</button><a class="btn btn-ghost btn-full" href="${APP}/signup">Sign up</a></div>`}
           <div class="row between mt-8"><div style="position:relative"><button class="icon-btn" data-settings aria-label="Preferences">${icon('settings', 18)}</button></div><a class="t-caption n2" href="/">All versions</a></div>
         </div>`;
@@ -578,12 +577,61 @@
     </footer>`));
   }
 
+  /* ---------- Market ticker (both versions): scrolling prices across every asset class ---------- */
+  const TICKER = [
+    ['crypto', 'BTC-USD'], ['stock', 'NVDA'], ['commodity', 'GOLD-USD'], ['crypto', 'ETH-USD'], ['stock', 'AAPL'], ['fx', 'EUR/USD'],
+    ['crypto', 'SOL-USD'], ['stock', 'TSLA'], ['commodity', 'WTI-USD'], ['crypto', 'HYPE-USD'], ['etf', 'SPY'], ['fx', 'USD/JPY'],
+    ['stock', 'MSFT'], ['commodity', 'SILVER-USD'], ['crypto', 'DOGE-USD'], ['stock', 'META'], ['etf', 'QQQ'], ['fx', 'GBP/USD'],
+    ['stock', 'AMZN'], ['commodity', 'NATGAS-USD'], ['crypto', 'AAVE-USD'], ['stock', 'COIN'], ['commodity', 'COPPER-USD'], ['crypto', 'PEPE-USD'],
+  ];
+  const TAG = { crypto: 'Crypto', stock: 'Stock', etf: 'ETF', commodity: 'Commodity', fx: 'FX' };
+  function tickerItems() {
+    const D = window.NovraData; if (!D || !D.allMarkets) return [];
+    return TICKER.map(([cls, sym]) => {
+      const stock = cls === 'stock' || cls === 'etf';
+      const m = stock ? D.stocks.find(s => s.sym === sym) : D.allMarkets.find(x => x.sym === sym);
+      if (!m) return null;
+      const base = stock ? m.sym : (m.base === 'USD' ? m.quote : m.base);
+      return { id: sym, cls, label: stock ? m.sym : sym.replace('-USD', ''), base, mark: m.mark, price: m.price, chg: m.chg, fxq: m.cls === 'fx',
+        href: stock ? APP + '/stocks?s=' + encodeURIComponent(m.sym) : APP + '/trade?m=' + encodeURIComponent(sym) };
+    }).filter(Boolean);
+  }
+  function tickPx(it) {
+    const p = it.price, d = it.fxq ? (p > 20 ? 3 : 5) : p >= 1000 ? 2 : p >= 1 ? 2 : p >= 0.01 ? 4 : 8;
+    return (it.fxq ? '' : '$') + p.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function renderTicker() {
+    const items = tickerItems(); if (!items.length) return;
+    const cell = it => `<a class="tk-item" href="${it.href}" data-tk="${esc(it.id)}">${logo(it.base, it.mark, 'sm')}<span class="tk-sym">${esc(it.label)}</span><span class="tk-tag">${TAG[it.cls]}</span><span class="tk-px tnum">${tickPx(it)}</span><span class="tk-chg tnum ${it.chg >= 0 ? 'up' : 'down'}">${it.chg >= 0 ? '▲' : '▼'} ${Math.abs(it.chg).toFixed(2)}%</span></a>`;
+    const bar = h(`<div class="ticker" role="region" aria-label="Market prices">
+      <span class="tk-label"><span class="tk-live" aria-hidden="true"></span>Markets</span>
+      <div class="tk-viewport"><div class="tk-track">${items.map(cell).join('')}<span aria-hidden="true" class="tk-copy">${items.map(cell).join('')}</span></div></div>
+    </div>`);
+    bar.querySelectorAll('.tk-copy a').forEach(a => a.setAttribute('tabindex', '-1'));
+    document.body.prepend(bar);
+    // Sample prices move a little every few seconds so the strip feels live
+    const rnd = rng('ticker' + Date.now());
+    setInterval(() => {
+      for (let k = 0; k < 3; k++) {
+        const it = items[Math.floor(rnd() * items.length)];
+        const move = (rnd() - 0.5) * 0.002;
+        it.price *= 1 + move; it.chg += move * 100;
+        bar.querySelectorAll(`[data-tk="${CSS.escape(it.id)}"]`).forEach(a => {
+          a.querySelector('.tk-px').textContent = tickPx(it);
+          const c = a.querySelector('.tk-chg'); c.className = 'tk-chg tnum ' + (it.chg >= 0 ? 'up' : 'down'); c.textContent = `${it.chg >= 0 ? '▲' : '▼'} ${Math.abs(it.chg).toFixed(2)}%`;
+          a.classList.remove('flash-up', 'flash-down'); void a.offsetWidth; a.classList.add(move >= 0 ? 'flash-up' : 'flash-down');
+        });
+      }
+    }, 2500);
+  }
+
   function mount(active, render) {
     const main = document.querySelector('main') || h('<main></main>');
     main.remove();
     if (VERSION === 2) { document.body.classList.add('v2'); renderShellV2(active, main); } else renderShell(active, main);
     render(main);
     footer(main.parentElement);
+    renderTicker();
   }
 
   window.Novra = { iconNames: Object.keys(P), APP, VERSION, deltaCircle, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
