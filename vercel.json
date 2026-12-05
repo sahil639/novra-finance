@@ -3,53 +3,63 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/v4",
+      "destination": "/v1/",
+      "permanent": false
+    },
+    {
+      "source": "/v4/:path*",
+      "destination": "/v1/:path*",
+      "permanent": false
+    },
+    {
       "source": "/v3",
-      "destination": "/v4/",
+      "destination": "/v1/",
       "permanent": false
     },
     {
       "source": "/v3/:path*",
-      "destination": "/v4/:path*",
+      "destination": "/v1/:path*",
       "permanent": false
     },
     {
       "source": "/trade",
-      "destination": "/v4/trade",
+      "destination": "/v1/trade",
       "permanent": false
     },
     {
       "source": "/stocks",
-      "destination": "/v4/stocks",
+      "destination": "/v1/stocks",
       "permanent": false
     },
     {
       "source": "/invest",
-      "destination": "/v4/invest",
+      "destination": "/v1/invest",
       "permanent": false
     },
     {
       "source": "/earn",
-      "destination": "/v4/earn",
+      "destination": "/v1/earn",
       "permanent": false
     },
     {
       "source": "/portfolio",
-      "destination": "/v4/portfolio",
+      "destination": "/v1/portfolio",
       "permanent": false
     },
     {
       "source": "/login",
-      "destination": "/v4/login",
+      "destination": "/v1/login",
       "permanent": false
     },
     {
       "source": "/signup",
-      "destination": "/v4/signup",
+      "destination": "/v1/signup",
       "permanent": false
     },
     {
       "source": "/signup/:path*",
-      "destination": "/v4/signup",
+      "destination": "/v1/signup",
       "permanent": false
     }
   ]

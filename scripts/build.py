@@ -71,8 +71,8 @@ APP_PAGES = [
 ]
 
 for slug, script, title, desc in APP_PAGES:
-    out = f"v4/{slug}/index.html" if slug else "v4/index.html"
-    path = f"/v4/{slug}" if slug else "/v4/"
+    out = f"v1/{slug}/index.html" if slug else "v1/index.html"
+    path = f"/v1/{slug}" if slug else "/v1/"
     page(out, title, desc, path, "<main></main>", CORE + [f"/assets/pages/{script}.js"])
 
 page("index.html", "Novra · All versions", "Every version of the Novra prototype, plus its design system.", "/",

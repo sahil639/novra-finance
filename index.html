@@ -23,18 +23,10 @@
 <script>(function(){try{var p=JSON.parse(localStorage.getItem('novra.theme')||'"system"');if(p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()</script>
 </head>
 <body>
-<nav class="nav" aria-label="Documentation">
-  <div class="nav-left">
-    <a class="brand" href="/" aria-label="All versions" data-brand></a>
-    <div class="nav-tabs"><a class="nav-tab active" href="/" aria-current="page">Versions</a><a class="nav-tab" href="/prd">PRD</a><a class="nav-tab" href="/design-system">Design system</a></div>
-  </div>
-  <div class="nav-center"></div>
-  <div class="nav-right"><a class="btn btn-soft btn-pill" href="/v4/">Open latest</a></div>
-</nav>
-
 <main class="page hub">
   <header class="hub-hero">
-    <h1 class="t-h1">Novra prototype</h1>
+    <span class="brand" data-brand style="padding: var(--space-0)"></span>
+    <h1 class="t-h1 mt-24">Novra prototype</h1>
     <p class="t-body-lg n2 mt-12 ds-lede">Open a version to try it, or read the product requirements and the design system it's built on.</p>
   </header>
 

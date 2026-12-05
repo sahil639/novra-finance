@@ -1,5 +1,5 @@
 /* Stocks & ETFs — tokenized US stocks and ETFs via Ondo Global Markets.
-   List view (/v4/stocks) and asset view (/v4/stocks?s=AAPL) with a buy/sell widget. */
+   List view (/v1/stocks) and asset view (/v1/stocks?s=AAPL) with a buy/sell widget. */
 (function () {
   const N = window.Novra, D = window.NovraData;
   const { icon, logo, fmt, delta, esc, sparkline, series } = N;

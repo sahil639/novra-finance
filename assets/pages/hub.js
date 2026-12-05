@@ -3,8 +3,8 @@
   const { icon, esc } = N;
   const versions = [
     {
-      id: 'v4', title: 'Novra app', date: 'Dec 4, 2026', href: '/v4/',
-      pages: [['Home', '/v4/'], ['Trade', '/v4/trade'], ['Stocks', '/v4/stocks'], ['Invest', '/v4/invest'], ['Earn', '/v4/earn'], ['My Portfolio', '/v4/portfolio'], ['Log in', '/v4/login'], ['Sign up', '/v4/signup']],
+      id: 'V1', title: 'Novra app', date: 'Dec 4, 2026', href: '/v1/',
+      pages: [['Home', '/v1/'], ['Trade', '/v1/trade'], ['Stocks', '/v1/stocks'], ['Invest', '/v1/invest'], ['Earn', '/v1/earn'], ['My Portfolio', '/v1/portfolio'], ['Log in', '/v1/login'], ['Sign up', '/v1/signup']],
     },
   ];
 

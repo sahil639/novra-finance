@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const APP = '/v4';
+  const APP = '/v1';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
