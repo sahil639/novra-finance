@@ -70,10 +70,20 @@ APP_PAGES = [
     ("signup", "signup", "Create your account · Novra", "Create a Novra account: verify your email, set a password, verify your identity and secure your account."),
 ]
 
-for slug, script, title, desc in APP_PAGES:
-    out = f"v1/{slug}/index.html" if slug else "v1/index.html"
-    path = f"/v1/{slug}" if slug else "/v1/"
-    page(out, title, desc, path, "<main></main>", CORE + [f"/assets/pages/{script}.js"])
+# V2 keeps every page's content and flows; Home and Portfolio get their own layouts,
+# the rest share V1's page scripts and pick up the V2 shell and styles from the URL.
+V2_SCRIPTS = {
+    "home": ["/assets/pages/v2-charts.js", "/assets/pages/home-v2.js"],
+    "portfolio": ["/assets/pages/v2-charts.js", "/assets/pages/portfolio-v2.js"],
+}
+
+for version in ("v1", "v2"):
+    for slug, script, title, desc in APP_PAGES:
+        out = f"{version}/{slug}/index.html" if slug else f"{version}/index.html"
+        path = f"/{version}/{slug}" if slug else f"/{version}/"
+        scripts = V2_SCRIPTS.get(script) if version == "v2" else None
+        tag = " · V2" if version == "v2" else ""
+        page(out, title + tag, desc, path, "<main></main>", CORE + (scripts or [f"/assets/pages/{script}.js"]))
 
 page("index.html", "Novra · All versions", "Every version of the Novra prototype, plus its design system.", "/",
      (ROOT / "src/hub.html").read_text(), CORE + ["/assets/pages/hub.js"])

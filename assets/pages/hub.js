@@ -2,11 +2,10 @@
   const N = window.Novra;
   const { icon, esc } = N;
   const versions = [
-    {
-      id: 'V1', title: 'Novra app', date: 'Dec 4, 2026', href: '/v1/',
-      pages: [['Home', '/v1/'], ['Trade', '/v1/trade'], ['Stocks', '/v1/stocks'], ['Invest', '/v1/invest'], ['Earn', '/v1/earn'], ['My Portfolio', '/v1/portfolio'], ['Log in', '/v1/login'], ['Sign up', '/v1/signup']],
-    },
+    { id: 'V2', title: 'Novra app · grouped layout', date: 'Dec 5, 2026', href: '/v2/', badge: 'New', pages: [['Home', '/v2/'], ['Trade', '/v2/trade'], ['Stocks', '/v2/stocks'], ['Invest', '/v2/invest'], ['Earn', '/v2/earn'], ['My Portfolio', '/v2/portfolio'], ['Log in', '/v2/login'], ['Sign up', '/v2/signup']] },
+    { id: 'V1', title: 'Novra app', date: 'Dec 4, 2026', href: '/v1/', badge: 'Current', pages: [['Home', '/v1/'], ['Trade', '/v1/trade'], ['Stocks', '/v1/stocks'], ['Invest', '/v1/invest'], ['Earn', '/v1/earn'], ['My Portfolio', '/v1/portfolio'], ['Log in', '/v1/login'], ['Sign up', '/v1/signup']] },
   ];
+
 
   document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, +(el.dataset.size || 20)); });
   document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.brandMark + '<span class="brand-word">novra</span>'; });
@@ -16,7 +15,7 @@
       <a class="hub-version-main" href="${v.href}">
         <span class="hub-num t-h2">${v.id}</span>
         <span class="col gap-4 grow">
-          <span class="row gap-8 wrap"><span class="t-h4">${esc(v.title)}</span><span class="badge success"><span class="dot"></span>Current</span></span>
+          <span class="row gap-8 wrap"><span class="t-h4">${esc(v.title)}</span><span class="badge ${v.badge === 'New' ? 'accent' : 'success'}">${v.badge === 'New' ? '' : '<span class="dot"></span>'}${v.badge}</span></span>
           <span class="t-small n2">${esc(v.date)}</span>
         </span>
         <span class="btn btn-primary btn-pill hub-open">Open${icon('chevronRight', 16)}</span>

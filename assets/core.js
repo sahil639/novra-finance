@@ -3,7 +3,9 @@
 (function () {
   'use strict';
 
-  const APP = '/v1';
+  // Every version shares this runtime; the URL decides which shell and layout to use
+  const APP = /^\/v2(\/|$)/.test(location.pathname) ? '/v2' : '/v1';
+  const VERSION = APP === '/v2' ? 2 : 1;
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
@@ -302,13 +304,102 @@
     return `<div class="donut"><svg viewBox="0 0 36 36" aria-hidden="true"><circle r="${r}" cx="18" cy="18" fill="none" stroke="${ringColor || 'var(--surface3)'}" stroke-width="4"/>${segs}</svg><div class="donut-center">${center || ''}</div></div>`;
   }
 
+
+  /* ---------- V2 shell: grouped sidebar, no top bar ---------- */
+  const GROUPS = [
+    { id: 'main', label: '', items: ['home', 'portfolio'] },
+    { id: 'markets', label: 'Markets', items: ['trade', 'stocks'] },
+    { id: 'grow', label: 'Grow', items: ['earn', 'invest'] },
+    { id: 'account', label: 'Account', items: ['spend', 'account', 'activity', 'referrals'] },
+  ];
+  function renderShellV2(active, main) {
+    const D = window.NovraData || {};
+    const byId = Object.fromEntries(TABS.map(t => [t.id, t]));
+    byId.referrals = { id: 'referrals', label: 'Referrals', icon: 'gift', action: 'referral' };
+    const counts = { trade: (D.positions || []).length, stocks: (D.stocks || []).length, portfolio: (D.holdings || []).length };
+    const collapsed = new Set(store.get('novra.v2.collapsed', []));
+    const app = h('<div class="app v2-app"></div>');
+    const side = h('<aside class="v2-side" aria-label="Main"></aside>');
+    const col = h('<div class="app-main v2-main"></div>');
+    const mtop = h(`<header class="topbar v2-mtop"><a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a><div class="topbar-right"><button class="icon-btn" data-open-search aria-label="Search">${icon('search', 22)}</button><div data-macct></div></div></header>`);
+    app.appendChild(side); app.appendChild(col); col.appendChild(mtop); col.appendChild(main);
+    document.body.prepend(app);
+
+    function item(id) {
+      const t = byId[id];
+      if (t.soon) return `<span class="v2-item soon" aria-disabled="true">${icon(t.icon)}<span class="grow">${t.label}</span><span class="badge">Soon</span></span>`;
+      if (t.action) return `<button class="v2-item" data-${t.action}>${icon(t.icon)}<span class="grow">${t.label}</span></button>`;
+      return `<a class="v2-item ${id === active ? 'active' : ''}" href="${t.href}" ${id === active ? 'aria-current="page"' : ''}>${icon(t.icon)}<span class="grow">${t.label}</span>${counts[id] ? `<span class="v2-count">${counts[id]}</span>` : ''}</a>`;
+    }
+    function render() {
+      const u = auth.user();
+      const fav = store.get('novra.fav', ['BTC-USD', 'ETH-USD', 'NVDA-PERP', 'GOLD-USD']);
+      const watch = fav.map(sym => (D.allMarkets || []).find(m => m.sym === sym)).filter(Boolean).slice(0, 5);
+      side.innerHTML = `
+        <div class="v2-side-top">
+          <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
+          <label class="search v2-search" data-search>${icon('search', 16)}<input type="search" placeholder="Search" aria-label="Search" autocomplete="off"><span class="kbd">/</span></label>
+        </div>
+        <nav class="v2-nav">${GROUPS.map(g => `
+          <div class="v2-group ${collapsed.has(g.id) ? 'collapsed' : ''}">
+            ${g.label ? `<button class="v2-group-head" data-group="${g.id}" aria-expanded="${!collapsed.has(g.id)}"><span>${g.label}</span>${icon('chevronDown', 16)}</button>` : ''}
+            <div class="v2-group-items">${g.items.map(item).join('')}</div>
+          </div>`).join('')}
+          <div class="v2-group ${collapsed.has('watch') ? 'collapsed' : ''}">
+            <div class="v2-group-head-row"><button class="v2-group-head" data-group="watch" aria-expanded="${!collapsed.has('watch')}"><span>Watchlist</span>${icon('chevronDown', 16)}</button><a class="icon-btn v2-add" href="${APP}/trade" aria-label="Add to watchlist">${icon('plus', 16)}</a></div>
+            <div class="v2-group-items">${watch.map(m => `<a class="v2-item v2-watch" href="${APP}/trade?m=${encodeURIComponent(m.sym)}">${logo(m.base === 'USD' ? m.quote : m.base, m.mark, 'sm')}<span class="grow ellipsis">${esc(m.sym)}</span><span class="t-caption ${m.chg >= 0 ? 'up' : 'down'}">${fmt.signedPct(m.chg)}</span></a>`).join('') || '<span class="t-caption n3 v2-empty">Star markets in Trade to pin them here.</span>'}</div>
+          </div>
+        </nav>
+        <div class="v2-side-foot">
+          ${u ? `<div style="position:relative"><button class="v2-user" data-v2-acct aria-haspopup="menu">
+              <span class="logo md" style="background: var(--ink); color: var(--accent1)">${esc(u.initials)}</span>
+              <span class="col grow" style="align-items:flex-start;min-width:0"><span class="t-label ellipsis">${esc(u.name)}</span><span class="t-caption n2 tnum">${fmt.usd(totalBalance())}</span></span>${icon('chevronDown', 16)}</button></div>`
+            : `<div class="col gap-8"><button class="btn btn-primary btn-full" data-login>Log in</button><a class="btn btn-ghost btn-full" href="${APP}/signup">Sign up</a></div>`}
+          <div class="row between mt-8"><div style="position:relative"><button class="icon-btn" data-settings aria-label="Preferences">${icon('settings', 18)}</button></div><a class="t-caption n2" href="/">All versions</a></div>
+        </div>`;
+      mtop.querySelector('[data-macct]').innerHTML = u ? `<button class="icon-btn" data-v2-acct-m aria-label="Account"><span class="logo sm" style="background: var(--ink); color: var(--accent1)">${esc(u.initials[0])}</span></button>` : `<button class="btn btn-primary btn-sm" data-login>Log in</button>`;
+      const input = side.querySelector('[data-search] input');
+      wireSearch(side.querySelector('[data-search]'), input);
+    }
+    render();
+    document.addEventListener('novra:auth', render);
+
+    app.addEventListener('click', e => {
+      const g = e.target.closest('[data-group]');
+      if (g) { const id = g.dataset.group; collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); store.set('novra.v2.collapsed', [...collapsed]); g.closest('.v2-group').classList.toggle('collapsed', collapsed.has(id)); g.setAttribute('aria-expanded', !collapsed.has(id)); return; }
+      if (e.target.closest('[data-login]')) loginModal();
+      if (e.target.closest('[data-referral]')) referralModal();
+      if (e.target.closest('[data-open-search]')) openSearchModal();
+      const ab = e.target.closest('[data-v2-acct]'); if (ab) openMenu(ab, acctMenu(), true);
+      const am = e.target.closest('[data-v2-acct-m]'); if (am) openMenu(am, acctMenu());
+      const sb = e.target.closest('.v2-side [data-settings]'); if (sb) openMenu(sb, settingsMenu(), true);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+        const input = side.querySelector('[data-search] input');
+        e.preventDefault();
+        if (getComputedStyle(side).display === 'none') openSearchModal(); else input.focus();
+      }
+    });
+    const bar = h(`<nav class="bottom-bar" aria-label="Main">${TABS.filter(t => !t.soon && t.id !== 'invest').map(t => `<a href="${t.href}" class="${t.id === active ? 'active' : ''}">${icon(t.icon, 24)}<span>${t.short || t.label}</span></a>`).join('')}</nav>`);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-bottom-bar');
+  }
+
+  // Delta with a filled circle arrow (V2 KPI cards)
+  function deltaCircle(v, text) {
+    const up = v >= 0;
+    return `<span class="dc ${up ? 'up' : 'down'}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M8 ${up ? '11.5V4.5M5 7.5l3-3 3 3' : '4.5v7M5 8.5l3 3 3-3'}" stroke="var(--surface1)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${text}</span>`;
+  }
+
   let openMenuEl = null;
   function closeMenu() { if (openMenuEl) { openMenuEl.remove(); openMenuEl = null; } }
-  function openMenu(anchor, el) {
+  function openMenu(anchor, el, up) {
     if (openMenuEl && openMenuEl._anchor === anchor) { closeMenu(); return; }
     closeMenu();
     el._anchor = anchor;
-    el.style.right = '0'; el.style.top = 'calc(100% + var(--space-8))';
+    if (up) { el.style.left = '0'; el.style.bottom = 'calc(100% + var(--space-8))'; }
+    else { el.style.right = '0'; el.style.top = 'calc(100% + var(--space-8))'; }
     anchor.parentElement.appendChild(el);
     openMenuEl = el;
     setTimeout(() => document.addEventListener('click', function off(ev) {
@@ -486,10 +577,10 @@
   function mount(active, render) {
     const main = document.querySelector('main') || h('<main></main>');
     main.remove();
-    renderShell(active, main);
+    if (VERSION === 2) { document.body.classList.add('v2'); renderShellV2(active, main); } else renderShell(active, main);
     render(main);
     footer(main.parentElement);
   }
 
-  window.Novra = { iconNames: Object.keys(P), APP, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
+  window.Novra = { iconNames: Object.keys(P), APP, VERSION, deltaCircle, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
 })();
