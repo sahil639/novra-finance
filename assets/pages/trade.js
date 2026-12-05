@@ -18,7 +18,10 @@
   const V = D.venues;
 
   /* ---------- Market sessions (PRD G8, S1, S4) ---------- */
+  // ?session=open|closed|weekend pins the clock so screen links always show the same state
+  const SESSION_PIN = { open: { day: 3, mins: 660 }, closed: { day: 3, mins: 1320 }, weekend: { day: 6, mins: 720 } }[new URLSearchParams(location.search).get('session')];
   function nyParts(d) {
+    if (SESSION_PIN && !d) return SESSION_PIN;
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(d || new Date()).map(x => [x.type, x.value]));
     return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), mins: (+p.hour % 24) * 60 + +p.minute };
   }
@@ -148,9 +151,10 @@
 
     /* ---------- Market selector ---------- */
     let pick = null;
-    function openPicker() {
+    function openPicker(opts) {
       if (pick) { closePicker(); return; }
-      let cls = mkt.cls, sub = mkt.kind, sector = 'All', qy = '';
+      const o = opts && opts.cls !== undefined ? opts : {};
+      let cls = mkt.cls, sub = o.sub || mkt.kind, sector = o.sector || 'All', qy = o.q || '';
       const el = N.h(`<div class="tt-pop" role="dialog" aria-label="Select market">
         <label class="search" style="width:100%">${icon('search', 18)}<input type="search" placeholder="Search all markets" aria-label="Search markets"></label>
         <div class="row between wrap gap-8 mt-12"><div class="seg">${CLASSES.map(c => `<button class="pill" data-c="${c.id}">${c.label}</button>`).join('')}</div><div class="pills" data-psub></div></div>
@@ -188,7 +192,7 @@
       });
       el.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('[data-sym]'); if (r) { closePicker(); select(r.dataset.sym); } } });
       inp.addEventListener('input', () => { qy = inp.value; render(); });
-      render(); inp.focus();
+      inp.value = qy; render(); inp.focus();
       setTimeout(() => document.addEventListener('click', outside), 0);
     }
     function outside(e) { if (pick && !e.composedPath().includes(pick) && !e.target.closest('[data-picker]')) closePicker(); }
@@ -356,7 +360,7 @@
         <button class="btn btn-lg btn-full ${st.side === 'buy' ? 'btn-primary' : 'btn-critical'}" data-ok>Confirm ${side}</button></div>` });
       m.body.querySelector('[data-ok]').onclick = () => { m.close(); runStatus(c, side); };
     }
-    function runStatus(c, side) {
+    function runStatus(c, side, instant) {
       const steps = mkt.venue === 'ondo-gm' ? ['Approve USDC', 'Swap on Ondo Global Markets', 'Confirm on Ethereum'] : ['Sign with trading key', `Submit to ${venueName(mkt)}`, st.type === 'market' ? 'Filled' : 'Order resting'];
       const type = st.type;
       const m = N.modal({ title: 'Order status', body: `<div class="col gap-12"><ol class="tt-steps" data-steps>${steps.map(s => `<li><span class="tt-step-dot"></span><span class="t-body grow">${s}</span><span class="t-caption n2" data-st></span></li>`).join('')}</ol>
@@ -366,7 +370,7 @@
       let i = 0;
       (function step() {
         lis.forEach((li, k) => { li.className = k < i ? 'done' : k === i ? 'active' : ''; li.querySelector('[data-st]').textContent = k < i ? 'Done' : k === i ? 'In progress' : ''; });
-        if (i < steps.length) { i++; setTimeout(step, 650); return; }
+        if (i < steps.length) { i++; if (instant) step(); else setTimeout(step, 650); return; }
         m.body.querySelector('[data-explorer]').classList.remove('hide');
         const btn = m.body.querySelector('[data-close]'); btn.disabled = false; btn.textContent = 'Done';
         const rec = { sym: mkt.sym, side, type, px: c.price, qty: c.qty, notional: c.notional, fee: c.total, time: new Date() };
@@ -461,5 +465,39 @@
     main.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { mtab = b.dataset.mt; main.querySelectorAll('[data-mt]').forEach(x => x.classList.toggle('active', x === b)); $('.tt-grid').dataset.mtab = mtab; if (mtab === 'chart') renderChart(); });
     document.addEventListener('novra:auth', () => { renderOrder(); renderAccount(); });
     renderAll();
+
+    /* ---------- Screen links: open any step of the flow straight from the URL ----------
+       side=sell  type=limit|stop  size=2500  lev=20  limit=96500  tpsl=1&tp=..&sl=..
+       view=picker|leverage|review|status|login|deposit|withdraw|positions|open|fills|funding|balances|closed
+       sector=Layer%202  sub=spot|fav  q=search  panel=chart|book|order (phone tabs)
+       session=open|closed|weekend (fixed market hours)  as=demo|guest (logged in or out) */
+    (function applyLink() {
+      const p = new URLSearchParams(location.search);
+      if (![...p.keys()].some(k => k !== 'm')) return;
+      if (p.get('side') === 'sell') st.side = 'sell';
+      if (['limit', 'stop', 'market'].includes(p.get('type'))) st.type = p.get('type');
+      if (p.get('lev')) st.lev = Math.max(1, Math.min(mkt.maxLev || 1, +p.get('lev')));
+      if (p.get('limit')) st.limit = p.get('limit');
+      if (p.get('size')) st.size = p.get('size');
+      if (p.get('tpsl') === '1') { st.tpsl = true; st.tp = p.get('tp') || ''; st.sl = p.get('sl') || ''; }
+      if (p.get('margin') === 'isolated') st.margin = 'isolated';
+      const view = p.get('view') || '';
+      const seed = () => { const c = calc(); return { sym: mkt.sym, side: st.side === 'buy' ? (mkt.kind === 'perp' ? 'long' : 'buy') : (mkt.kind === 'perp' ? 'short' : 'sell'), type: st.type === 'market' ? 'limit' : st.type, px: parseFloat(st.limit) || mkt.price * 0.99, qty: c.qty || 0.0256, notional: c.notional || 2500, fee: c.total || 1.63, time: new Date() }; };
+      if (view === 'open') { openOrders.unshift(seed()); atab = 'open'; }
+      if (view === 'fills') { const f = seed(); f.type = 'market'; f.px = mkt.price; fills.unshift(f); atab = 'fills'; }
+      if (['positions', 'funding', 'balances'].includes(view)) atab = view;
+      if (view === 'closed') { const c = positions.shift(); atab = 'positions'; N.toast('Position closed', `${c.side} ${c.sym} at market`); }
+      renderOrder(); renderAccount();
+      const panel = p.get('panel');
+      if (panel) { mtab = panel; main.querySelectorAll('[data-mt]').forEach(x => x.classList.toggle('active', x.dataset.mt === mtab)); $('.tt-grid').dataset.mtab = mtab; if (panel === 'chart') renderChart(); }
+      if (['positions', 'open', 'fills', 'funding', 'balances', 'closed'].includes(view)) setTimeout(() => $('.tt-account').scrollIntoView({ block: 'center' }), 50);
+      if (view === 'picker') openPicker({ cls: mkt.cls, sub: p.get('sub') || undefined, sector: p.get('sector') || undefined, q: p.get('q') || '' });
+      if (view === 'leverage') levModal();
+      if (view === 'login') N.loginModal(() => { renderOrder(); renderAccount(); });
+      if (view === 'deposit') transferModal('Deposit');
+      if (view === 'withdraw') transferModal('Withdraw');
+      if (view === 'review' && N.auth.user()) onCta();
+      if (view === 'status' && N.auth.user()) { const c = calc(); runStatus(c, st.side === 'buy' ? (mkt.kind === 'perp' ? 'long' : 'buy') : (mkt.kind === 'perp' ? 'short' : 'sell'), true); }
+    })();
   });
 })();

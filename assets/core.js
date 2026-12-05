@@ -26,6 +26,10 @@
 
   /* ---------- Demo auth (one click, nothing sent anywhere) ---------- */
   const DEMO_USER = { name: 'Alex Morgan', handle: 'alex.novra', initials: 'AM' };
+  // Screen links: ?as=demo opens logged in, ?as=guest logged out (for design captures)
+  const LINK = new URLSearchParams(location.search);
+  if (LINK.get('as') === 'demo') store.set('novra.user', DEMO_USER);
+  if (LINK.get('as') === 'guest') store.del('novra.user');
   const auth = {
     user() { return store.get('novra.user', null); },
     login(user) { store.set('novra.user', user || DEMO_USER); document.dispatchEvent(new CustomEvent('novra:auth')); },
@@ -181,7 +185,7 @@
     const t = h(`<div class="toast" role="status"><span class="${kind === 'error' ? 'down' : 'up'}">${icon(kind === 'error' ? 'alert' : 'check', 24)}</span><div><div class="t-label">${esc(title)}</div>${sub ? `<div class="t-small n2">${esc(sub)}</div>` : ''}</div></div>`);
     document.body.appendChild(t);
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.remove(), 4000);
+    toastTimer = setTimeout(() => t.remove(), LINK.has('view') ? 600000 : 4000);
   }
 
   function loginModal(onDone) {
