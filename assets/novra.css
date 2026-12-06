@@ -599,8 +599,8 @@ a.trow:hover, .trow.click:hover { background: var(--surface2); cursor: pointer; 
 .lime-card { background: var(--accent1); color: var(--on-accent); border-color: transparent; }
 .lime-card .n2 { color: var(--on-accent); opacity: 0.72; }
 .novracard { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-12); }
-.ncard-wrap { position: relative; margin: 0 calc(-1 * var(--space-20)); flex: 1; display: flex; align-items: center; justify-content: center; min-height: var(--size-tile-sm); }
-.ncard-art { width: 100%; max-width: var(--width-modal); height: auto; display: block; overflow: hidden; }
+.ncard-wrap { position: relative; flex: 1; min-height: var(--size-tile-sm); margin: calc(-1 * var(--space-4)) 0; }
+.ncard-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
 .novracard-visual { align-self: flex-end; width: 62%; aspect-ratio: 1.586; border-radius: var(--radius-16); background: linear-gradient(135deg, var(--ink-raised), var(--ink)); border: var(--border-width) solid var(--ink-line); box-shadow: var(--shadow-large); transform: rotate(-8deg); padding: var(--space-16); display: flex; flex-direction: column; justify-content: space-between; margin: var(--space-8) var(--space-16) var(--space-8) 0; }
 .novracard-chip { width: var(--space-24); height: var(--space-16); border-radius: var(--radius-4); background: var(--on-ink-muted); }
 
@@ -985,6 +985,7 @@ a.trow:hover, .trow.click:hover { background: var(--surface2); cursor: pointer; 
   .topbar .search { display: none; }
   .home-top, .home-products { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .home-top > :last-child, .home-products > :last-child { grid-column: 1 / -1; }
+  .novracard .ncard-wrap { min-height: calc(var(--size-tile-sm) + var(--space-32)); }
   .home-bottom, .pf-bottom, .earn-grid { grid-template-columns: minmax(0, 1fr); }
   .pf-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pf-hero > :last-child { grid-column: 1 / -1; }
