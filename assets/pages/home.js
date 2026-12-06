@@ -46,7 +46,7 @@
           <section class="ink-card novracard">
             <div class="row gap-8"><span class="t-h3">Novracard</span><span class="badge on-ink">Coming soon</span></div>
             <p class="t-body n2">Spend your stablecoins anywhere in the world.</p>
-            <div class="novracard-visual"><span class="t-h6" style="color: var(--on-ink)">Novra</span><span class="novracard-chip"></span></div>
+            <div class="ncard-wrap">${N.cardArt()}</div>
             <button class="btn btn-primary" style="align-self:flex-start" data-waitlist>Join the waitlist ${icon('chevronRight', 16)}</button>
           </section>
         </div>

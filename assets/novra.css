@@ -73,6 +73,10 @@
   --cat-3: #7a9a00;
   --cat-4: #c9c9c1;
   --cat-empty: #ecece7;
+  /* Colour — Novracard illustration (always on ink) */
+  --card-ink: #0b0b0a;
+  --card-glass: rgba(255, 255, 255, 0.06);
+  --card-glass-line: rgba(255, 255, 255, 0.28);
   /* Colour — ticker (always on ink) */
   --tick-up: #6fd14a;
   --tick-down: #ff6b76;
@@ -595,6 +599,8 @@ a.trow:hover, .trow.click:hover { background: var(--surface2); cursor: pointer; 
 .lime-card { background: var(--accent1); color: var(--on-accent); border-color: transparent; }
 .lime-card .n2 { color: var(--on-accent); opacity: 0.72; }
 .novracard { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-12); }
+.ncard-wrap { position: relative; margin: 0 calc(-1 * var(--space-20)); flex: 1; display: flex; align-items: center; justify-content: center; min-height: var(--size-tile-sm); }
+.ncard-art { width: 100%; max-width: var(--width-modal); height: auto; display: block; overflow: hidden; }
 .novracard-visual { align-self: flex-end; width: 62%; aspect-ratio: 1.586; border-radius: var(--radius-16); background: linear-gradient(135deg, var(--ink-raised), var(--ink)); border: var(--border-width) solid var(--ink-line); box-shadow: var(--shadow-large); transform: rotate(-8deg); padding: var(--space-16); display: flex; flex-direction: column; justify-content: space-between; margin: var(--space-8) var(--space-16) var(--space-8) 0; }
 .novracard-chip { width: var(--space-24); height: var(--space-16); border-radius: var(--radius-4); background: var(--on-ink-muted); }
 

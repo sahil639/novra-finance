@@ -29,7 +29,7 @@
         <h2 class="t-h1">Trade, earn and spend <span style="color: var(--accent1)">in one place.</span></h2>
         <p class="t-body-lg n2">Join in minutes and get one account for your crypto, stablecoins and everyday spending.</p>
       </div>
-      <div class="novracard-visual auth-cardvis"><span class="t-h6" style="color: var(--on-ink)">Novra</span><span class="row between"><span class="novracard-chip"></span><span class="t-small n2 tnum">•••• 4242</span></span></div>
+      <div class="ncard-wrap auth-cardvis">${N.cardArt()}</div>
       <ul class="auth-perks">
         <li>${icon('shield', 18)}Two-factor security on every account</li>
         <li>${icon('earn', 18)}Earn fixed yield on stablecoins</li>

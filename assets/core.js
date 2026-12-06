@@ -577,6 +577,37 @@
     </footer>`));
   }
 
+
+  /* ---------- Novracard illustration: stacked cards with oversized currency glyphs ---------- */
+  let cardArtN = 0;
+  function cardArt() {
+    const k = 'nc' + (cardArtN++);
+    const W = 230, H = 146, R = 18;
+    const card = (id, x, y, rot, fill, inner, extra) => `
+      <g transform="translate(${x} ${y}) rotate(${rot})">
+        <clipPath id="${k}${id}"><rect width="${W}" height="${H}" rx="${R}"/></clipPath>
+        ${extra || ''}
+        <rect width="${W}" height="${H}" rx="${R}" fill="${fill}"/>
+        <g clip-path="url(#${k}${id})">${inner}</g>
+      </g>`;
+    const glyph = (t, x, y, size, fill, op) => `<text x="${x}" y="${y}" font-family="Inter Tight, Inter, sans-serif" font-weight="800" font-size="${size}" fill="${fill}" ${op ? `opacity="${op}"` : ''}>${t}</text>`;
+    const pill = (x, y, fg, bg) => `<rect x="${x}" y="${y}" width="44" height="18" rx="9" fill="${bg}"/><text x="${x + 22}" y="${y + 12.5}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10" fill="${fg}">24/7</text>`;
+    return `<svg class="ncard-art" viewBox="0 0 400 345" role="img" aria-label="Novracard: spend your stablecoins anywhere">
+      ${card('g', 128, 168, 9, 'var(--card-glass)',
+        glyph('€', 10, 150, 170, 'var(--on-ink)', 0.10) + glyph('$', 150, 140, 150, 'var(--on-ink)', 0.10),
+        `<rect width="${W}" height="${H}" rx="${R}" fill="none" stroke="var(--card-glass-line)" stroke-width="1.2"/>`)}
+      ${card('b', 158, 100, -22, 'var(--mark-10)',
+        glyph('¥', 104, 128, 150, 'var(--accent1)') + pill(168, 16, 'var(--accent1)', 'var(--card-ink)'))}
+      ${card('a', 62, 118, -9, 'var(--accent1)',
+        glyph('$', -14, 128, 168, 'var(--mark-10)') + glyph('€', 150, 132, 160, 'var(--mark-10)') +
+        `<circle cx="117" cy="64" r="30" fill="var(--card-ink)"/><path d="M103 64h24m-9-10 10 10-10 10" stroke="var(--accent1)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<text x="16" y="130" font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="17" fill="var(--card-ink)">novra</text>` +
+        pill(96, 116, 'var(--accent1)', 'var(--card-ink)') +
+        `<text x="214" y="121" text-anchor="end" font-family="Inter, sans-serif" font-weight="600" font-size="9" fill="var(--card-ink)">Spend</text><text x="214" y="133" text-anchor="end" font-family="Inter, sans-serif" font-weight="600" font-size="9" fill="var(--card-ink)">anywhere</text>`,
+        `<rect x="4" y="8" width="${W}" height="${H}" rx="${R}" fill="var(--card-ink)" opacity="0.35"/>`)}
+    </svg>`;
+  }
+
   /* ---------- Market ticker (both versions): scrolling prices across every asset class ---------- */
   const TICKER = [
     ['crypto', 'BTC-USD'], ['stock', 'NVDA'], ['commodity', 'GOLD-USD'], ['crypto', 'ETH-USD'], ['stock', 'AAPL'], ['fx', 'EUR/USD'],
@@ -634,5 +665,5 @@
     renderTicker();
   }
 
-  window.Novra = { iconNames: Object.keys(P), APP, VERSION, deltaCircle, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
+  window.Novra = { cardArt, iconNames: Object.keys(P), APP, VERSION, deltaCircle, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
 })();
