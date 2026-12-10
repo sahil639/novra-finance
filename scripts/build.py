@@ -21,7 +21,7 @@ THEME_BOOT = (
 )
 
 
-def head(title, desc, path):
+def head(title, desc, path, css=()):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -44,13 +44,14 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/assets/novra.css">
+{"".join(f'<link rel="stylesheet" href="{c}">' for c in css)}
 {THEME_BOOT}
 </head>"""
 
 
-def page(out, title, desc, path, body, scripts):
+def page(out, title, desc, path, body, scripts, css=()):
     tags = "\n".join(f'<script src="{s}"></script>' for s in scripts)
-    html = f"{head(title, desc, path)}\n<body>\n{body}\n{tags}\n</body>\n</html>\n"
+    html = f"{head(title, desc, path, css)}\n<body>\n{body}\n{tags}\n</body>\n</html>\n"
     target = ROOT / out
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html)
@@ -104,3 +105,7 @@ page("landing-v2/index.html", "Novra · The on-chain account for your entire fin
      (ROOT / "src/landing2.html").read_text(), CORE + ["/assets/pages/landing.js", "/assets/pages/landing2.js"])
 page("design-system/index.html", "Design system · Novra", "Fonts, tokens and components behind every Novra page.", "/design-system",
      (ROOT / "src/design-system.html").read_text(), CORE + ["/assets/pages/design-system.js"])
+page("site/index.html", "Novra · Investing with an Edge", "Stocks, crypto and funds in one account, with commission-free trades and every fee shown up front.", "/site",
+     (ROOT / "src/site.html").read_text(), ["/assets/pages/site.js"], css=["/assets/site.css"])
+page("site-safe/index.html", "Novra · The future of investing", "Stocks, crypto and funds in one self-directed account, with commission-free trades and every fee shown up front.", "/site-safe",
+     (ROOT / "src/site-safe.html").read_text(), ["/assets/pages/site.js"], css=["/assets/site.css"])
