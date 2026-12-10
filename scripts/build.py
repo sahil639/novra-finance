@@ -100,5 +100,7 @@ page("prd/index.html", "Product requirements · Novra", "Novra product requireme
 
 page("landing/index.html", "Novra · The on-chain account for your entire financial life", "Trade spot and perp global markets, earn yield on idle balances, and spend crypto anywhere, all under one account.", "/landing",
      (ROOT / "src/landing.html").read_text(), CORE + ["/assets/pages/landing.js"])
+page("landing-v2/index.html", "Novra · The on-chain account for your entire financial life", "Trade spot and perp global markets, earn yield on idle balances, and spend crypto anywhere, all under one account.", "/landing-v2",
+     (ROOT / "src/landing2.html").read_text(), CORE + ["/assets/pages/landing.js", "/assets/pages/landing2.js"])
 page("design-system/index.html", "Design system · Novra", "Fonts, tokens and components behind every Novra page.", "/design-system",
      (ROOT / "src/design-system.html").read_text(), CORE + ["/assets/pages/design-system.js"])
