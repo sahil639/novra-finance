@@ -105,7 +105,3 @@ page("landing-v2/index.html", "Novra · The on-chain account for your entire fin
      (ROOT / "src/landing2.html").read_text(), CORE + ["/assets/pages/landing.js", "/assets/pages/landing2.js"])
 page("design-system/index.html", "Design system · Novra", "Fonts, tokens and components behind every Novra page.", "/design-system",
      (ROOT / "src/design-system.html").read_text(), CORE + ["/assets/pages/design-system.js"])
-page("site/index.html", "Novra · Investing with an Edge", "Stocks, crypto and funds in one account, with commission-free trades and every fee shown up front.", "/site",
-     (ROOT / "src/site.html").read_text(), ["/assets/pages/site.js"], css=["/assets/site.css"])
-page("site-safe/index.html", "Novra · The future of investing", "Stocks, crypto and funds in one self-directed account, with commission-free trades and every fee shown up front.", "/site-safe",
-     (ROOT / "src/site-safe.html").read_text(), ["/assets/pages/site.js"], css=["/assets/site.css"])
