@@ -1,0 +1,138 @@
+<div class="lp">
+  <!-- Hero -->
+  <section class="lp-hero">
+    <header class="lp-nav">
+      <a class="lp-logo" href="/landing" aria-label="Novra home"><span data-mark></span></a>
+      <nav class="lp-links" aria-label="Main"><a href="#features">Features</a><a href="#litepaper">Litepaper</a><a href="#about">About</a></nav>
+      <a class="lp-app" href="/v1/">Open app</a>
+    </header>
+
+    <div class="lp-stage" aria-hidden="true">
+      <svg class="lp-bars" viewBox="0 0 600 380" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="lpBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lp-glow)" stop-opacity="0"/><stop offset=".55" style="stop-color:var(--lp-glow)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--lp-mint)"/></linearGradient>
+          <linearGradient id="lpLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lp-glow)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--lp-glow)" stop-opacity=".45"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#lpLine)" stroke-width="1">
+          <path d="M20 380V120h40v260M80 380V60h40v260M140 380V0h40v300l30 80M420 380l30-80V0h40v380M480 380V60h40v320M540 380V120h40v260"/>
+          <path d="M190 380V230l-30-30v-200M410 380V230l30-30v-200"/>
+          <path d="M210 380l40-110V0M390 380l-40-110V0"/>
+        </g>
+        <rect x="282" y="0" width="36" height="380" fill="url(#lpBeam)"/>
+        <path d="M250 270l32 110M350 270l-32 110" stroke="url(#lpLine)" fill="none"/>
+      </svg>
+      <div class="lp-arc"></div>
+      <span class="lp-node" style="--a:-62deg"><span data-icon="stocks" data-size="12"></span></span>
+      <span class="lp-node" style="--a:-18deg"><span data-icon="stocks" data-size="12"></span></span>
+      <span class="lp-node" style="--a:-8deg"><span data-icon="earn" data-size="12"></span></span>
+      <span class="lp-node" style="--a:28deg"><span data-icon="activity" data-size="12"></span></span>
+    </div>
+
+    <div class="lp-float lp-float-a"><span class="lp-eth" aria-hidden="true"><svg width="22" height="34" viewBox="0 0 22 34"><path d="M11 0 0 17l11 6 11-6z" style="fill:var(--white)" opacity=".9"/><path d="M11 25 0 19l11 15 11-15z" style="fill:var(--white)" opacity=".7"/></svg></span><span class="col"><span>ETH perp is nearing alert level.</span><a href="/v1/trade?m=ETH-USD&amp;as=demo">Review Now&nbsp;&nbsp;›</a></span></div>
+    <div class="lp-float lp-float-b"><span class="lp-usdc" aria-hidden="true">$</span><span class="col grow"><span class="w-medium">Yield Accrued</span><span class="lp-tiny">USDC Flex</span></span><span class="lp-amt">US$260<small>.12</small></span></div>
+
+    <div class="lp-hero-copy">
+      <h1 class="lp-h1">The on-chain account<br>for your entire financial life.</h1>
+      <p class="lp-sub">Trade spot &amp; perp global markets, earn yield on idle balances, and spend your crypto anywhere in the world, all under one account.</p>
+      <form class="lp-join" data-join>
+        <label class="sr-only" for="lp-email">Email</label>
+        <input id="lp-email" type="email" placeholder="Enter your email ID..." autocomplete="email" required>
+        <button class="lp-btn lp-btn-white" type="submit">Join Now</button>
+        <span class="lp-msg" role="status"></span>
+      </form>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="lp-white" id="features">
+    <div class="lp-wrap"><h2 class="lp-h2">One account.<br>Unlimited possibilities.</h2></div>
+    <div class="lp-cards" role="list">
+      <article class="lp-card" role="listitem"><h3><span data-icon="globe" data-size="22"></span><span>Global Markets in<br><em>One Account.</em></span></h3><img src="/assets/landing/globe.jpg" alt="Globe with Apple, Ethereum, Solana and Tesla markets" loading="lazy"></article>
+      <article class="lp-card" role="listitem"><h3><span data-icon="star" data-size="22"></span><span>Trade like the <em>Best</em></span></h3><img class="lp-card-phone" src="/assets/landing/phone-chat.jpg" alt="Phone showing a chart and a trader conversation" loading="lazy"></article>
+      <article class="lp-card" role="listitem"><h3><span data-icon="lock" data-size="22"></span><span>Your Crypto stays<br><em>yours.</em></span></h3><img src="/assets/landing/shield.jpg" alt="Shield with a padlock" loading="lazy"></article>
+      <article class="lp-card" role="listitem"><h3><span data-icon="invest" data-size="22"></span><span>Put your money<br><em>to work.</em></span></h3><div class="lp-card-art" aria-hidden="true"><span class="lp-bill"></span><span class="lp-bill b2"></span><span class="lp-coin">$</span></div></article>
+    </div>
+    <div class="lp-marquee" aria-hidden="true"><div class="lp-marquee-track"><span>BUILT TO DO MORE</span><i></i><span>BUILT TO DO MORE</span><i></i><span>BUILT TO DO MORE</span><i></i><span>BUILT TO DO MORE</span><i></i><span>BUILT TO DO MORE</span><i></i><span>BUILT TO DO MORE</span><i></i></div></div>
+  </section>
+
+  <!-- Trade -->
+  <section class="lp-dark lp-split">
+    <div class="lp-wrap lp-grid">
+      <div class="lp-copy">
+        <div class="lp-kicker"><span class="lp-kicon"><span data-icon="stocks" data-size="18"></span></span>Trade</div>
+        <h2 class="lp-h2">Trade<br><span class="lp-hl">Every Market</span></h2>
+        <p class="lp-body">Trade crypto, stocks, and ETFs on spot, or access perpetuals with up to 50x leverage; all from one account.</p>
+        <a class="lp-btn lp-btn-white" href="#join">Join Now</a>
+      </div>
+      <div class="lp-visual lp-visual-trade">
+        <div class="lp-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <img class="lp-phone" src="/assets/landing/phone-trade.jpg" alt="Novra trade screen on a phone" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Invest & Earn -->
+  <section class="lp-dark lp-split">
+    <div class="lp-wrap lp-grid lp-grid-rev">
+      <div class="lp-visual"><img class="lp-phones" src="/assets/landing/phones-earn.jpg" alt="Novra portfolio and USDC Flexible earn screens" loading="lazy"></div>
+      <div class="lp-copy">
+        <div class="lp-kicker"><span class="lp-kicon"><span data-icon="earn" data-size="18"></span></span>Invest &amp; Earn</div>
+        <h2 class="lp-h2">Your money is<br>always earning<br>for you</h2>
+        <p class="lp-body">Invest in US stocks, ETFs, pre-IPOs, index funds, and fixed income assets; 24/7. Earn up to 14% APY on idle balances through DeFi &amp; RWA yield strategies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spend -->
+  <section class="lp-white lp-split">
+    <div class="lp-wrap lp-grid">
+      <div class="lp-copy">
+        <div class="lp-kicker lp-kicker-ink"><span class="lp-kicon"><span data-icon="spend" data-size="18"></span></span>Spend</div>
+        <h2 class="lp-h2">Spend crypto<br>anywhere<br>in the world.</h2>
+        <p class="lp-body">Spend directly from your Novra balance anywhere Visa is accepted, with cashback and exclusive rewards along the way.</p>
+      </div>
+      <div class="lp-visual"><img class="lp-cardimg" src="/assets/landing/card.jpg" alt="Novra Visa card" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="lp-dark lp-cta lp-split" id="join">
+    <svg class="lp-npattern" viewBox="0 0 660 530" aria-hidden="true"><g fill="none" style="stroke:var(--lp-line)" stroke-width="1.5">
+      <path d="M0 0h60v175H0zM60 0l175 175V0zM296 0h60v175h-60zM356 0l175 175V0z"/>
+      <path d="M62 177h60v175H62zM122 177l175 175V177zM358 177h60v175h-60zM418 177l175 175V177z"/>
+      <path d="M124 354h60v175h-60zM184 354l175 175V354zM420 354h60v175h-60zM480 354l175 175V354z"/>
+    </g></svg>
+    <div class="lp-wrap lp-grid">
+      <div class="lp-copy">
+        <h2 class="lp-h2">Your Financial Life,<br>Finally in One Place.</h2>
+        <form class="lp-join lp-join-cta" data-join>
+          <label class="sr-only" for="lp-email2">Email</label>
+          <input id="lp-email2" type="email" placeholder="Enter your email ID..." autocomplete="email" required>
+          <button class="lp-btn lp-btn-mint" type="submit">Join the waitlist</button>
+          <span class="lp-msg" role="status"></span>
+        </form>
+      </div>
+      <div class="lp-visual"><img class="lp-temple" src="/assets/landing/temple.jpg" alt="Classical bank building engraved Novra with floating stablecoins"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="lp-foot" id="about">
+    <div class="lp-wrap">
+      <div class="lp-foot-top">
+        <a class="lp-wordmark" href="/landing" aria-label="Novra"><span data-mark-ink></span>NOVRA</a>
+        <div class="lp-foot-cols">
+          <div><h4>Technical</h4><a href="#">Private Markets</a><a href="#">Digital Ownership</a></div>
+          <div><h4>Company</h4><a href="#">Opportunities</a><a href="#">How It Works</a><a href="/v1/stocks">Markets</a><a href="#">Intelligence</a><a href="#about">About</a><a href="#">Contact</a></div>
+          <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Risk Disclosure</a><a href="#">Cookie Policy</a></div>
+          <div><h4>Social</h4><a href="#">Telegram</a><a href="#">X (Twitter)</a><a href="#">LinkedIn</a></div>
+        </div>
+      </div>
+      <div class="lp-foot-bottom">
+        <p class="lp-risk">Risk Disclosure: Investment opportunities may involve significant risk, including loss of capital, illiquidity and regulatory risk. Tokenization does not guarantee value appreciation or liquidity. Availability is subject to applicable laws, investor eligibility and jurisdictional restrictions. Novra is a technology and investment platform concept. Nothing on this website constitutes investment, legal, tax or financial advice or an offer or solicitation to purchase securities unless expressly permitted under applicable law.</p>
+        <span class="lp-copyright">© 2026 Novra. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <span id="litepaper" class="sr-only"></span>
+</div>

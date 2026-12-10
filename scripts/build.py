@@ -98,5 +98,7 @@ prd_body = (ROOT / "src/prd.html").read_text().replace("{{toc}}", prd_toc).repla
 page("prd/index.html", "Product requirements · Novra", "Novra product requirements (v1): scope, global requirements and each product.", "/prd",
      prd_body, CORE + ["/assets/pages/doc.js"])
 
+page("landing/index.html", "Novra · The on-chain account for your entire financial life", "Trade spot and perp global markets, earn yield on idle balances, and spend crypto anywhere, all under one account.", "/landing",
+     (ROOT / "src/landing.html").read_text(), CORE + ["/assets/pages/landing.js"])
 page("design-system/index.html", "Design system · Novra", "Fonts, tokens and components behind every Novra page.", "/design-system",
      (ROOT / "src/design-system.html").read_text(), CORE + ["/assets/pages/design-system.js"])
