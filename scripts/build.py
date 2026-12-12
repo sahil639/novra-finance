@@ -105,3 +105,5 @@ page("landing-v2/index.html", "Novra · The on-chain account for your entire fin
      (ROOT / "src/landing2.html").read_text(), CORE + ["/assets/pages/landing.js", "/assets/pages/landing2.js"])
 page("design-system/index.html", "Design system · Novra", "Fonts, tokens and components behind every Novra page.", "/design-system",
      (ROOT / "src/design-system.html").read_text(), CORE + ["/assets/pages/design-system.js"])
+page("generator/index.html", "Design generator · Novra", "Generate seeded design layouts: gradient cards with grain, two-tone type placement and dotted lines.", "/generator",
+     (ROOT / "src/generator.html").read_text(), ["/assets/pages/generator.js"], css=["/assets/brand/brand.css"])

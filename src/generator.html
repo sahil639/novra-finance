@@ -1,0 +1,105 @@
+<div class="bx gen">
+  <section class="gen-stage">
+    <header class="gen-top">
+      <a class="gen-brand" href="/"><i>N</i>Novra</a>
+      <span class="sep"></span><span class="ttl">Design generator</span>
+      <span class="grow"></span>
+      <span class="gen-kbd"><kbd>Space</kbd> new seed · <kbd>←</kbd><kbd>→</kbd> history · <kbd>S</kbd> save PNG</span>
+    </header>
+
+    <div class="gen-frame">
+      <div class="gen-art"><canvas data-canvas aria-label="Generated design preview"></canvas></div>
+    </div>
+
+    <div class="gen-meta" data-meta></div>
+    <div class="gen-hist" data-hist><span class="gen-hist-empty">Seeds you generate appear here.</span></div>
+  </section>
+
+  <aside class="gen-panel" aria-label="Controls">
+    <div class="gen-scroll">
+      <div class="gen-group">
+        <div class="gen-label">Seed</div>
+        <div class="gen-seed">
+          <input data-seed spellcheck="false" autocomplete="off" aria-label="Seed">
+          <button class="gbtn gbtn-primary" type="button" data-random title="New seed (Space)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+            Generate
+          </button>
+        </div>
+        <div class="gen-row" style="font-size: 12px; color: var(--ink-3)">The seed has three parts: gradient · layout · lines. Lock a part to keep it while the others change.</div>
+      </div>
+
+      <div class="gen-group">
+        <div class="gen-label">Gradient <button class="gen-lock" type="button" data-lock="g" aria-pressed="false"></button></div>
+        <div class="gen-seg c4" data-opt="pattern">
+          <button data-v="auto">Auto</button><button data-v="canopy">Canopy</button><button data-v="horizon">Horizon</button><button data-v="bloom">Bloom</button>
+          <button data-v="mesh">Mesh</button><button data-v="bands">Bands</button><button data-v="beam">Beam</button><button data-v="dusk">Sunset</button>
+        </div>
+        <div class="gen-seg c4" data-opt="tone">
+          <button data-v="auto">Auto</button><button data-v="lavender">Lavender</button><button data-v="coral">Coral</button><button data-v="sky">Sky</button>
+          <button data-v="citrus">Citrus</button><button data-v="orchid">Orchid</button><button data-v="mint">Mint</button><button data-v="dusk">Dusk</button>
+        </div>
+        <div class="gen-label" style="margin-top: 4px">Surface</div>
+        <div class="gen-seg c4" data-opt="surface">
+          <button data-v="auto">Auto</button><button data-v="card">Card</button><button data-v="inset">Inset</button><button data-v="full">Full bleed</button>
+        </div>
+        <div class="gen-row"><span>Grain</span><span data-grain-v>45</span></div>
+        <input class="gen-range" type="range" min="0" max="100" value="45" data-grain aria-label="Grain amount">
+      </div>
+
+      <div class="gen-group">
+        <div class="gen-label">Text placement <button class="gen-lock" type="button" data-lock="l" aria-pressed="false"></button></div>
+        <div class="gen-seg c4" data-opt="layout">
+          <button data-v="auto">Auto</button><button data-v="topleft">Top left</button><button data-v="bottomleft">Bottom left</button><button data-v="center">Centre</button>
+          <button data-v="split">Split</button><button data-v="right">Right</button><button data-v="lower">Lower third</button><button data-v="stack">Stacked</button>
+        </div>
+        <div class="gen-label" style="margin-top: 4px">Visual</div>
+        <div class="gen-seg c4" data-opt="visual">
+          <button data-v="auto">Auto</button><button data-v="phone">Phone</button><button data-v="cards">Cards</button><button data-v="none">None</button>
+        </div>
+        <div class="gen-row"><span>Tags</span><button class="gen-switch" type="button" data-toggle="tags" aria-pressed="true" aria-label="Tags"></button></div>
+        <div class="gen-row"><span>Logo</span><button class="gen-switch" type="button" data-toggle="logo" aria-pressed="true" aria-label="Logo"></button></div>
+      </div>
+
+      <div class="gen-group">
+        <div class="gen-label">Dotted lines <button class="gen-lock" type="button" data-lock="d" aria-pressed="false"></button></div>
+        <div class="gen-seg c4" data-opt="lines">
+          <button data-v="auto">Auto</button><button data-v="margins">Margins</button><button data-v="grid">Grid</button><button data-v="cross">Crosshair</button>
+          <button data-v="diagonal">Diagonal</button><button data-v="matrix">Dot matrix</button><button data-v="frame">Frame</button><button data-v="orbit">Orbit</button>
+          <button data-v="baseline">Baselines</button><button data-v="none">None</button>
+        </div>
+        <div class="gen-seg" data-opt="dash">
+          <button data-v="auto">Auto</button><button data-v="dotted">Dotted</button><button data-v="dashed">Dashed</button>
+        </div>
+      </div>
+
+      <div class="gen-group">
+        <div class="gen-label">Copy</div>
+        <select class="gen-field" data-preset aria-label="Copy preset">
+          <option value="">Choose a preset…</option>
+        </select>
+        <input class="gen-field" data-label aria-label="Label" placeholder="Label">
+        <textarea class="gen-field" rows="2" data-head aria-label="Headline" placeholder="Headline"></textarea>
+        <div class="gen-row" style="font-size: 12px; color: var(--ink-3); margin-top: -4px">Use | to switch the headline to its second tone.</div>
+        <textarea class="gen-field" rows="3" data-sub aria-label="Caption" placeholder="Caption"></textarea>
+        <div class="gen-row"><span>Shuffle copy with seed</span><button class="gen-switch" type="button" data-toggle="shuffle" aria-pressed="false" aria-label="Shuffle copy"></button></div>
+      </div>
+
+      <div class="gen-group">
+        <div class="gen-label">Format</div>
+        <div class="gen-seg c5" data-opt="ratio">
+          <button data-v="3:2">3:2</button><button data-v="16:9">16:9</button><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="9:16">9:16</button>
+        </div>
+      </div>
+    </div>
+    <div class="gen-foot">
+      <button class="gbtn" type="button" data-copy>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link
+      </button>
+      <button class="gbtn gbtn-primary" type="button" data-save>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Save PNG
+      </button>
+    </div>
+  </aside>
+  <div class="gen-toast" data-toast></div>
+</div>
