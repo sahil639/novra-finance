@@ -24,13 +24,28 @@
         </div>
         <ul class="h2-points ld" style="--dl:860ms"><li>Trade</li><li>Invest</li><li>Bank</li><li>Manage</li></ul>
       </div>
-      <figure class="city ld" style="--dl:300ms" aria-label="City skyline where five buildings glow in Novra green">
-        <img src="/assets/brand/hero/city.webp" alt="" width="1439" height="2000" fetchpriority="high">
-        <span class="bld" style="--m:url(/assets/brand/hero/mask-1.png);left:62.265%;top:7.65%;width:16.678%;height:43.95%;--ph:-3s;--dur:19s"><i class="flow"></i><i class="sheen"></i></span>
-        <span class="bld" style="--m:url(/assets/brand/hero/mask-2.png);left:72.133%;top:36.9%;width:10.215%;height:21.15%;--ph:-11s;--dur:23s"><i class="flow"></i><i class="sheen"></i></span>
-        <span class="bld" style="--m:url(/assets/brand/hero/mask-3.png);left:17.304%;top:80.85%;width:19.666%;height:19.15%;--ph:-7s;--dur:21s"><i class="flow"></i><i class="sheen"></i></span>
-        <span class="bld" style="--m:url(/assets/brand/hero/mask-4.png);left:82.071%;top:22.55%;width:16.192%;height:35.95%;--ph:-15s;--dur:25s"><i class="flow"></i><i class="sheen"></i></span>
-        <span class="bld" style="--m:url(/assets/brand/hero/mask-5.png);left:34.399%;top:23.9%;width:13.968%;height:32.7%;--ph:-5s;--dur:20s"><i class="flow"></i><i class="sheen"></i></span>
+      <figure class="city ld" style="--dl:300ms" data-city aria-label="City skyline where five buildings flow in Novra green">
+        <div class="city-in">
+          <img src="/assets/brand/hero/city.webp" alt="" width="1439" height="2000" fetchpriority="high">
+          <span class="bld" style="--m:url(/assets/brand/hero/mask-1.png);left:62.265%;top:7.65%;width:16.678%;height:43.95%;--ph:-3s;--dur:19s"><i class="flow"></i><i class="sheen"></i></span>
+          <span class="bld" style="--m:url(/assets/brand/hero/mask-2.png);left:72.133%;top:36.9%;width:10.215%;height:21.15%;--ph:-11s;--dur:23s"><i class="flow"></i><i class="sheen"></i></span>
+          <span class="bld" style="--m:url(/assets/brand/hero/mask-3.png);left:17.304%;top:80.85%;width:19.666%;height:19.15%;--ph:-7s;--dur:21s"><i class="flow"></i><i class="sheen"></i></span>
+          <span class="bld" style="--m:url(/assets/brand/hero/mask-4.png);left:82.071%;top:22.55%;width:16.192%;height:35.95%;--ph:-15s;--dur:25s"><i class="flow"></i><i class="sheen"></i></span>
+          <span class="bld" style="--m:url(/assets/brand/hero/mask-5.png);left:34.399%;top:23.9%;width:13.968%;height:32.7%;--ph:-5s;--dur:20s"><i class="flow"></i><i class="sheen"></i></span>
+          <canvas class="city-gl" aria-hidden="true"></canvas>
+        </div>
+        <button class="city-btn" type="button" aria-expanded="false" aria-controls="city-panel" data-city-btn title="Adjust the building gradients">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </button>
+        <div class="city-panel" id="city-panel" hidden data-city-panel>
+          <div class="cp-h"><span>Building gradients</span><button type="button" data-cp="pause">Pause</button></div>
+          <label>Speed <output data-o="speed"></output><input type="range" min="0" max="3" step="0.05" data-k="speed"></label>
+          <label>Fluidity <output data-o="warp"></output><input type="range" min="0" max="4" step="0.05" data-k="warp"></label>
+          <label>Scale <output data-o="scale"></output><input type="range" min="0.4" max="3" step="0.05" data-k="scale"></label>
+          <label>Contrast <output data-o="contrast"></output><input type="range" min="0.5" max="2" step="0.05" data-k="contrast"></label>
+          <label>Grain <output data-o="grain"></output><input type="range" min="0" max="1" step="0.01" data-k="grain"></label>
+          <div class="cp-row"><button type="button" data-cp="shuffle">Shuffle styles</button><button type="button" data-cp="reset">Reset</button><button type="button" data-cp="copy">Copy</button></div>
+        </div>
       </figure>
     </div>
   </section>
