@@ -250,3 +250,42 @@
   .wd > span { transform: none !important; }
   .pl { position: relative; top: 0; }
 }
+
+/* ===== Hero v2: copy left, city with live green buildings right ===== */
+.lx-hero2 .lx-panel { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; text-align: left; padding: clamp(28px, 4vw, 56px); background: #fff; }
+.h2-copy { padding: clamp(8px, 3vw, 48px) 0 clamp(8px, 3vw, 48px) clamp(0px, 2vw, 32px); }
+.lx-hero2 h1 { margin-top: 28px; font-size: clamp(44px, 5.8vw, 92px); max-width: 11ch; }
+.lx-hero2 .lx-lead { margin: 28px 0 0; text-align: left; max-width: 460px; }
+.lx-hero2 .lx-hero-cta { justify-content: flex-start; margin-top: 40px; }
+.h2-points { list-style: none; margin: 56px 0 0; padding: 22px 0 0; display: flex; gap: 28px; border-top: 1px dashed var(--line-2); font-size: 13px; color: var(--ink-2); max-width: 460px; }
+.h2-points li { display: inline-flex; align-items: center; gap: 8px; }
+.h2-points li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1f7a45; }
+
+.city { position: relative; margin: 0; justify-self: end; width: min(100%, calc((100svh - 170px) * 0.7195)); aspect-ratio: 1439 / 2000; border-radius: 24px; overflow: hidden; background: #2a2a28; isolation: isolate; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.35); }
+.city img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.city.ld { transform: translateY(18px) scale(1.015); transition-duration: 1400ms; }
+.lx-ready .city.ld { transform: none; }
+
+/* each building: the cropped mask clips a slowly drifting canopy gradient + grain */
+.bld { position: absolute; overflow: hidden; -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; contain: strict; }
+.bld .flow, .bld .sheen { position: absolute; inset: -35%; will-change: transform; }
+.bld .flow {
+  background:
+    linear-gradient(122deg, transparent 30%, rgba(2, 22, 10, 0.7) 42%, transparent 54%),
+    linear-gradient(122deg, transparent 56%, rgba(214, 241, 226, 0.5) 64%, transparent 74%),
+    linear-gradient(176deg, #0f5a30 0%, #04200f 26%, #146a36 48%, #2e8c55 66%, #8fd3ab 86%, #e3f5ea 100%);
+  animation: bld-drift var(--dur, 20s) var(--ph, 0s) ease-in-out infinite alternate;
+}
+.bld .sheen { background: radial-gradient(34% 26% at 50% 50%, rgba(223, 243, 231, 0.75), transparent 70%); mix-blend-mode: screen; opacity: 0.45; animation: bld-sheen calc(var(--dur, 20s) * 1.35) var(--ph, 0s) ease-in-out infinite alternate; }
+.bld::after { content: ""; position: absolute; inset: 0; background: url("/assets/brand/grain.png") 0 0 / 180px; mix-blend-mode: overlay; opacity: 0.55; pointer-events: none; }
+@keyframes bld-drift { 0% { transform: translate3d(-8%, -12%, 0) rotate(-5deg); } 50% { transform: translate3d(7%, 3%, 0) rotate(4deg); } 100% { transform: translate3d(-4%, 13%, 0) rotate(-2deg); } }
+@keyframes bld-sheen { 0% { transform: translate3d(-22%, 18%, 0); } 100% { transform: translate3d(20%, -20%, 0); } }
+
+@media (max-width: 860px) {
+  .lx-hero2 .lx-panel { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px 20px; }
+  .h2-copy { padding: 16px 4px 0; }
+  .lx-hero2 h1 { font-size: clamp(40px, 11vw, 56px); }
+  .h2-points { margin-top: 36px; gap: 18px; flex-wrap: wrap; }
+  .city { justify-self: stretch; width: 100%; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .bld .flow, .bld .sheen { animation: none; } }
