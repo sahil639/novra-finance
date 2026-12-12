@@ -23,22 +23,23 @@
 
   /* ---------- Look ---------- */
   // Gradient families, index 0 = richest, 5 = palest (frosted cards in the references)
+  // Green families for the brand tool (index 0 = darkest canopy, 5 = palest light)
   const PAL = {
-    lavender: ['#4f49c4', '#6f6ad9', '#9b94ea', '#c3bbf2', '#e2dcf9', '#f5f3fd'],
-    coral:    ['#d2365f', '#ec6478', '#f4907f', '#f8b9a6', '#fbdcd0', '#fff4ef'],
-    sky:      ['#3f58cf', '#5f80e4', '#8aa9f0', '#b3c9f7', '#d8e4fb', '#f2f6fe'],
-    citrus:   ['#2f9a5f', '#7cc05a', '#e3bf54', '#f08f52', '#f6be98', '#fdf0e5'],
-    orchid:   ['#6b45c8', '#a35fd2', '#dc73b0', '#f09fb4', '#f7cdd3', '#fdf0f1'],
-    mint:     ['#1f7a45', '#34a066', '#6fc293', '#a8deBf', '#d3f0df', '#f2fbf6'],
-    dusk:     ['#3b3f9e', '#7a5bc4', '#d86a9a', '#f29a7c', '#f9cfae', '#fff2e6'],
+    forest:  ['#021a0c', '#0a3d1f', '#146a36', '#2e8c55', '#7fcb9f', '#cfeedd'],
+    emerald: ['#03261a', '#075c3a', '#0f8a55', '#3db37e', '#92dcb5', '#e0f6ea'],
+    pine:    ['#01140b', '#06301b', '#0d4d2b', '#1d6e40', '#4f9a6b', '#a9d6b8'],
+    sage:    ['#16301f', '#335c43', '#557f63', '#86ad91', '#bfd8c4', '#eef5ef'],
+    mint:    ['#0b4a26', '#1f7a45', '#4fb07a', '#8fd3ab', '#c9ecd7', '#f1fbf5'],
+    moss:    ['#12200a', '#284414', '#436a22', '#719c44', '#b2d197', '#eaf4df'],
   };
   const BOARDS = ['#ebebeb', '#e7e7e5', '#efefef', '#e4e5e7'];
   const INK = '#111111', INK2 = '#8d8d8d';
   const FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif';
   const NAMES = { canopy: 'Canopy', horizon: 'Horizon', bloom: 'Bloom', mesh: 'Mesh', bands: 'Bands', beam: 'Beam', dusk: 'Sunset', topleft: 'Top left', bottomleft: 'Bottom left', center: 'Centre', split: 'Split', right: 'Right', lower: 'Lower third', stack: 'Stacked', margins: 'Margins', grid: 'Grid', cross: 'Crosshair', diagonal: 'Diagonal', matrix: 'Dot matrix', baseline: 'Baselines', frame: 'Frame', orbit: 'Orbit', none: 'None', dotted: 'Dotted', dashed: 'Dashed', card: 'Card', inset: 'Inset', full: 'Full bleed' };
-  const PAL_NAMES = { lavender: 'Lavender', coral: 'Coral', sky: 'Sky', citrus: 'Citrus', orchid: 'Orchid', mint: 'Mint', dusk: 'Dusk' };
+  const PAL_NAMES = { forest: 'Forest', emerald: 'Emerald', pine: 'Pine', sage: 'Sage', mint: 'Mint', moss: 'Moss' };
   // [label, headline (| switches tone), caption]
   const PRESETS = [
+    ['', 'Smarter Money,\nCompounding', 'Novra makes it simple to grow a portfolio across stocks, crypto and funds, and to let your returns compound over time.'],
     ['Portfolio', 'Every market,|one account.', 'Trade global markets, invest in real-world assets and manage your money on-chain, all from one platform.'],
     ['Overview', 'Smarter money,|compounding.', 'Novra makes it simple to grow a portfolio across stocks, crypto and funds, and to let your returns compound over time.'],
     ['Trade', 'Access global markets.|Invest without boundaries.', 'Crypto, tokenized stocks, ETFs and commodities, side by side in one self-custodial account.'],
@@ -53,7 +54,7 @@
   const st = {
     g: hex4(), l: hex4(), d: hex4(),
     pattern: 'auto', tone: 'auto', surface: 'auto', layout: 'auto', lines: 'auto', dash: 'auto',
-    grain: 45, ratio: '3:2', visual: 'auto', tags: true, logo: true, shuffle: false,
+    grain: 55, ratio: '3:2', visual: 'auto', tags: false, logo: true, shuffle: false,
     label: PRESETS[0][0], head: PRESETS[0][1], sub: PRESETS[0][2],
     locks: { g: false, l: false, d: false },
   };
@@ -211,15 +212,20 @@
   function resolve() {
     const [W, H] = size(), portrait = H > W;
     const gR = rng(`g:${st.g}`), lR = rng(`l:${st.l}`), dR = rng(`d:${st.d}`);
-    const pattern = st.pattern === 'auto' ? gR.weighted([['mesh', 3], ['canopy', 2], ['bloom', 2], ['horizon', 1.5], ['dusk', 1.5], ['bands', 1], ['beam', 1]]) : st.pattern;
+    const pattern = st.pattern === 'auto' ? gR.weighted([['canopy', 4], ['horizon', 2], ['bloom', 1.5], ['beam', 1.5], ['dusk', 1], ['mesh', 1], ['bands', 0.6]]) : st.pattern;
     const tone = st.tone === 'auto' ? gR.pick(Object.keys(PAL)) : st.tone;
     const tone2 = gR.pick(Object.keys(PAL).filter((k) => k !== tone));
-    const surface = st.surface === 'auto' ? gR.weighted([['card', 4], ['inset', 3.5], ['full', 1.2]]) : st.surface;
-    const visual = st.visual === 'auto' ? lR.weighted([['phone', 1], ['cards', 1.2], ['none', 0.35]]) : st.visual;
+    const surface = st.surface === 'auto' ? gR.weighted([['full', 5], ['card', 1], ['inset', 0.6]]) : st.surface;
+    const visual = st.visual === 'auto' ? lR.weighted([['phone', 3], ['cards', 1], ['none', 0.6]]) : st.visual;
     const pool = portrait ? ['topleft', 'bottomleft', 'center', 'split', 'stack'] : ['topleft', 'bottomleft', 'center', 'split', 'right', 'lower', 'stack'];
-    const layout = st.layout === 'auto' ? lR.weighted(pool.map((l) => [l, l === 'topleft' ? 1.4 : 1])) : st.layout;
-    const lines = st.lines === 'auto' ? dR.weighted([['margins', 2.5], ['diagonal', 2], ['matrix', 2], ['cross', 1.5], ['grid', 1], ['frame', 1], ['orbit', 1], ['baseline', 1]]) : st.lines;
+    let layout = st.layout === 'auto' ? lR.weighted(pool.map((l) => [l, l === 'topleft' ? 1.4 : 1])) : st.layout;
+    const lines = st.lines === 'auto' ? dR.weighted([['margins', 5], ['diagonal', 1], ['matrix', 1], ['cross', 1.5], ['grid', 1], ['frame', 1], ['orbit', 1], ['baseline', 1]]) : st.lines;
     const dash = st.dash === 'auto' ? dR.pick(['dotted', 'dashed']) : st.dash;
+    // the brand image composition: a full-bleed phone sits on the right, so text keeps to the left half
+    if (surface === 'full' && visual === 'phone' && !portrait) {
+      if (st.layout === 'auto') layout = lR.weighted([['topleft', 4], ['bottomleft', 1.5], ['right', 1], ['center', 0.6]]);
+      else layout = ({ split: 'topleft', stack: 'bottomleft', lower: 'bottomleft' })[layout] || layout;
+    }
     let { label, head, sub } = st;
     if (st.shuffle) [label, head, sub] = PRESETS[rng(`c:${st.l}`).int(0, PRESETS.length - 1)];
     return { W, H, portrait, gR, lR, dR, pattern, tone, tone2, surface, visual, layout, lines, dash, label, head, sub, board: lR.pick(BOARDS) };
@@ -252,8 +258,6 @@
     if (tagBand && V.y < tagBand && V.x + V.w > W * 0.6) { const d = tagBand - V.y; V.y += d; V.h -= d; }
     if (surface === 'full') {
       gradientRect(0, 0, W, H, 0, P, R.gR, R.pattern);
-      // sparkles like the reference's starfield section
-      for (let i = 0, n = R.gR.int(10, 26); i < n; i++) { ctx.beginPath(); ctx.arc(R.gR() * W, R.gR() * H, R.gR.range(1.5, 4), 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255,${R.gR.range(0.5, 0.95)})`; ctx.fill(); }
     }
 
     // 3. dotted lines (under the visual, over the board)
@@ -269,7 +273,7 @@
       const bx = Math.max(0, T.x0 | 0), by = Math.max(0, T.top | 0), bw = Math.max(1, Math.min(W - bx, T.boxW) | 0), bh = Math.max(1, Math.min(H - by, T.bot - T.top) | 0);
       fullLight = lum(ctx.getImageData(bx, by, bw, bh).data) > 0.72;
     }
-    const lineCol = fullLight ? 'rgba(17,17,17,0.28)' : 'rgba(255,255,255,0.5)';
+    const lineCol = fullLight ? 'rgba(17,17,17,0.26)' : 'rgba(255,255,255,0.24)';
 
     ctx.save(); strokeStyle();
     const vx = T.x0 - m * 0.4;
@@ -315,7 +319,12 @@
       ctx.save(); ctx.fillStyle = INK2; setType(Math.max(18, W * 0.009), 400, 0); ctx.fillText('App card', V.x + rad * 0.8, V.y + rad * 0.8 + W * 0.008); ctx.fillStyle = INK; ctx.fillText(R.label || 'Novra', V.x + rad * 0.8, V.y + rad * 0.8 + W * 0.02); ctx.restore();
       if (R.visual === 'phone') phone(V, R, false);
       else floatingCards(V, R, false);
-    } else if (R.visual === 'phone') phone(V, R, true);
+    } else if (R.visual === 'phone') { // brand image: large phone on the right, bleeding off the bottom, soft focus below
+      const cen = portrait || layout === 'center';
+      const pw = Math.min(portrait ? W * 0.62 : layout === 'center' ? W * 0.3 : H * 0.56, W * 0.42), FV = cen ? { x: (W - pw) / 2, y: H * (portrait ? 0.5 : 0.56) } : { x: (layout === 'right' ? m * 0.9 : W - W * 0.065 - pw), y: H * 0.115 };
+      phone({ x: 0, y: 0, w: W, h: H, fixed: { px: FV.x, py: FV.y, pw } }, R, true);
+      depthBlur(W, H);
+    }
     else if (R.visual === 'cards') floatingCards(V, R, true);
 
     // 5. text
@@ -374,32 +383,55 @@
     }
   }
 
+  // Soft focus toward the bottom edge, like the brand image
+  function depthBlur(W, H) {
+    const y0 = H * 0.6, off = document.createElement('canvas'); off.width = W; off.height = H - y0;
+    const o = off.getContext('2d'); o.filter = `blur(${W * 0.009}px)`; o.drawImage(canvas, 0, y0, W, H - y0, 0, 0, W, H - y0); o.filter = 'none';
+    o.globalCompositeOperation = 'destination-in';
+    const g = o.createLinearGradient(0, 0, 0, H - y0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.55, 'rgba(0,0,0,1)'); o.fillStyle = g; o.fillRect(0, 0, W, H - y0);
+    ctx.drawImage(off, 0, y0);
+  }
+
   // Phone placeholder clipped to the visual region (bleeds off the bottom like the references)
   function phone(V, R, onGradient) {
-    const pw = Math.min(V.w * 0.42, V.h * 0.46), ph = pw * 2.05, px = V.x + (V.w - pw) / 2, py = V.y + Math.min(V.h * 0.12, V.h - ph * 0.62);
+    const fx = V.fixed;
+    const pw = fx ? fx.pw : Math.min(V.w * 0.42, V.h * 0.46), ph = pw * 2.05, px = fx ? fx.px : V.x + (V.w - pw) / 2, py = fx ? fx.py : V.y + Math.min(V.h * 0.12, V.h - ph * 0.62);
     const r = pw * 0.17, b = pw * 0.032;
     ctx.save();
-    ctx.beginPath(); ctx.roundRect(V.x, V.y, V.w, V.h, Math.min(V.w, V.h) * 0.06); ctx.clip();
+    ctx.beginPath(); ctx.roundRect(V.x, V.y, V.w, V.h, fx ? 0 : Math.min(V.w, V.h) * 0.06); ctx.clip();
     ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = pw * 0.15; ctx.shadowOffsetY = pw * 0.05;
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, r); ctx.fillStyle = '#1b1b1d'; ctx.fill();
     ctx.shadowColor = 'transparent';
     ctx.beginPath(); ctx.roundRect(px + b, py + b, pw - 2 * b, ph - 2 * b, r - b); ctx.fillStyle = '#f5f5f5'; ctx.fill();
     ctx.save(); ctx.clip();
-    // mini app inside: status bar, a gradient card and dot chart, so the slot reads as a product shot
-    const ix = px + b + pw * 0.07, iw = pw - 2 * b - pw * 0.14;
-    ctx.fillStyle = INK; setType(pw * 0.045, 600, 0); ctx.textAlign = 'left'; ctx.fillText('9:41', ix + pw * 0.03, py + b + pw * 0.1);
-    ctx.textAlign = 'center'; setType(pw * 0.05, 500, -0.01); ctx.fillText(R.label || 'Overview', px + pw / 2, py + b + pw * 0.26);
-    const cy = py + b + pw * 0.36, ch = iw * 0.62;
-    gradientRect(ix, cy, iw, ch, iw * 0.07, PAL[R.tone], R.gR, R.pattern, { sheen: true });
-    cardContent(ix, cy, iw, ch, R.gR);
-    const half = (iw - pw * 0.04) / 2, y2 = cy + ch + pw * 0.04;
-    gradientRect(ix, y2, half, half * 0.85, iw * 0.06, PAL[R.tone2], R.gR, 'mesh', { sheen: true });
-    gradientRect(ix + half + pw * 0.04, y2, half, half * 0.85, iw * 0.06, PAL[R.gR.pick(Object.keys(PAL))], R.gR, 'bloom', { sheen: true });
-    const y3 = y2 + half * 0.85 + pw * 0.04;
-    ctx.beginPath(); ctx.roundRect(ix, y3, iw, iw * 0.55, iw * 0.06); ctx.fillStyle = '#ffffff'; ctx.fill();
-    dotMatrix(ix + iw * 0.06, y3 + iw * 0.14, iw * 0.88, iw * 0.34, R.gR, (t, v) => (v < 0.5 ? 'rgba(52,160,102,0.85)' : 'rgba(217,68,106,0.75)'));
+    // Novra home screen, as in the brand image: market ticker, balance, positions, Novracard
+    const sx = px + b, sw = pw - 2 * b, u = sw / 100, gr = R.gR;
+    ctx.fillStyle = '#0b0b0c'; ctx.fillRect(sx, py + b, sw, u * 27);
+    ctx.fillStyle = '#ffffff'; setType(u * 4.6, 600, 0); ctx.textAlign = 'left'; ctx.fillText('9:41', sx + u * 13, py + b + u * 11.5);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + sw - u * 16, py + b + u * 8, u * 7, u * 3.4);
+    setType(u * 3.4, 500, 0); ctx.fillStyle = '#dcff34'; ctx.beginPath(); ctx.arc(sx + u * 4, py + b + u * 21.5, u * 0.9, 0, 7); ctx.fill(); ctx.fillText('Markets  .42%', sx + u * 6, py + b + u * 22.7);
+    ctx.fillStyle = '#ffffff'; ctx.fillText('SPY  $602.70', sx + u * 36, py + b + u * 22.7); ctx.fillStyle = '#4ade80'; ctx.fillText('▲ 0.46%', sx + u * 62, py + b + u * 22.7);
+    let y = py + b + u * 27;
+    ctx.fillStyle = '#f4f4f2'; ctx.fillRect(sx, y, sw, u * 15); ctx.fillStyle = '#dcff34'; ctx.beginPath(); ctx.roundRect(sx + u * 4, y + u * 3, u * 9, u * 9, u * 2); ctx.fill();
+    ctx.fillStyle = INK; setType(u * 6, 700, 0); ctx.textAlign = 'center'; ctx.fillText('N', sx + u * 8.5, y + u * 9.8); ctx.textAlign = 'left'; setType(u * 5.2, 500, -0.02); ctx.fillText('novra', sx + u * 16, y + u * 9.6);
+    ctx.beginPath(); ctx.arc(sx + sw - u * 9, y + u * 7.5, u * 3.4, 0, 7); ctx.fill(); ctx.fillStyle = '#dcff34'; setType(u * 3.4, 600, 0); ctx.textAlign = 'center'; ctx.fillText('A', sx + sw - u * 9, y + u * 8.7); ctx.textAlign = 'left';
+    y += u * 19;
+    const card = (h) => { ctx.beginPath(); ctx.roundRect(sx + u * 4, y, sw - u * 8, h, u * 4); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#ececec'; ctx.lineWidth = u * 0.3; ctx.stroke(); };
+    const bal = gr.int(20, 140) * 1000 + gr.int(0, 999) + gr.int(0, 99) / 100, today = gr.int(80, 1400) + gr.int(0, 99) / 100;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx, y - u * 4, sw, ph);
+    card(u * 30); ctx.fillStyle = '#6b6b6b'; setType(u * 3.6, 400, 0); ctx.fillText('Total balance', sx + u * 10, y + u * 8);
+    ctx.fillStyle = INK; setType(u * 7.4, 500, -0.035); ctx.fillText(`$${bal.toLocaleString('en-US', { minimumFractionDigits: 2 })}`, sx + u * 10, y + u * 17);
+    setType(u * 3.4, 500, 0); ctx.fillStyle = '#1f9d55'; ctx.fillText(`+$${today.toFixed(2)}`, sx + u * 10, y + u * 24.5); ctx.fillStyle = '#6b6b6b'; ctx.fillText(`today across ${gr.int(3, 9)} assets`, sx + u * 10 + ctx.measureText(`+$${today.toFixed(2)}`).width + u * 2, y + u * 24.5);
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(sx + sw - u * 33, y + u * 10, u * 25, u * 9, u * 2); ctx.fill(); ctx.fillStyle = '#ffffff'; setType(u * 3.2, 500, 0); ctx.textAlign = 'center'; ctx.fillText('+ Add funds', sx + sw - u * 20.5, y + u * 15.6); ctx.textAlign = 'left';
+    y += u * 33; card(u * 24); ctx.fillStyle = INK; setType(u * 6.6, 500, -0.03); ctx.fillText(`0${gr.int(1, 6)}`, sx + u * 10, y + u * 11); setType(u * 3.6, 400, 0); ctx.fillStyle = '#6b6b6b'; ctx.fillText('open positions', sx + u * 21, y + u * 11);
+    ctx.fillText(`$${(gr.int(2, 40) * 1000 + gr.int(0, 999)).toLocaleString('en-US')}.${String(gr.int(10, 99))} available to spend`, sx + u * 10, y + u * 19);
+    y += u * 26; ctx.beginPath(); ctx.roundRect(sx + u * 4, y, sw - u * 8, u * 22, u * 4); ctx.fillStyle = '#0b0b0c'; ctx.fill();
+    ctx.fillStyle = '#ffffff'; setType(u * 4.4, 500, -0.01); ctx.fillText('Novracard', sx + u * 10, y + u * 9); ctx.fillStyle = '#bdbdbd'; setType(u * 3.4, 400, 0); ctx.fillText('Spend stablecoins anywhere.', sx + u * 10, y + u * 16);
+    ctx.fillStyle = '#dcff34'; ctx.beginPath(); ctx.roundRect(sx + sw - u * 32, y + u * 7, u * 23, u * 8.5, u * 2); ctx.fill(); ctx.fillStyle = INK; setType(u * 3.2, 600, 0); ctx.textAlign = 'center'; ctx.fillText('Join waitlist', sx + sw - u * 20.5, y + u * 12.5); ctx.textAlign = 'left';
+    y += u * 30; ctx.fillStyle = INK; setType(u * 4.8, 600, -0.02); ctx.fillText('Performance', sx + u * 6, y);
+    y += u * 6; card(u * 40); dotMatrix(sx + u * 10, y + u * 12, sw - u * 20, u * 22, gr, (t) => `rgba(31,122,69,${0.35 + t * 0.6})`, { bell: true });
     ctx.restore();
-    ctx.beginPath(); ctx.roundRect(px + pw * 0.36, py + b + pw * 0.035, pw * 0.28, pw * 0.075, pw * 0.04); ctx.fillStyle = '#1b1b1d'; ctx.fill();
+    ctx.beginPath(); ctx.roundRect(px + pw * 0.33, py + b + pw * 0.04, pw * 0.34, pw * 0.085, pw * 0.045); ctx.fillStyle = '#0b0b0c'; ctx.fill();
     ctx.restore();
     void onGradient;
   }
@@ -410,8 +442,10 @@
     const parts = R.head.split('|');
     let hs = Math.min(W, H) * (portrait ? 0.085 : 0.07) * lR.range(0.92, 1.1);
     if (layout === 'stack' && !portrait) hs *= 1.1;
-    const weight = lR.weighted([[500, 3], [600, 2], [400, 1]]);
-    const ss = Math.max(22, W * (portrait ? 0.022 : 0.0135)), ls = Math.max(16, W * (portrait ? 0.016 : 0.0092));
+    const onImage = R.surface === 'full';
+    if (onImage) hs *= 1.2;
+    const weight = onImage ? lR.weighted([[400, 4], [500, 1]]) : lR.weighted([[500, 3], [600, 2], [400, 1]]);
+    const ss = onImage ? hs * 0.3 : Math.max(22, W * (portrait ? 0.022 : 0.0135)), ls = Math.max(16, W * (portrait ? 0.016 : 0.0092));
     // free text area
     let area;
     if (portrait) area = layout === 'stack' ? { x: m, y: V.y + V.h + m * 0.8, w: W - 2 * m, h: H - V.y - V.h - m * 1.8 } : { x: m, y: m * 1.6, w: W - 2 * m, h: V.y - m * 2.4 };
@@ -422,9 +456,10 @@
       case 'stack': area = { x: m, y: V.y + V.h + m * 0.8, w: W - 2 * m, h: H - V.y - V.h - m * 1.6 }; break;
       default: area = { x: m, y: m * 1.6, w: W * 0.5 - 2 * m, h: H - m * 3 };
     }
+    if (R.surface === 'full' && !portrait && ['topleft', 'bottomleft', 'right', 'lower'].includes(layout)) { area.w = W * 0.56 - 2 * m; if (layout === 'right') area.x = W * 0.44 + m; }
     let boxW = Math.min(area.w, layout === 'stack' && !portrait ? W * 0.55 : area.w);
     if (layout === 'center' && !portrait) boxW = W * 0.62;
-    const capW = Math.min(area.w, portrait ? area.w * 0.78 : W * 0.24);
+    const capW = Math.min(area.w, portrait ? area.w * 0.86 : onImage && ['topleft', 'bottomleft', 'right', 'center'].includes(layout) ? area.w : W * 0.24);
 
     const fit = () => {
       setType(hs, weight);
@@ -441,7 +476,7 @@
     let hx = area.x, hy, cx = area.x, cy, align = 'left', logoPos = 'tl';
     const capBlock = (lab ? ls * 2.2 : 0) + capH;
     switch (portrait ? (layout === 'center' ? 'center' : layout === 'stack' ? 'stack' : layout === 'bottomleft' ? 'bottomleft' : layout === 'split' ? 'split' : 'topleft') : layout) {
-      case 'topleft': hy = area.y; cy = area.y + area.h - capBlock; logoPos = 'bl'; break;
+      case 'topleft': hy = onImage ? H * 0.15 : area.y; cy = onImage ? hy + headH + hs * 0.55 : area.y + area.h - capBlock; logoPos = 'bl'; break;
       case 'bottomleft': cy = area.y + area.h - capBlock; hy = cy - m * 0.9 - headH; logoPos = 'tl'; break;
       case 'center': align = 'center'; hx = W / 2; cx = W / 2; hy = area.y + Math.max(0, (area.h - headH - capBlock - m * 0.6) / 2); cy = hy + headH + m * 0.6; logoPos = 'tl'; break;
       case 'split': hy = area.y; cx = W - m - capW; cy = H - m * 1.4 - capBlock; logoPos = 'tl'; if (!portrait && cx < V.x + V.w + m * 0.5) cx = V.x + V.w + m * 0.6; break;
@@ -458,8 +493,11 @@
   }
 
   function drawText(R, T, light) {
-    const c1 = light ? INK : '#ffffff', c2 = light ? INK2 : 'rgba(255,255,255,0.62)';
-    const dark = R.lR.chance(0.5); // which part of the headline is the strong tone
+    const onImage = R.surface === 'full' && !light;
+    const lightImage = R.surface === 'full' && light; // pale area of a gradient: deep green ink, not grey
+    const c1 = lightImage ? '#06261a' : light ? INK : '#ffffff';
+    const c2 = lightImage ? 'rgba(6,38,26,0.6)' : light ? INK2 : onImage && !R.lR.chance(0.35) ? '#ffffff' : 'rgba(255,255,255,0.6)';
+    const dark = onImage ? true : R.lR.chance(0.5); // which part of the headline is the strong tone
     ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.textAlign = T.align;
     setType(T.hs, T.weight);
     T.hl.forEach(([t, part], i) => { ctx.fillStyle = (part === 0) === dark ? c1 : c2; ctx.fillText(t, T.hx, T.baselines[i]); });
@@ -467,7 +505,7 @@
     if (T.lab) { ctx.fillStyle = c1; setType(T.ls, 700, 0.06); ctx.fillText(T.lab, T.cx, y + T.ls); y += T.ls * 2.2; }
     setType(T.ss, 400, -0.005);
     const strong = Math.ceil(T.cl.length / 2);
-    T.cl.forEach((t, i) => { ctx.fillStyle = i < strong ? c2 : c1; ctx.fillText(t, T.cx, y + T.ss * 0.95 + i * T.cLH); });
+    T.cl.forEach((t, i) => { ctx.fillStyle = onImage ? 'rgba(255,255,255,0.92)' : i < strong ? c2 : c1; ctx.fillText(t, T.cx, y + T.ss * 0.95 + i * T.cLH); });
     ctx.restore();
   }
 
@@ -482,8 +520,8 @@
   function syncUrl() {
     const p = new URLSearchParams({ s: seedStr() });
     KEYS.forEach((k) => { if (k === 'ratio' ? st.ratio !== '3:2' : st[k] !== 'auto') p.set(k, st[k]); });
-    if (st.grain !== 45) p.set('grain', st.grain);
-    if (!st.tags) p.set('tags', '0'); if (!st.logo) p.set('logo', '0'); if (st.shuffle) p.set('shuffle', '1');
+    if (st.grain !== 55) p.set('grain', st.grain);
+    if (st.tags) p.set('tags', '1'); if (!st.logo) p.set('logo', '0'); if (st.shuffle) p.set('shuffle', '1');
     if (st.label !== PRESETS[0][0]) p.set('lb', st.label); if (st.head !== PRESETS[0][1]) p.set('h', st.head); if (st.sub !== PRESETS[0][2]) p.set('sub', st.sub);
     history.replaceState(null, '', `${location.pathname}?${p}`);
   }
@@ -528,7 +566,7 @@
   $('[data-head]').addEventListener('input', (e) => { st.head = e.target.value; render(); });
   $('[data-sub]').addEventListener('input', (e) => { st.sub = e.target.value; render(); });
   const pre = $('[data-preset]');
-  PRESETS.forEach(([, h], i) => pre.insertAdjacentHTML('beforeend', `<option value="${i}">${h.replace('|', ' ')}</option>`));
+  PRESETS.forEach(([, h], i) => pre.insertAdjacentHTML('beforeend', `<option value="${i}">${h.replace('|', ' ').replace('\n', ' ')}</option>`));
   pre.addEventListener('change', () => { if (pre.value === '') return; [st.label, st.head, st.sub] = PRESETS[+pre.value]; pre.value = ''; syncUI(); swapRender(false); });
 
   function save() { canvas.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `novra-${seedStr()}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('PNG saved'); }, 'image/png'); }
