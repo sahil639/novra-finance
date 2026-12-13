@@ -34,15 +34,15 @@
     { pal: 'pine', mode: 1, dir: [-0.3, -1.0], sc: 1.0, sp: 1.1 },
     { pal: 'glow', mode: 1, dir: [0.9, 0.7], sc: 0.8, sp: 0.9 },
   ];
-  const DEFAULTS = { speed: 1, warp: 1.8, scale: 1.0, contrast: 1.15, grain: 0.45 };
+  const DEFAULTS = { speed: 1, warp: 1.8, scale: 1.0, contrast: 1.15, grain: 0.45, sat: 0 };
   let cfg = { ...DEFAULTS }, styles = DEFAULT_STYLES.map((s) => ({ ...s, dir: [...s.dir] }));
-  try { const saved = JSON.parse(localStorage.getItem('novra.heroFluid.v2') || 'null'); if (saved) { Object.assign(cfg, saved.cfg || {}); if (saved.styles) styles = saved.styles; } } catch (e) { /* defaults */ }
+  try { const saved = JSON.parse(localStorage.getItem('novra.heroFluid.v3') || 'null'); if (saved) { Object.assign(cfg, saved.cfg || {}); if (saved.styles) styles = saved.styles; } } catch (e) { /* defaults */ }
 
   const VS = 'attribute vec2 p; varying vec2 vUv; void main(){ vUv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }';
   const FS = `precision highp float;
 varying vec2 vUv;
 uniform sampler2D uPhoto, uIds, uGrain;
-uniform float uTime, uWarp, uScale, uContrast, uGrainAmt, uGrainPx;
+uniform float uTime, uWarp, uScale, uContrast, uGrainAmt, uGrainPx, uSat, uFlash;
 uniform vec4 uBox[5]; uniform vec4 uFlow[5]; uniform vec3 uPal[20]; uniform float uMode[5];
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -51,6 +51,8 @@ float fbm(vec2 p){ float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6); for
 vec3 ramp(vec3 a, vec3 b, vec3 c, vec3 d, float t){ return t < .35 ? mix(a, b, t / .35) : t < .7 ? mix(b, c, (t - .35) / .35) : mix(c, d, (t - .7) / .3); }
 void main(){
   vec3 photo = texture2D(uPhoto, vUv).rgb;
+  float lum = dot(photo, vec3(.2126, .7152, .0722));
+  photo = mix(vec3(lum), photo, uSat);   // black and white photo by default
   vec3 m = texture2D(uIds, vUv).rgb;
   float cov = m.g; int id = int(floor(m.r * 255. / 50. + .5)) - 1;
   if (cov < .003 || id < 0) { gl_FragColor = vec4(photo, 1.); return; }
@@ -79,6 +81,7 @@ void main(){
   float g = texture2D(uGrain, gl_FragCoord.xy / uGrainPx).r;
   vec3 ov = mix(2. * col * g, 1. - 2. * (1. - col) * (1. - g), step(.5, col));
   col = mix(col, ov, uGrainAmt);
+  if (abs(uFlash - float(id + 1)) < .5) col = mix(col, vec3(1.), .35);
   gl_FragColor = vec4(mix(photo, col, cov), 1.);
 }`;
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
@@ -131,7 +134,7 @@ void main(){
     gl.uniform1f(U('uTime'), simT);
     gl.uniform1f(U('uWarp'), cfg.warp); gl.uniform1f(U('uScale'), cfg.scale);
     gl.uniform1f(U('uContrast'), cfg.contrast); gl.uniform1f(U('uGrainAmt'), cfg.grain);
-    gl.uniform1f(U('uGrainPx'), 180 * dpr);
+    gl.uniform1f(U('uGrainPx'), 180 * dpr); gl.uniform1f(U('uSat'), cfg.sat);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (running && visible && !paused && !reduce) raf = requestAnimationFrame(frame);
   }
@@ -150,15 +153,37 @@ void main(){
 
   /* ---------- Controls ---------- */
   const btn = city.querySelector('[data-city-btn]'), panel = city.querySelector('[data-city-panel]');
-  const save = () => { try { localStorage.setItem('novra.heroFluid.v2', JSON.stringify({ cfg, styles })); } catch (e) { /* ignore */ } };
-  const fmt = (k, v) => (k === 'grain' ? `${Math.round(v * 100)}%` : `${(+v).toFixed(2)}×`);
+  const save = () => { try { localStorage.setItem('novra.heroFluid.v3', JSON.stringify({ cfg, styles })); } catch (e) { /* ignore */ } };
+  const fmt = (k, v) => (k === 'grain' || k === 'sat' ? `${Math.round(v * 100)}%` : `${(+v).toFixed(2)}×`);
+  let sel = 0;
+  const angOf = (d) => Math.round(((Math.atan2(d[1], d[0]) * 180) / Math.PI + 360) % 360);
   function syncPanel() {
     panel.querySelectorAll('input[data-k]').forEach((i) => { i.value = cfg[i.dataset.k]; panel.querySelector(`[data-o="${i.dataset.k}"]`).textContent = fmt(i.dataset.k, cfg[i.dataset.k]); });
     panel.querySelector('[data-cp="pause"]').textContent = paused ? 'Play' : 'Pause';
+    const st = styles[sel];
+    panel.querySelectorAll('[data-cp-tabs] button').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.b === sel)));
+    panel.querySelector('[data-bk="pal"]').value = st.pal; panel.querySelector('[data-bk="mode"]').value = String(st.mode || 0);
+    panel.querySelector('[data-bk="sp"]').value = st.sp; panel.querySelector('[data-bo="sp"]').textContent = `${(+st.sp).toFixed(2)}×`;
+    panel.querySelector('[data-bk="sc"]').value = st.sc; panel.querySelector('[data-bo="sc"]').textContent = `${(+st.sc).toFixed(2)}×`;
+    const ang = angOf(st.dir); panel.querySelector('[data-bk="ang"]').value = ang; panel.querySelector('[data-bo="ang"]').textContent = `${ang}°`;
   }
   btn.addEventListener('click', () => { const open = panel.hidden; panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
-  panel.addEventListener('input', (e) => { const k = e.target.dataset.k; if (!k) return; cfg[k] = +e.target.value; syncPanel(); save(); kick(); });
+  panel.addEventListener('input', (e) => {
+    const k = e.target.dataset.k, bk = e.target.dataset.bk;
+    if (k) cfg[k] = +e.target.value;
+    else if (bk) {
+      const st = styles[sel], v = e.target.value;
+      if (bk === 'pal') st.pal = v; else if (bk === 'mode') st.mode = +v; else if (bk === 'ang') { const r = (+v * Math.PI) / 180; st.dir = [+Math.cos(r).toFixed(3), +Math.sin(r).toFixed(3)]; } else st[bk] = +v;
+      pushStyles();
+    } else return;
+    syncPanel(); save(); kick();
+  });
+  panel.addEventListener('change', (e) => { if (e.target.matches('select')) e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  panel.querySelector('[data-cp-tabs]').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (!b) return; sel = +b.dataset.b; syncPanel(); flash(sel); });
+  // briefly highlight the selected building so it's clear which one is being edited
+  let flashT = 0;
+  function flash(i) { gl.uniform1f(U('uFlash'), i + 1); clearTimeout(flashT); kick(); flashT = setTimeout(() => { gl.uniform1f(U('uFlash'), 0); kick(); }, 700); }
   panel.addEventListener('click', async (e) => {
     const a = e.target.dataset.cp; if (!a) return;
     if (a === 'pause') { paused = !paused; if (!paused) kick(); }

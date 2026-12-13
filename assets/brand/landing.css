@@ -277,7 +277,7 @@
 .city-btn { position: absolute; right: 18px; bottom: 18px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; color: var(--ink); background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45); cursor: pointer; transition: transform 300ms var(--spring), background 300ms; }
 .city-btn:hover { transform: scale(1.06); background: #fff; }
 .city-btn[aria-expanded="true"] { background: var(--ink); color: #fff; }
-.city-panel { position: absolute; right: 18px; bottom: 74px; z-index: 3; width: 260px; padding: 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5); display: grid; gap: 12px; font-size: 13px; color: var(--ink); transform-origin: 100% 100%; animation: cp-in 380ms var(--spring); }
+.city-panel { position: absolute; right: 18px; bottom: 74px; z-index: 3; width: 270px; max-height: calc(100% - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5); display: grid; gap: 12px; font-size: 13px; color: var(--ink); transform-origin: 100% 100%; animation: cp-in 380ms var(--spring); }
 .city-panel[hidden] { display: none; }
 @keyframes cp-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
 .cp-h { display: flex; justify-content: space-between; align-items: center; font-weight: 500; }
@@ -495,3 +495,12 @@
 .lx-logo .wm { display: block; height: 15px; width: auto; }
 .lx-foot .lx-logo .wm { height: 18px; }
 .lx-logo { color: var(--ink); }
+
+/* per-building controls + black-and-white photo */
+.city img { filter: grayscale(1); }
+.cp-sep { height: 1px; background: var(--line); margin: 2px 0; }
+.cp-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 3px; border-radius: 999px; background: var(--panel-2); }
+.city-panel .cp-tabs button { height: 28px; padding: 0; border: 0; background: transparent; color: var(--ink-2); }
+.city-panel .cp-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.city-panel .cp-sel { grid-template-columns: 1fr auto; align-items: center; }
+.city-panel select { font: inherit; font-size: 12px; height: 30px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); }
