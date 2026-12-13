@@ -478,16 +478,17 @@
 .cta2-form input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: 0 16px; font-size: 15px; color: var(--ink); }
 .cta2-copy .cta2-note { margin-top: 12px; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
 .cta2-photo { position: relative; margin: 0; align-self: stretch; min-height: 100%; }
-.cta2-photo > img { position: absolute; right: 0; bottom: 0; width: 112%; max-width: none; height: auto; filter: drop-shadow(0 30px 40px rgba(2, 22, 10, 0.4)); transition: transform 1200ms var(--spring); }
+.cta2-photo > img { position: absolute; right: 0; bottom: 0; height: 96%; width: auto; max-width: 118%; object-fit: contain; object-position: right bottom; filter: drop-shadow(0 30px 40px rgba(2, 22, 10, 0.4)); transition: transform 1200ms var(--spring); }
 .cta2:hover .cta2-photo > img { transform: translateY(-6px); }
 .cta2-photo > .slot { position: absolute; inset: 32px 32px 32px 0; border-radius: 24px; background: rgba(255, 255, 255, 0.08); outline-color: rgba(255, 255, 255, 0.4); }
 .cta2-photo > .slot:not(:has(img))::before { color: rgba(255, 255, 255, 0.7); }
 @media (max-width: 860px) {
-  .cta2 { grid-template-columns: 1fr; min-height: 0; }
+  .cta2 { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cta2-copy { min-width: 0; max-width: none; }
   .cta2-copy { padding: 40px 24px 8px; }
   .cta2-photo { min-height: 0; aspect-ratio: 5 / 4; }
   .cta2-photo > .slot { inset: 16px 24px 24px; }
-  .cta2-photo > img { width: 100%; }
+  .cta2-photo > img { height: 100%; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .cta2-bg i { animation: none; } }
 
