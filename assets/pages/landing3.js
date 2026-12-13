@@ -60,7 +60,7 @@
     let active = null;
     const moveTo = (a) => {
       if (!a) { pill.style.opacity = 0; links.forEach((l) => l.classList.remove('on')); return; }
-      pill.style.opacity = 1; pill.style.width = `${a.offsetWidth}px`; pill.style.transform = `translateX(${a.offsetLeft}px)`;
+      pill.style.opacity = 1; pill.style.width = `${a.offsetWidth}px`; pill.style.height = `${a.offsetHeight}px`; pill.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
       links.forEach((l) => l.classList.toggle('on', l === a));
     };
     links.forEach((a) => a.addEventListener('mouseenter', () => moveTo(a)));

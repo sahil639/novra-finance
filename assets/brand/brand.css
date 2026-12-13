@@ -173,3 +173,5 @@ select.gen-field { height: 40px; padding: 0 10px; resize: none; }
   .gen-kbd, .gen-top .sep, .gen-top .ttl { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bx *, .bx *::before, .bx *::after { transition: none !important; } }
+
+.gen-brand .wm { display: block; height: 14px; width: auto; color: var(--ink); }
