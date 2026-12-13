@@ -50,19 +50,6 @@
     </div>
   </section>
 
-  <!-- Market indicators -->
-  <section class="lx-sec lx-wrap">
-    <div class="lx-panel sec-in">
-      <div class="lx-ind">
-        <div class="lx-cap rv"><span class="lx-label">Market indicators</span><span style="display:block;margin-top:10px">November 2026. The markets<br>Novra brings into one account.</span></div>
-        <div class="rv" style="--d:1"><b>$<span data-count="305">0</span>B</b><span>Stablecoin market</span></div>
-        <div class="rv" style="--d:2"><b>$<span data-count="34.5" data-dec="1">0</span>B</b><span>Tokenized real-world assets</span></div>
-        <div class="rv" style="--d:3"><b>$<span data-count="4.89" data-dec="2">0</span>B</b><span>Tokenized equities</span></div>
-        <div class="rv" style="--d:4"><b>$<span data-count="2.33" data-dec="2">0</span>T</b><span>Crypto market capitalisation</span></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Features: one account, unlimited possibilities -->
   <section class="lx-sec lx-wrap ft" id="features">
     <div class="ft-head">
@@ -72,20 +59,10 @@
     <div class="ft-grid">
       <article class="ft-card rv" style="--d:0">
         <header class="ft-cap"><span>01 · Markets</span>Global markets<br>in one account</header>
-        <div class="ft-vis">
-          <div class="ft-radar g-forest grain frost">
-            <div class="ft-w-k">Market mix</div>
-            <div class="ft-w-v">6 asset classes</div>
-            <svg class="ft-hex" viewBox="0 0 200 180" aria-hidden="true">
-              <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"><path d="M100 10l78 45v90l-78 45-78-45V55z"/><path d="M100 40l52 30v60l-52 30-52-30V70z"/><path d="M100 70l26 15v30l-26 15-26-15V85z"/></g>
-              <path class="ft-poly" d="M100 22l66 38v58l-40 23-26 30-44-38-24-18 6-54z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
-            </svg>
-            <span class="ft-chip" style="left:8%;top:34%"><i style="background:#9be78f"></i>Crypto</span>
-            <span class="ft-chip" style="right:6%;top:30%"><i style="background:#d6f1e2"></i>Stocks</span>
-            <span class="ft-chip" style="left:4%;top:62%"><i style="background:#4fa874"></i>ETFs</span>
-            <span class="ft-chip" style="right:4%;top:60%"><i style="background:#f4ffe9"></i>Perps</span>
-            <span class="ft-chip" style="left:22%;bottom:7%"><i style="background:#cfeedd"></i>Commodities</span>
-            <span class="ft-chip" style="right:18%;bottom:7%"><i style="background:#7fcb9f"></i>FX</span>
+        <div class="ft-vis ft-vis-globe">
+          <div class="ft-globe" data-globe>
+            <canvas aria-label="Interactive globe showing the markets Novra connects. Drag to rotate." role="img"></canvas>
+            <span class="ft-globe-hint">Drag to explore</span>
           </div>
         </div>
         <footer class="ft-note"><span>Access</span>Crypto, stocks, ETFs and perpetuals from one account, anywhere you are.</footer>
@@ -93,17 +70,8 @@
 
       <article class="ft-card rv" style="--d:1">
         <header class="ft-cap"><span>02 · Social</span>Trade like<br>the best</header>
-        <div class="ft-vis">
-          <div class="ft-pair">
-            <div class="ft-tile a g-emerald grain frost">
-              <div class="ft-tile-top"><span class="ft-av">J</span><div><b>Jules</b><small>Top trader · online</small></div><span class="ft-go">↗</span></div>
-              <p><b>Opened a long on BTC.</b><span>Up 4.2% since this morning</span></p>
-            </div>
-            <div class="ft-tile b g-mint grain frost">
-              <div class="ft-tile-top"><span class="ft-av">M</span><div><b>Maya</b><small>Watching SOL</small></div><span class="ft-go">↗</span></div>
-              <p class="big">12 traders<span>following this move</span></p>
-            </div>
-          </div>
+        <div class="ft-vis ft-vis-photo">
+          <img class="ft-photo" src="/assets/brand/features/social.webp" alt="Two people looking at a trader's portfolio on a phone" width="1400" height="974" loading="lazy" decoding="async">
         </div>
         <footer class="ft-note"><span>Follow</span>See what top traders are trading, follow market conversations and make better moves together.</footer>
       </article>
@@ -111,11 +79,24 @@
       <article class="ft-card rv" style="--d:2">
         <header class="ft-cap"><span>03 · Earn</span>Put your idle<br>money to work</header>
         <div class="ft-vis">
-          <div class="ft-yield">
-            <div class="ft-y-top"><span>IDLE BALANCE YIELD</span><span class="ft-y-tabs"><i>Daily</i>·<i>Weekly</i>·<b>Monthly</b></span></div>
-            <div class="ft-y-v">14%<small>APY, up to</small></div>
-            <div class="dots ft-y-dots" data-dots="44" data-bell></div>
-            <div class="ft-y-axis"><span>JAN $412</span><span>JUN $1,284</span></div>
+          <div class="ft-person" data-person>
+            <div class="fp-panel g-forest grain">
+              <svg class="fp-chart" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+                <g class="fp-bars" fill="rgba(255,255,255,.16)">
+                  <rect x="18" y="210" width="26" height="90" rx="6" style="--i:0"/><rect x="58" y="192" width="26" height="108" rx="6" style="--i:1"/><rect x="98" y="200" width="26" height="100" rx="6" style="--i:2"/><rect x="138" y="168" width="26" height="132" rx="6" style="--i:3"/><rect x="178" y="150" width="26" height="150" rx="6" style="--i:4"/><rect x="218" y="158" width="26" height="142" rx="6" style="--i:5"/><rect x="258" y="122" width="26" height="178" rx="6" style="--i:6"/><rect x="298" y="96" width="26" height="204" rx="6" style="--i:7"/><rect x="338" y="70" width="26" height="230" rx="6" style="--i:8"/>
+                </g>
+                <path class="fp-area" d="M0 230 C40 222 60 206 90 210 S150 182 180 176 S240 168 270 140 S330 104 400 52 V300 H0Z" fill="url(#fpA)"/>
+                <path class="fp-line" pathLength="1" d="M0 230 C40 222 60 206 90 210 S150 182 180 176 S240 168 270 140 S330 104 400 52" fill="none" stroke="#dcffd2" stroke-width="3" stroke-linecap="round"/>
+                <circle class="fp-dot" cx="400" cy="52" r="6" fill="#fff"/>
+                <defs><linearGradient id="fpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcffd2" stop-opacity=".35"/><stop offset="1" stop-color="#dcffd2" stop-opacity="0"/></linearGradient></defs>
+              </svg>
+              <span class="fp-axis">JAN<i></i>JUN<i></i>DEC</span>
+            </div>
+            <img class="fp-man" src="/assets/brand/features/person.webp" alt="A man smiling at his phone in a green jumper" width="1200" height="924" loading="lazy" decoding="async">
+            <div class="fp-ui fp-bal" style="--k:0"><span>Earn balance</span><b>$24,612.40</b><em>+$9.48 today</em></div>
+            <div class="fp-ui fp-pill" style="--k:1"><i>$</i><span>USDC yield paid<small>Today, 09:00</small></span><b>+$9.48</b></div>
+            <div class="fp-ui fp-chip" style="--k:2">14% APY</div>
+            <div class="fp-ui fp-note" style="--k:3"><i>↗</i><span><b>Idle cash moved to Earn</b><small>$2,000 · just now</small></span></div>
           </div>
         </div>
         <footer class="ft-note"><span>Variable APY</span>Earn up to 14% on eligible idle balances while your funds stay available across Novra.</footer>
@@ -123,17 +104,8 @@
 
       <article class="ft-card rv" style="--d:3">
         <header class="ft-cap"><span>04 · Custody</span>Your crypto<br>stays yours</header>
-        <div class="ft-vis">
-          <div class="ft-pair">
-            <div class="ft-tile a g-pine grain frost">
-              <div class="ft-tile-top"><span class="ft-av"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Self-custody</b><small>Keys on your device</small></div><span class="ft-go">↗</span></div>
-              <p><b>Only you can move funds.</b><span>No one else holds your keys</span></p>
-            </div>
-            <div class="ft-tile b g-sage grain frost">
-              <div class="ft-tile-top"><span class="ft-av">$</span><div><b>Withdraw</b><small>Any time</small></div><span class="ft-go">↗</span></div>
-              <p class="big">$18,240<span>available now</span></p>
-            </div>
-          </div>
+        <div class="ft-vis ft-vis-coins">
+          <img class="ft-coins" src="/assets/brand/features/coins.webp" alt="Three dollar coins over a green shape" width="1100" height="863" loading="lazy" decoding="async">
         </div>
         <footer class="ft-note"><span>Control</span>Novra is self-custodial, so you stay in control of your assets at every step.</footer>
       </article>
@@ -176,83 +148,20 @@
     </div>
   </section>
 
-  <!-- Showcase: phone mockup slot with annotations -->
-  <section class="lx-sec lx-wrap">
-    <div class="lx-panel muted sec-in">
-      <div class="lx-show">
-        <div class="lx-show-l">
-          <h2 class="lx-h2 rv" data-words>See it all.|Holdings, cash, positions.</h2>
-          <div class="rv">
-            <span class="lx-label">Home screen</span>
-            <p class="lx-lead" style="margin-top:10px">Your balance, open positions and spendable cash in one glance. <strong>So you always know where your money is working.</strong></p>
-          </div>
-        </div>
-        <div class="lx-show-mid rv">
-          <div class="phone tilt" data-tilt><figure class="slot" data-slot="Mockup · phone-home" style="margin:0"></figure></div>
-        </div>
-        <div class="lx-show-r rv">
-          <p>Total balance, today's change and every asset you hold update live. Add funds, open a position or move stablecoins without leaving the screen.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it fits together -->
-  <section class="lx-sec lx-wrap">
-    <div class="lx-panel sec-in">
-      <span class="lx-label rv">What this means</span>
-      <h2 class="lx-h2 rv" style="margin-top:20px" data-words>Not three markets.|One connected ecosystem.</h2>
-      <div class="lx-eco">
-        <div class="eco g-sky grain rv" style="--d:0"><span class="k">01 · Money</span><h3>Stablecoins provide the money.</h3><p>Digital dollars that move globally and settle fast.</p></div>
-        <div class="eco g-coral grain rv" style="--d:1"><span class="k">02 · Assets</span><h3>Tokenization expands what you can own.</h3><p>Bonds, stocks, commodities and funds on-chain.</p></div>
-        <div class="eco g-citrus grain rv" style="--d:2"><span class="k">03 · Markets</span><h3>Markets provide the opportunities.</h3><p>Crypto and tokenized markets, open around the clock.</p></div>
-        <div class="eco white rv" style="--d:3"><span class="k" style="color:var(--ink-2)">04 · Account</span><h3>Novra is the account you use them through.</h3><p>One self-custodial account to access and manage it all.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Desktop showcase -->
-  <section class="lx-sec lx-wrap">
-    <div class="lx-split">
-      <div class="lx-panel sec-in" style="justify-content:space-between">
-        <div><span class="lx-label rv">Desktop</span><h2 class="lx-h2 rv" style="margin-top:20px" data-words>The same account,|scaled to desktop.</h2></div>
-        <p class="lx-lead rv">One data model behind web and mobile, <strong>so every number adds up wherever you check it.</strong></p>
-      </div>
-      <div class="lx-panel muted sec-in" style="justify-content:center">
-        <div class="laptop rv tilt" data-tilt><div class="screen"><figure class="slot" data-slot="Mockup · desktop-dashboard" style="margin:0"></figure></div><div class="base"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Thesis -->
-  <section class="lx-sec lx-wrap">
-    <div class="lx-panel sec-in">
-      <div class="lx-thesis">
-        <div>
-          <span class="lx-label rv">Our thesis</span>
-          <h2 class="lx-h2 rv" style="margin-top:20px" data-words>Finance is moving|on-chain.</h2>
-          <p class="lx-lead rv" style="margin-top:24px">We believe the future of finance will increasingly run on blockchain infrastructure. <strong>Three shifts are driving it.</strong></p>
-        </div>
-        <div>
-          <div class="th rv"><span class="n">01</span><div><h3>Money is moving on-chain</h3><p>Stablecoins are creating a new way to hold, transfer and use money globally.</p></div><div class="bar"><i class="g-sky"></i></div></div>
-          <div class="th rv"><span class="n">02</span><div><h3>More assets are on-chain</h3><p>Tokenization brings bonds, stocks, commodities and funds onto blockchain networks.</p></div><div class="bar"><i class="g-coral"></i></div></div>
-          <div class="th rv"><span class="n">03</span><div><h3>Markets are more connected</h3><p>Crypto made markets global and continuous. Tokenization extends that to traditional assets.</p></div><div class="bar"><i class="g-citrus"></i></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
+  <!-- CTA: moving green gradient, copy left, photo right (no inner card) -->
   <section class="lx-sec lx-wrap" id="access">
-    <div class="lx-cta g-sunrise grain sec-in">
-      <div class="stars" aria-hidden="true" data-stars></div>
-      <div class="lx-cta-card rv">
-        <span class="lx-badge"><b class="g-coral grain">Early access</b>Launching soon</span>
-        <h2>All your money<br><span style="color:var(--ink-2)">in one account.</span></h2>
-        <p class="lx-lead">Join the waitlist and be first to open a Novra account.</p>
-        <form class="lx-form" data-form><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="lb lb-dark lb-sm" type="submit">Join waitlist <span class="arr"><i>→</i><i>→</i></span></button></form>
-        <p class="lx-cta-note">No spam. One email when your account is ready.</p>
+    <div class="cta2 sec-in">
+      <div class="cta2-bg" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
+      <div class="cta2-copy">
+        <span class="cta2-badge rv"><b>Early access</b>Launching soon</span>
+        <h2 class="rv" data-words>All your money|in one account.</h2>
+        <p class="rv" style="--d:2">Join the waitlist and be first to open a Novra account.</p>
+        <form class="cta2-form rv" style="--d:3" data-form><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="lb lb-dark lb-sm" type="submit">Join waitlist <span class="arr"><i>→</i><i>→</i></span></button></form>
+        <p class="cta2-note rv" style="--d:4">No spam. One email when your account is ready.</p>
       </div>
+      <figure class="cta2-photo rv" style="--d:2">
+        <div class="slot" data-slot="Photo · cta-person (re-attach)"></div>
+      </figure>
     </div>
   </section>
 
