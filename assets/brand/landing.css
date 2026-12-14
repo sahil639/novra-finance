@@ -505,3 +505,23 @@
 .city-panel .cp-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
 .city-panel .cp-sel { grid-template-columns: 1fr auto; align-items: center; }
 .city-panel select { font: inherit; font-size: 12px; height: 30px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); }
+
+/* ===== Hero v3: no container, centred copy, interactive fluid background ===== */
+.lx-hero3 { position: relative; padding: 0; min-height: 100svh; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #fff; touch-action: pan-y; }
+.lx-hero3 .fluid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; opacity: 0; transition: opacity 1200ms var(--spring); }
+.lx-hero3.gl-on .fluid { opacity: 1; }
+.lx-hero3.no-gl { background: radial-gradient(40% 45% at 25% 35%, #b6e3c9, transparent 70%), radial-gradient(45% 50% at 75% 65%, #7fcb9f, transparent 70%), radial-gradient(30% 35% at 60% 25%, #146a36, transparent 70%), #fff; }
+.lx-hero3::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/assets/brand/grain.png") 0 0 / 220px; mix-blend-mode: overlay; opacity: 0.45; pointer-events: none; }
+.h3-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: -1; background: linear-gradient(180deg, rgba(235, 235, 235, 0), #ebebeb); pointer-events: none; }
+.h3-copy { position: relative; text-align: center; padding: 140px 24px 120px; max-width: 980px; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.h3-copy a, .h3-copy .lx-badge { pointer-events: auto; }
+.lx-hero3 h1 { margin-top: 28px; font-size: clamp(48px, 8vw, 128px); font-weight: 500; line-height: 0.95; letter-spacing: -0.05em; color: var(--ink); text-shadow: 0 1px 30px rgba(255, 255, 255, 0.6); }
+.lx-hero3 h1 .t2 { color: #2c5a3e; }
+.lx-hero3 .lx-lead { margin: 28px auto 0; text-align: center; max-width: 560px; color: #3c4a42; }
+.lx-hero3 .lx-lead strong { color: var(--ink); }
+.lx-hero3 .lx-hero-cta { justify-content: center; margin-top: 40px; }
+.lx-hero3 .lx-badge { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.h3-hint { margin-top: 48px; font-size: 12px; letter-spacing: 0.06em; color: rgba(17, 17, 17, 0.45); }
+@media (hover: none) { .h3-hint::after { content: ""; } }
+@media (max-width: 860px) { .h3-copy { padding: 120px 20px 96px; } .lx-hero3 { min-height: 88svh; } }
+@media (prefers-reduced-motion: reduce) { .h3-hint { display: none; } }

@@ -108,4 +108,4 @@ page("design-system/index.html", "Design system · Novra", "Fonts, tokens and co
 page("generator/index.html", "Design generator · Novra", "Generate seeded design layouts: gradient cards with grain, two-tone type placement and dotted lines.", "/generator",
      (ROOT / "src/generator.html").read_text(), ["/assets/pages/generator.js"], css=["/assets/brand/brand.css"])
 page("landing-v3/index.html", "Novra · One account for global finance", "A self-custodial on-chain finance account: trade global markets, invest in real-world assets and manage your money in one platform.", "/landing-v3",
-     (ROOT / "src/landing3.html").read_text(), ["/assets/pages/landing3.js", "/assets/pages/hero-fluid.js", "/assets/pages/globe.js"], css=["/assets/brand/brand.css", "/assets/brand/landing.css"])
+     (ROOT / "src/landing3.html").read_text(), ["/assets/pages/landing3.js", "/assets/pages/fluid-hero.js", "/assets/pages/globe.js"], css=["/assets/brand/brand.css", "/assets/brand/landing.css"])
