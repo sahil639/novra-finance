@@ -525,3 +525,29 @@
 @media (hover: none) { .h3-hint::after { content: ""; } }
 @media (max-width: 860px) { .h3-copy { padding: 120px 20px 96px; } .lx-hero3 { min-height: 88svh; } }
 @media (prefers-reduced-motion: reduce) { .h3-hint { display: none; } }
+
+/* ===== Products bento ===== */
+.bt-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding: clamp(48px, 7vw, 96px) var(--pad) clamp(28px, 4vw, 48px); }
+.bt-head .lx-lead { max-width: 460px; }
+.bt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); }
+.bt-card { position: relative; overflow: hidden; isolation: isolate; border-radius: 40px; background: #fff; padding: clamp(28px, 3.4vw, 52px); min-height: clamp(560px, 50vw, 720px); display: flex; flex-direction: column; transition: box-shadow 600ms var(--spring); }
+.bt-card:hover { box-shadow: 0 30px 60px -36px rgba(10, 61, 31, 0.3); }
+.bt-big { grid-column: 1 / -1; min-height: clamp(460px, 42vw, 600px); justify-content: center; }
+.bt-copy { position: relative; z-index: 1; max-width: 520px; }
+.bt-big .bt-copy { max-width: 38%; }
+.bt-copy h3 { font-size: clamp(30px, 3.4vw, 50px); font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; }
+.bt-copy p { margin-top: 18px; font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 400px; }
+.bt-tokens { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; }
+.bt-tokens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bt-phone { position: relative; flex: 1; display: flex; justify-content: center; align-items: flex-end; margin-top: 40px; margin-bottom: calc(-1 * clamp(28px, 3.4vw, 52px)); min-height: 340px; }
+.bt-phone .phone { width: min(300px, 70%); border-radius: 48px 48px 0 0; padding-bottom: 0; aspect-ratio: 9 / 13; transform: translateY(24px); transition: transform 900ms var(--spring); }
+.bt-phone .phone .slot { border-radius: 38px 38px 0 0; }
+.bt-card:hover .bt-phone .phone { transform: translateY(8px); }
+@media (max-width: 860px) {
+  .bt-grid { grid-template-columns: minmax(0, 1fr); }
+  .bt-card { min-height: 0; border-radius: 30px; }
+  .bt-big { justify-content: flex-start; }
+  .bt-big .bt-copy { max-width: none; }
+  .bt-tokens { position: relative; inset: auto; height: 340px; margin: 24px calc(-1 * clamp(28px, 3.4vw, 52px)) calc(-1 * clamp(28px, 3.4vw, 52px)); border-radius: 0 0 30px 30px; }
+  .bt-head { padding-left: 4px; padding-right: 4px; }
+}
