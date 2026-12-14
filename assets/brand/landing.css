@@ -551,3 +551,27 @@
   .bt-tokens { position: relative; inset: auto; height: 340px; margin: 24px calc(-1 * clamp(28px, 3.4vw, 52px)) calc(-1 * clamp(28px, 3.4vw, 52px)); border-radius: 0 0 30px 30px; }
   .bt-head { padding-left: 4px; padding-right: 4px; }
 }
+
+/* ===== Hero gradient: dark green → green → white from the top, drifting + cursor nudge ===== */
+.lx-hero3 { --hg-c1: #04200f; --hg-c2: #1f7a45; --hg-c3: #ffffff; --hg-h: 62%; --hg-soft: 62%; }
+.hg { position: absolute; left: 0; right: 0; top: 0; height: var(--hg-h); z-index: -2; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 45%, transparent 100%); }
+.hg i { position: absolute; display: block; will-change: transform; }
+.hg-base { inset: 0; background: linear-gradient(180deg, var(--hg-c1) 0%, var(--hg-c2) 42%, var(--hg-c3) 100%); }
+.hg-b { border-radius: 50%; }
+.hg-b.b1 { left: -15%; top: -45%; width: 75%; height: 110%; background: radial-gradient(closest-side, var(--hg-c1), transparent var(--hg-soft)); }
+.hg-b.b2 { left: 35%; top: -30%; width: 70%; height: 100%; background: radial-gradient(closest-side, var(--hg-c2), transparent var(--hg-soft)); }
+.hg-b.b3 { left: 10%; top: 35%; width: 80%; height: 80%; background: radial-gradient(closest-side, var(--hg-c3), transparent var(--hg-soft)); opacity: 0.85; }
+.lx-hero3 .fluid { display: none; }
+.hg-btn { position: absolute; right: 22px; bottom: 22px; }
+.hg-panel { position: absolute; right: 22px; bottom: 76px; max-height: calc(100% - 120px); }
+.cp-tog { display: flex !important; justify-content: space-between; align-items: center; color: var(--ink) !important; }
+.cp-tog input { width: 18px; height: 18px; accent-color: #146a36; }
+.cp-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cp-cols label { display: flex !important; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
+.cp-cols input[type=color] { width: 100%; height: 28px; padding: 0; border: 1px solid var(--line-2); border-radius: 8px; background: #fff; cursor: pointer; }
+.hg-panel .cp-row button { flex: 1; }
+.hg-panel .cp-row button:first-child { background: #fff; color: var(--ink); border-color: var(--line-2); }
+.hg-panel .cp-row button:last-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.lx-logo { transition: color 400ms; }
+.lx-nav.on-dark .lx-logo { color: #fff; }
