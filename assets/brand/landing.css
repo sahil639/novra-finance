@@ -548,7 +548,7 @@
   .bt-card { min-height: 0; border-radius: 30px; }
   .bt-big { justify-content: flex-start; }
   .bt-big .bt-copy { max-width: none; }
-  .bt-tokens { position: relative; inset: auto; height: 340px; margin: 24px calc(-1 * clamp(28px, 3.4vw, 52px)) calc(-1 * clamp(28px, 3.4vw, 52px)); border-radius: 0 0 30px 30px; }
+  .bt-tokens { position: relative; inset: auto; height: 440px; margin: 24px calc(-1 * clamp(28px, 3.4vw, 52px)) calc(-1 * clamp(28px, 3.4vw, 52px)); border-radius: 0 0 30px 30px; }
   .bt-head { padding-left: 4px; padding-right: 4px; }
 }
 
