@@ -108,7 +108,7 @@ page("design-system/index.html", "Design system · Novra", "Fonts, tokens and co
 page("generator/index.html", "Design generator · Novra", "Generate seeded design layouts: gradient cards with grain, two-tone type placement and dotted lines.", "/generator",
      (ROOT / "src/generator.html").read_text(), ["/assets/pages/generator.js"], css=["/assets/brand/brand.css"])
 page("landing-v3/index.html", "Novra · One account for global finance", "A self-custodial on-chain finance account: trade global markets, invest in real-world assets and manage your money in one platform.", "/landing-v3",
-     (ROOT / "src/landing3.html").read_text(), ["/assets/pages/landing3.js", "/assets/pages/hero-gradient.js", "/assets/pages/globe.js", "/assets/pages/tokens.js"], css=["/assets/brand/brand.css", "/assets/brand/landing.css"])
+     (ROOT / "src/landing3.html").read_text(), ["/assets/pages/landing3.js", "/assets/pages/hero-gradient.js", "/assets/pages/globe.js"], css=["/assets/brand/brand.css", "/assets/brand/landing.css"])
 page("screens/investments/index.html", "Investments screen · Novra", "Mobile investments screen: account, portfolio value, P&L timeline and holdings by category.", "/screens/investments",
      (ROOT / "src/screen-investments.html").read_text(), [], css=["/assets/brand/screens.css"])
 page("screens/earn/index.html", "Earn screen · Novra", "Mobile earn screen: earning balance, monthly earnings and DeFi & RWA strategies.", "/screens/earn",
