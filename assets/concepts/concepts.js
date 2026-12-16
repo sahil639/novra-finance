@@ -301,7 +301,7 @@
         ${mtop}
         <main class="nc-content ${o.wide ? 'wide' : ''}" id="nc-content"></main>${tabbar}</div>`;
     } else {
-      frame = `<div class="nc-app sidebar">
+      frame = `<div class="nc-app nc-side-app">
         <aside class="nc-side">${brand}${navHtml('nc-nav-item')}
           <div class="nc-nav-sep"></div>
           <a class="nc-nav-item" href="#">${icon('spend', 20)}<span>Spend</span><em class="soon">Soon</em></a>

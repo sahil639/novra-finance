@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invest A · Market catalog · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .ia-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-full); background: var(--surface3); }
+  .ia-seg a { white-space: nowrap; height: 34px; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-full); font-weight: var(--weight-medium); font-size: var(--text-label-size); color: var(--neutral2); }
+  .ia-seg a.active { background: var(--surface1); color: var(--neutral1); box-shadow: var(--shadow-short); }
+  .ia-seg .cnt { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--accent1); color: var(--on-accent); }
+  .ia-hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; }
+  .ia-promo { padding: 32px; border-radius: 28px; position: relative; overflow: hidden; isolation: isolate; }
+  .ia-promo::after { content: ""; position: absolute; z-index: -1; right: -80px; bottom: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(220,255,52,.5), transparent 62%); }
+  .ia-promo h2 { font-family: var(--font-display); font-size: 40px; line-height: 44px; letter-spacing: -0.035em; font-weight: var(--weight-medium); max-width: 620px; }
+  .ia-promo h2 span { color: var(--neutral3); }
+  .ia-stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+  .ia-stats b { display: block; font-family: var(--font-display); font-size: 24px; letter-spacing: -0.02em; font-weight: var(--weight-medium); }
+  .ia-mine { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .ia-tools { display: flex; align-items: center; gap: 12px; margin: 28px 0 14px; }
+  .ia-find { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: var(--radius-full); background: var(--surface1); border: 1px solid var(--surface3); color: var(--neutral3); }
+  .ia-find input { border: 0; outline: none; background: none; font: inherit; width: 180px; color: var(--neutral1); }
+  .ia-chip-n { font-size: 11px; color: inherit; opacity: .6; }
+  .nc-table th.s { cursor: pointer; user-select: none; }
+  .nc-table th.s:hover { color: var(--neutral1); }
+  .nc-table th.sorted { color: var(--neutral1); }
+  .ia-name { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+  .ia-roi { font-family: var(--font-display); font-weight: var(--weight-medium); font-size: 16px; letter-spacing: -0.01em; }
+  tr[data-deal] { cursor: pointer; }
+  tr.is-closed td { color: var(--neutral3); }
+  .ia-mlist { display: none; }
+  .ia-mrow { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .ia-mrow + .ia-mrow { border-top: 1px solid var(--surface3); }
+
+  /* Drawer */
+  .ia-scrim { position: fixed; inset: 0; z-index: 1100; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--duration); }
+  .ia-drawer { position: fixed; z-index: 1101; top: 0; right: 0; bottom: 0; width: min(920px, 100vw); background: var(--bg-page); box-shadow: var(--shadow-large); transform: translateX(100%); transition: transform 320ms var(--ease); display: flex; flex-direction: column; }
+  .ia-open .ia-scrim { opacity: 1; pointer-events: auto; }
+  .ia-open .ia-drawer { transform: none; }
+  body.ia-open { overflow: hidden; }
+  .ia-dhead { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--surface3); background: var(--surface1); }
+  .ia-dbody { flex: 1; overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding: 24px; align-items: start; }
+  .ia-dside { position: sticky; top: 0; }
+  .ia-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ia-kpi { padding: 14px; border-radius: 16px; background: var(--surface1); border: 1px solid var(--surface3); }
+  .ia-kpi b { display: block; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; font-weight: var(--weight-medium); margin-top: 4px; }
+  .ia-dtabs { position: sticky; top: -24px; background: var(--bg-page); z-index: 1; padding-top: 4px; }
+  .ia-sec { scroll-margin-top: 56px; }
+
+  /* My investments */
+  .ia-msum { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+  .ia-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .ia-perf .nc-chart { height: 220px; }
+  .ia-mhead { display: flex; align-items: center; gap: 16px; }
+  .ia-empty { height: 220px; border-radius: 16px; border: 1px dashed var(--surface3-solid); background: var(--surface2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 20px; }
+
+  @media (max-width: 1180px) { .ia-hero { grid-template-columns: minmax(0, 1fr); } .ia-dbody { grid-template-columns: minmax(0, 1fr); } .ia-dside { position: static; } }
+  @media (max-width: 767px) {
+    .ia-promo { padding: 22px 20px; border-radius: 24px; }
+    .ia-promo h2 { font-size: 28px; line-height: 32px; }
+    .ia-stats { gap: 20px; margin-top: 20px; } .ia-stats b { font-size: 20px; }
+    .ia-tools { flex-wrap: wrap; margin-top: 20px; }
+    .ia-tools .nc-chips { order: 3; width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; }
+    .ia-find { flex: 1; } .ia-find input { width: 100%; }
+    .ia-table { display: none; } .ia-mlist { display: block; }
+    .ia-drawer { top: 8px; border-radius: 24px 24px 0 0; width: 100vw; transform: translateY(100%); }
+    .ia-dhead { border-radius: 24px 24px 0 0; padding: 14px 16px; }
+    .ia-dbody { padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
+    .ia-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ia-dtabs { top: -16px; }
+    .ia-msum { grid-template-columns: minmax(0, 1fr); }
+    .ia-big { grid-template-columns: 1fr 1fr; gap: 10px; } .ia-big > :first-child { grid-column: 1 / -1; } .ia-big .nc-card { padding: 16px; } .ia-big .num { font-size: 20px !important; }
+    .ia-mhead { flex-direction: column; align-items: stretch; } .ia-mbtns > * { flex: 1; }
+    .ia-seg { width: 100%; } .ia-seg a { flex: 1; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script src="/concepts/invest/common.js"></script>
+<script>
+(function () {
+  const { icon, esc, money, pct, cls, deals, dealCats } = NC;
+  const v = 'a';
+  const main = NC.shell({ page: 'invest', v, title: 'Invest', shell: 'sidebar', mobileTitle: 'Invest' });
+  const st = { cat: 'All', q: '', sort: 'roi', dir: -1, mineCat: 'All' };
+  const S = INV.mineStats();
+
+  function seg(active) {
+    return `<div class="ia-seg"><a class="${active === 'explore' ? 'active' : ''}" href="#">Explore</a><a class="${active === 'mine' ? 'active' : ''}" href="#mine">My investments ${S.pending.length ? `<span class="cnt">${S.pending.length}</span>` : ''}</a></div>`;
+  }
+
+  /* ---------- Explore ---------- */
+  function list() {
+    const rows = deals.filter(d => (st.cat === 'All' || d.cat === st.cat) && (!st.q || (d.name + d.issuer + d.cat).toLowerCase().includes(st.q.toLowerCase())))
+      .sort((a, b) => (INV.closed(a) - INV.closed(b)) || (st.sort === 'min' ? (a.min - b.min) * st.dir : st.sort === 'name' ? a.name.localeCompare(b.name) * -st.dir : (a.roi - b.roi) * st.dir));
+    const th = (k, l, r) => `<th class="s ${r ? 'r' : ''} ${st.sort === k ? 'sorted' : ''}" data-sort="${k}">${l}${st.sort === k ? (st.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`;
+    const table = `<div class="nc-card ia-table" style="overflow:hidden"><div class="table-scroll"><table class="nc-table">
+      <thead><tr>${th('name', 'Deal')}<th>Category</th>${th('roi', 'Return', true)}${th('min', 'Min. ticket', true)}<th>Liquidity</th><th>Distributions</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows.map(d => `<tr data-deal="${d.id}" class="${INV.closed(d) ? 'is-closed' : ''}">
+        <td><div class="ia-name">${INV.mark(d)}<div class="col"><b class="t-label">${esc(d.name)}</b><span class="t-caption n2">${esc(d.issuer)}</span></div></div></td>
+        <td style="white-space:nowrap"><span class="t-small">${esc(INV.cat(d).label)}</span><div class="t-caption n3">${esc(d.type)}</div></td>
+        <td class="r" style="white-space:nowrap"><span class="ia-roi">${esc(INV.retShort(d))}</span><div class="t-caption n3">${esc(INV.retLabel(d))}</div></td>
+        <td class="r num">${INV.fmtMin(d.min)}</td>
+        <td style="max-width:180px"><span class="t-small">${esc(d.liquidity)}</span></td>
+        <td><span class="t-small">${esc(d.dist)}</span></td>
+        <td><div class="row gap-4">${INV.statusPill(d)}${INV.kycPill(d)}</div></td>
+        <td class="r">${icon('chevronRight', 16)}</td></tr>`).join('') || `<tr><td colspan="8" class="n2" style="text-align:center;padding:40px">No deals match. <button class="nc-link" data-reset>Clear filters</button></td></tr>`}</tbody></table></div></div>`;
+    const mlist = `<div class="nc-card ia-mlist">${rows.map(d => `<a class="ia-mrow" href="#deal/${d.id}">${INV.mark(d)}<span class="col grow" style="min-width:0"><b class="t-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</b><span class="t-caption n2">${esc(INV.cat(d).label)} · Min ${INV.fmtMin(d.min)}</span><span class="row gap-4 mt-4">${INV.statusPill(d)}${INV.kycPill(d)}</span></span><span class="col" style="align-items:flex-end"><span class="ia-roi">${esc(INV.retShort(d))}</span><span class="t-caption n3">${esc(INV.retLabel(d))}</span></span></a>`).join('')}</div>`;
+    const counts = c => c === 'All' ? deals.length : deals.filter(d => d.cat === c).length;
+    return `
+      <section class="ia-hero">
+        <div class="nc-card ia-promo">
+          <span class="nc-pill lime">Real-world assets</span>
+          <h2 class="mt-16">Explore and invest in curated real-world assets. <span>Start growing wealth by investing in real assets.</span></h2>
+          <div class="ia-stats">
+            <div><span class="nc-label">Curated deals</span><b>${deals.length}</b></div>
+            <div><span class="nc-label">Returns up to</span><b>11% <span class="t-small n2">target</span></b></div>
+            <div><span class="nc-label">Invest from</span><b>$10</b></div>
+            <div class="hide-m"><span class="nc-label">Settled on-chain</span><b>Ethereum · Arbitrum</b></div>
+          </div>
+        </div>
+        <a class="nc-card ia-mine" href="#mine">
+          <div class="row between"><span class="nc-label">My investments</span>${icon('chevronRight', 16)}</div>
+          <div class="nc-big" style="font-size:32px;line-height:36px">${money(S.value, { split: true })}</div>
+          <div class="t-small"><span class="${cls(S.gain)}">${money(S.gain, { sign: true })} (${pct(S.gainPct)})</span> <span class="n2">all time</span></div>
+          ${NC.allocBar(S.parts)}
+          <div class="nc-legend">${S.parts.map(p => `<div><i class="nc-sw" style="background:${p.color}"></i>${esc(p.name)}<b>${p.pct.toFixed(0)}%</b></div>`).join('')}</div>
+          ${S.pending.length ? `<div class="row gap-8 t-small" style="padding:10px 12px;border-radius:12px;background:var(--warning-secondary)">${icon('clock', 14)}<span>${S.pending.length} request settling</span></div>` : ''}
+        </a>
+      </section>
+      <div class="ia-tools">
+        <div class="nc-chips">${dealCats.map(c => `<button class="nc-chip ${st.cat === c ? 'active' : ''}" data-cat="${c}">${c === 'Fixed income' ? 'Fixed income & debt' : c} <span class="ia-chip-n">${counts(c)}</span></button>`).join('')}</div>
+        <span class="grow hide-m"></span>
+        <label class="ia-find">${icon('search', 16)}<input data-q placeholder="Search deals" value="${esc(st.q)}" aria-label="Search deals"></label>
+      </div>
+      ${st.cat === 'Fixed income' ? `<p class="t-small n2" style="margin:-4px 0 12px">Bonds and T-bills, municipal bonds and private credit.</p>` : ''}
+      ${table}${mlist}
+      <p class="t-caption n3 mt-16">Returns are targets or historical averages, not guarantees. Deals are offered by their issuers; Novra charges 0.25% on each investment, shown before you sign.</p>`;
+  }
+
+  /* ---------- Deal drawer ---------- */
+  function drawer(d) {
+    const kpis = [[INV.retLabel(d), INV.retShort(d)], ['Minimum ticket', INV.fmtMin(d.min)], ['Term', d.term], ['Distributions', d.dist]];
+    const navS = NC.series(d.id.length * 13, 60, INV.nav(d), d.cat === 'Pre-IPO' ? 0 : d.roi * 0.8, d.cat === 'Fixed income' ? 0.2 : d.cat === 'Pre-IPO' ? 0.12 : 0.8);
+    return `<div class="ia-scrim" data-close-drawer></div>
+    <aside class="ia-drawer" role="dialog" aria-modal="true" aria-label="${esc(d.name)}">
+      <div class="ia-dhead">${INV.mark(d, 'lg')}<div class="col grow" style="min-width:0"><b class="t-h5" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</b><span class="t-small n2">${esc(d.issuer)} · ${esc(INV.cat(d).label)}</span></div><span class="hide-m row gap-4">${INV.statusPill(d)}${INV.kycPill(d)}</span><button class="nc-icon-btn" data-close-drawer aria-label="Close">${icon('close', 18)}</button></div>
+      <div class="ia-dbody">
+        <div class="col gap-20" style="gap:20px;min-width:0">
+          <div class="ia-kpis">${kpis.map(([l, x]) => `<div class="ia-kpi"><span class="nc-label">${esc(l)}</span><b>${esc(x)}</b></div>`).join('')}</div>
+          <div class="nc-tabs ia-dtabs">${['Overview', 'Terms', 'Distributions', 'Documents'].map((t, i) => `<a class="${i ? '' : 'active'}" href="#" data-jump="s-${t}">${t}</a>`).join('')}</div>
+          <section class="nc-card pad ia-sec" id="s-Overview">
+            <div class="row between"><b class="t-h5">${d.cat === 'Pre-IPO' ? 'Last round valuation' : 'NAV per token'}</b><div class="nc-tf">${['1M', '6M', '1Y', 'All'].map((t, i) => `<button class="${i === 2 ? 'active' : ''}" data-tf>${t}</button>`).join('')}</div></div>
+            <div class="row gap-8 mt-8"><span class="num" style="font-size:28px">$${INV.nav(d).toFixed(4)}</span><span class="t-small ${d.cat === 'Pre-IPO' ? 'n2' : 'up'}">${d.cat === 'Pre-IPO' ? 'Priced at last round' : '+' + (d.roi * 0.8).toFixed(2) + '% 1Y'}</span></div>
+            <div class="nc-chart mt-12" style="height:180px">${NC.area(navS, { height: 180, color: 'var(--neutral1)', fill: 'var(--accent1)', fillOpacity: 0.5 })}</div>
+            <p class="t-body mt-16">${esc(INV.about(d))}</p>
+          </section>
+          <section class="nc-card pad ia-sec" id="s-Terms"><b class="t-h5">Deal terms</b><div class="inv-terms mt-8">${INV.termsRows(d).map(([a, b]) => `<div class="nc-kv"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div>
+            <div class="inv-warn mt-16">${icon('info', 16)}<span class="t-caption"><b>Liquidation terms:</b> ${esc(d.liquidity)}.${INV.requestOnly(d) ? ' Withdrawals before the end of the term are not guaranteed.' : ''}</span></div></section>
+          <section class="nc-card pad ia-sec" id="s-Distributions"><b class="t-h5">Distribution timeline</b><p class="t-small n2 mt-4">${esc(d.dist)} payouts in USDC to your Novra wallet.</p><div class="mt-8">${INV.timelineHtml(d)}</div></section>
+          <section class="nc-card pad ia-sec" id="s-Documents"><b class="t-h5">Deal documents</b><div class="mt-8">${INV.docsHtml(d)}</div></section>
+        </div>
+        <div class="ia-dside"><div class="nc-card pad-lg">${INV.panel(d)}</div></div>
+      </div>
+    </aside>`;
+  }
+
+  /* ---------- My investments ---------- */
+  function mine() {
+    const ms = S.ms.filter(m => st.mineCat === 'All' || m.d.cat === st.mineCat);
+    const cats = ['All'].concat([...new Set(S.ms.map(m => m.d.cat))]);
+    return `
+      <section class="ia-big">
+        <div class="nc-card pad-lg"><span class="nc-label">Current value</span><div class="nc-big mt-8" style="font-size:36px;line-height:40px">${money(S.value, { split: true })}</div><div class="t-small mt-4 ${cls(S.gain)}">${money(S.gain, { sign: true })} (${pct(S.gainPct)}) all time</div></div>
+        <div class="nc-card pad-lg"><span class="nc-label">Invested</span><div class="num mt-8" style="font-size:28px">${money(S.cost)}</div><div class="t-small n2 mt-4">${S.ms.length} deals · ${S.parts.length} categories</div></div>
+        <div class="nc-card pad-lg"><span class="nc-label">Next distribution</span><div class="num mt-8" style="font-size:28px">$41.20</div><div class="t-small n2 mt-4">Jan 15, 2027 · Total US Market Index</div></div>
+      </section>
+      <section class="ia-msum mt-16">
+        <div class="nc-card" style="overflow:hidden">
+          <div class="row between wrap gap-12" style="padding:18px 20px 0"><h2 class="nc-h2">Holdings</h2><div class="nc-chips">${cats.map(c => `<button class="nc-chip ${st.mineCat === c ? 'active' : ''}" data-mcat="${c}">${c === 'All' ? 'All' : INV.CAT[c].label}</button>`).join('')}</div></div>
+          <div class="table-scroll mt-12 hide-m"><table class="nc-table"><thead><tr><th>Deal</th><th>Category</th><th class="r">Invested</th><th class="r">Value</th><th class="r">Return</th><th>Status</th></tr></thead>
+            <tbody>${ms.map(m => `<tr data-mine="${m.id}" style="cursor:pointer"><td><div class="ia-name" style="min-width:0">${INV.mark(m.d, 'sm')}<b class="t-label">${esc(m.d.name)}</b></div></td><td class="t-small">${esc(INV.cat(m.d).label)}</td><td class="r">${money(m.amount)}</td><td class="r">${money(m.value)}</td><td class="r ${cls(m.gain)}">${m.status === 'Pending' ? '—' : pct(m.gainPct)}</td><td>${m.status === 'Pending' ? `<span class="nc-pill warn">${icon('clock', 12)}Pending</span>` : '<span class="nc-pill ok">Active</span>'}</td></tr>`).join('')}</tbody></table></div>
+          <div class="show-m mt-8">${ms.map(m => `<a class="ia-mrow" href="#mine/${m.id}">${INV.mark(m.d)}<span class="col grow" style="min-width:0"><b class="t-label">${esc(m.d.name)}</b><span class="t-caption n2">${esc(INV.cat(m.d).label)}</span></span><span class="col" style="align-items:flex-end"><b class="t-label">${money(m.value)}</b>${m.status === 'Pending' ? `<span class="nc-pill warn">Pending</span>` : `<span class="t-caption ${cls(m.gain)}">${pct(m.gainPct)}</span>`}</span></a>`).join('')}</div>
+        </div>
+        <div class="nc-card pad-lg"><h2 class="nc-h2">Allocation</h2>
+          <div class="row gap-24 mt-16 wrap">${NC.donut(S.parts, 150, 20, `<div><div class="nc-label">Total</div><b class="num" style="font-size:18px">${money(S.value, { split: false }).replace(/\.\d+$/, '')}</b></div>`)}
+            <div class="nc-legend grow" style="min-width:160px">${S.parts.map(p => `<div><i class="nc-sw" style="background:${p.color}"></i>${esc(p.name)}<b>${p.pct.toFixed(1)}%</b></div>`).join('')}</div></div>
+        </div>
+      </section>
+      ${S.pending.map(m => `<section class="nc-card pad-lg mt-16"><div class="row between wrap gap-8"><div class="row gap-12">${INV.mark(m.d)}<div class="col"><b class="t-h5">Request: ${money(m.amount)} into ${esc(m.d.name)}</b><span class="t-small n2">Submitted ${esc(m.since)} · expected to settle Dec 16</span></div></div><a class="nc-btn ghost sm" href="#mine/${m.id}">View</a></div><div class="mt-16" style="max-width:520px">${INV.requestSteps(m)}</div></section>`).join('')}`;
+  }
+
+  function mineDeal(m) {
+    const d = m.d, s = INV.perf(m);
+    return `<a class="nc-link" href="#mine">${icon('chevronLeft', 14)} My investments</a>
+      <section class="ia-mhead mt-16"><div class="row gap-16 grow" style="min-width:0">${INV.mark(d, 'lg')}<div class="col grow" style="min-width:0"><h2 class="nc-h2">${esc(d.name)}</h2><span class="t-small n2">${esc(d.issuer)} · since ${esc(m.since)}</span></div></div>
+        <div class="row gap-8 ia-mbtns"><button class="nc-btn ghost" data-open-deal="${d.id}" data-tab="withdraw">Withdraw</button><button class="nc-btn lime" data-open-deal="${d.id}">Invest more</button></div></section>
+      <div class="ia-msum mt-20">
+        <section class="nc-card pad-lg ia-perf"><div class="row between"><div><span class="nc-label">Performance</span><div class="nc-big mt-4" style="font-size:32px;line-height:36px">${money(m.value, { split: true })}</div><div class="t-small ${cls(m.gain)}">${m.status === 'Pending' ? '<span class="n2">Performance starts once the request settles</span>' : money(m.gain, { sign: true }) + ' (' + pct(m.gainPct) + ')'}</div></div><div class="nc-tf hide-m">${['1M', '6M', 'All'].map((t, i) => `<button class="${i === 2 ? 'active' : ''}" data-tf>${t}</button>`).join('')}</div></div>
+          ${m.status === 'Pending' ? `<div class="ia-empty mt-16">${icon('clock', 22)}<b class="t-label">Settling with the issuer</b><span class="t-small n2">Your chart appears after the tokens arrive, usually within 1 business day.</span></div>` : `<div class="nc-chart mt-16">${NC.area(s, { height: 220, color: 'var(--neutral1)', fill: 'var(--accent1)', fillOpacity: 0.5, dot: true })}</div>`}</section>
+        <section class="nc-card pad-lg">${m.status === 'Pending' ? `<b class="t-h5">Request status</b><div class="mt-16">${INV.requestSteps(m)}</div>` : `<b class="t-h5">Position</b><div class="mt-8">${[['Invested', money(m.amount)], ['Current value', money(m.value)], ['Return', pct(m.gainPct)], ['Tokens', (m.value / INV.nav(d)).toFixed(2) + ' ' + INV.token(d)], ['Distributions received', '$' + (m.value * 0.006).toFixed(2)], ['Liquidity', d.liquidity]].map(([a, b]) => `<div class="nc-kv"><span>${a}</span><span>${esc(b)}</span></div>`).join('')}</div>`}</section>
+      </div>
+      <div class="nc-grid nc-g2 mt-16"><section class="nc-card pad-lg"><b class="t-h5">Distributions</b><div class="mt-8">${INV.timelineHtml(d)}</div></section><section class="nc-card pad-lg"><b class="t-h5">Documents</b><div class="mt-8">${INV.docsHtml(d)}</div></section></div>`;
+  }
+
+  /* ---------- Router ---------- */
+  let drawerEl = null;
+  function closeDrawer(nav) {
+    if (!drawerEl) return;
+    const el = drawerEl; drawerEl = null;
+    document.body.classList.remove('ia-open');
+    setTimeout(() => el.remove(), 320);
+    if (nav !== false && /^#deal\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + (lastBase || '#'));
+  }
+  let lastBase = '#';
+  function openDrawer(d, tab) {
+    if (drawerEl) drawerEl.remove();
+    drawerEl = document.createElement('div');
+    drawerEl.innerHTML = drawer(d);
+    document.body.appendChild(drawerEl);
+    if (tab) drawerEl.querySelector('.inv-panel').dataset.tab = tab;
+    INV.bind(drawerEl, d);
+    if (tab) { drawerEl.querySelectorAll('[data-ptab]').forEach(b => b.classList.toggle('active', b.dataset.ptab === tab)); }
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ia-open')));
+  }
+  function route() {
+    const h = location.hash;
+    const m = h.match(/^#deal\/(\w+)/);
+    if (m) { if (!main.innerHTML) { main.innerHTML = seg('explore') + '<div class="mt-20">' + list() + '</div>'; } openDrawer(INV.byId(m[1])); return; }
+    closeDrawer(false);
+    lastBase = h || '#';
+    const mm = h.match(/^#mine\/(\w+)/);
+    if (mm) main.innerHTML = mineDeal(S.ms.find(x => x.id === mm[1]));
+    else if (h === '#mine') main.innerHTML = seg('mine') + '<div class="mt-20">' + mine() + '</div>';
+    else main.innerHTML = seg('explore') + '<div class="mt-20">' + list() + '</div>';
+    window.scrollTo(0, 0);
+  }
+  const rerender = () => { const y = scrollY; route(); window.scrollTo(0, y); };
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const row = t.closest('tr[data-deal]'); if (row) { location.hash = 'deal/' + row.dataset.deal; return; }
+    const mr = t.closest('tr[data-mine]'); if (mr) { location.hash = 'mine/' + mr.dataset.mine; return; }
+    const c = t.closest('[data-cat]'); if (c) { st.cat = c.dataset.cat; rerender(); return; }
+    const mc = t.closest('[data-mcat]'); if (mc) { st.mineCat = mc.dataset.mcat; rerender(); return; }
+    const so = t.closest('[data-sort]'); if (so) { if (st.sort === so.dataset.sort) st.dir *= -1; else { st.sort = so.dataset.sort; st.dir = -1; } rerender(); return; }
+    if (t.closest('[data-reset]')) { st.cat = 'All'; st.q = ''; rerender(); return; }
+    if (t.closest('[data-close-drawer]')) { closeDrawer(); return; }
+    const od = t.closest('[data-open-deal]'); if (od) { openDrawer(INV.byId(od.dataset.openDeal), od.dataset.tab); return; }
+    const j = t.closest('[data-jump]'); if (j) { e.preventDefault(); const sec = document.getElementById(j.dataset.jump); sec && sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); j.parentElement.querySelectorAll('a').forEach(a => a.classList.toggle('active', a === j)); return; }
+    const tf = t.closest('[data-tf]'); if (tf) { tf.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === tf)); return; }
+    if (t.closest('a[href="#mine"]') && drawerEl) { closeDrawer(false); }
+  });
+  main.addEventListener('input', e => { if (e.target.matches('[data-q]')) { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = main.querySelector('[data-q]'); i.focus(); i.setSelectionRange(pos, pos); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

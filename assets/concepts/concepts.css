@@ -11,7 +11,7 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
 :where(.nc-root) a { color: inherit; text-decoration: none; }
 :where(.nc-root) button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
 .display { font-family: var(--font-display); }
-.num { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.num { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.2; }
 .up { color: var(--success); } .down { color: var(--critical); }
 .muted { color: var(--neutral2); }
 .grow { flex: 1; min-width: 0; }
@@ -35,7 +35,7 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
 
 /* ---------- Shell: sidebar ---------- */
 .nc-app { min-height: 100svh; }
-.nc-app.sidebar { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+.nc-app.nc-side-app { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
 .nc-side { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; gap: 4px; padding: 20px 14px; border-right: 1px solid var(--surface3); background: var(--bg-page); }
 .nc-side .nc-brand { padding: 4px 10px 20px; }
 .nc-nav-item { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: var(--radius-12); color: var(--neutral2); font-weight: var(--weight-medium); font-size: var(--text-label-size); transition: background var(--duration-fast), color var(--duration-fast); }
@@ -76,7 +76,7 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
 .nc-tabbar { display: none; }
 
 @media (max-width: 1023px) {
-  .nc-app.sidebar { grid-template-columns: 76px minmax(0, 1fr); }
+  .nc-app.nc-side-app { grid-template-columns: 76px minmax(0, 1fr); }
   .nc-side { padding: 20px 10px; align-items: center; }
   .nc-side .nc-brand span, .nc-nav-item span, .nc-nav-item .soon, .nc-me .col { display: none; }
   .nc-side .nc-brand { padding: 4px 0 20px; }
@@ -85,11 +85,12 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
   .nc-search { min-width: 0; }
   .nc-head-nav a { padding: 0 10px; }
 }
+@media (max-width: 1279px) { .nc-head .nc-search { display: none !important; } .nc-head-in { gap: 16px; } }
 
 @media (max-width: 767px) {
   .hide-m { display: none !important; }
   .show-m { display: revert !important; }
-  .nc-app.sidebar { display: block; }
+  .nc-app.nc-side-app { display: block; }
   .nc-side, .nc-top, .nc-head { display: none !important; }
   .nc-mtop { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 20; height: 56px; padding: 0 16px; background: color-mix(in srgb, var(--bg-page) 92%, transparent); backdrop-filter: blur(12px); }
   .nc-mtop .nc-brand { font-size: 18px; }
