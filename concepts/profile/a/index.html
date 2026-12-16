@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile A · Grouped list · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .pa { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .pa-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 8px 0 4px; }
+  .pa-head .nc-avatar.xl { position: relative; }
+  .pa-head .cam { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent1); color: var(--on-accent); display: grid; place-items: center; border: 3px solid var(--bg-page); }
+  .pa-name { font-family: var(--font-display); font-size: 28px; line-height: 32px; letter-spacing: -0.025em; font-weight: var(--weight-medium); }
+  .pa-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .pa-tile { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; transition: transform var(--duration), box-shadow var(--duration); }
+  .pa-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-medium); }
+  .pa-tile .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--surface2); }
+  .pa-group-title { font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral2); padding: 0 4px 8px; }
+  .pa-list { overflow: hidden; }
+  .pa-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 18px; text-align: left; transition: background var(--duration-fast); }
+  .pa-row + .pa-row { border-top: 1px solid var(--surface3); }
+  .pa-row:hover { background: var(--surface1-hovered); }
+  .pa-row .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--surface2); flex-shrink: 0; }
+  .pa-row .val { color: var(--neutral2); font-size: var(--text-small-size); text-align: right; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pa-row .chev { color: var(--neutral3); flex-shrink: 0; }
+  .pa-row.danger { color: var(--critical); }
+  .pa-row.danger .ic { background: var(--critical-secondary); }
+  .pa-kyc-states { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pa-ref { padding: 20px; display: flex; align-items: center; gap: 16px; }
+  .pa-code { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.06em; font-weight: var(--weight-medium); }
+  @media (max-width: 767px) {
+    .pa { gap: 20px; }
+    .pa-tiles { gap: 8px; }
+    .pa-tile { padding: 12px; }
+    .pa-row { padding: 13px 14px; gap: 12px; }
+    .pa-row .val { max-width: 40%; }
+    .pa-ref { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script src="/concepts/profile/forms.js"></script>
+<script>
+(function () {
+  const { icon, user, esc } = NC;
+  const v = 'a';
+  const main = NC.shell({ page: 'profile', v, title: 'Profile', shell: 'sidebar', mobileTitle: 'Profile', actions: '' });
+
+  const KYC = PF.KYC;
+
+  const row = (key, ic, title, val, extra) => `<button class="pa-row ${extra && extra.danger ? 'danger' : ''}" data-edit="${key}">
+      <span class="ic">${icon(ic, 18)}</span>
+      <span class="col grow"><b class="t-label">${title}</b>${extra && extra.sub ? `<span class="t-caption n2">${extra.sub}</span>` : ''}</span>
+      ${extra && extra.pill ? extra.pill : ''}${val ? `<span class="val">${val}</span>` : ''}
+      ${extra && extra.danger ? '' : `<span class="chev">${icon('chevronRight', 16)}</span>`}</button>`;
+  const group = (title, rows) => `<section><div class="pa-group-title">${title}</div><div class="nc-card pa-list">${rows.join('')}</div></section>`;
+
+  function render() {
+    const kyc = PF.kyc(), k = KYC[kyc];
+    main.innerHTML = `<div class="pa">
+      <header class="pa-head">
+        <span class="nc-avatar xl">${user.initials}<span class="cam">${icon('camera', 14)}</span></span>
+        <div class="pa-name mt-4">${user.name}</div>
+        <div class="row gap-8 wrap" style="justify-content:center">${k.pill}<span class="t-small n2">${user.handle} · Member since ${user.joined}</span></div>
+      </header>
+
+      <div class="pa-tiles">
+        <button class="nc-card pa-tile" data-edit="kyc"><span class="ic">${icon('userCheck', 18)}</span><span class="col"><b class="t-label-sm">Identity</b><span class="t-caption n2">${kyc === 'verified' ? 'Verified' : kyc === 'pending' ? 'In review' : kyc === 'rejected' ? 'Retry needed' : 'Not verified'}</span></span></button>
+        <button class="nc-card pa-tile" data-edit="2fa"><span class="ic">${icon('shield', 18)}</span><span class="col"><b class="t-label-sm">Security</b><span class="t-caption n2">4 of 5 done</span></span></button>
+        <button class="nc-card pa-tile" data-edit="wallet"><span class="ic">${icon('wallet', 18)}</span><span class="col"><b class="t-label-sm">Wallet</b><span class="t-caption n2">Backed up</span></span></button>
+      </div>
+
+      ${group('Account details', [
+        row('name', 'account', 'Full name', esc(user.name)),
+        row('email', 'mail', 'Email', esc(user.email), { sub: '<span class="up">Verified</span>' }),
+        row('phone', 'phone', 'Phone', esc(user.phone)),
+        row('country', 'globe', 'Country of residence', esc(user.country)),
+      ])}
+
+      ${group('Security', [
+        row('login', 'lock', 'Login method', 'Google', { sub: 'Through Privy' }),
+        row('password', 'lock', 'Password', 'Changed 3 months ago'),
+        row('2fa', 'shield', 'Two-factor authentication', '', { pill: '<span class="nc-pill ok">On</span>', sub: 'Authenticator app' }),
+        row('passkey', 'userCheck', 'Passkey', '', { pill: '<span class="nc-pill lime">Set up</span>', sub: 'Sign in with Face ID or Touch ID' }),
+        row('recovery', 'clock', 'Reset & recovery', 'Recovery email set'),
+        row('sessions', 'monitor', 'Active devices', `${user.sessions.length} devices`),
+      ])}
+
+      <section>
+        <div class="pa-group-title row between"><span>Identity verification (KYC)</span>
+          <span class="pa-kyc-states" role="group" aria-label="Preview KYC state">${Object.keys(KYC).map(s => `<button class="nc-pill ${s === kyc ? 'ink' : ''}" data-kyc="${s}">${s === 'none' ? 'Not started' : s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</span></div>
+        <div class="nc-card pa-list">${row('kyc', 'idCard', 'Verification status', esc(k.val), { pill: k.pill })}${kyc !== 'verified' ? `<div style="padding:0 18px 16px"><button class="nc-btn ${kyc === 'pending' ? 'ghost' : 'lime'} full" data-edit="kyc">${k.cta}</button></div>` : ''}</div>
+      </section>
+
+      ${group('Wallet', [
+        row('wallet', 'wallet', 'Wallet address', user.walletShort, { sub: 'Arbitrum · Base · Ethereum' }),
+        row('wtype', 'shield', 'Wallet type', 'Privy embedded'),
+        row('backup', 'lock', 'Wallet backup', '', { pill: '<span class="nc-pill ok">Backed up</span>' }),
+        row('linked', 'globe', 'Linked wallets', `${user.linked[0].name} ${user.linked[0].addr}`),
+      ])}
+
+      ${group('Trading permissions', [
+        row('agent', 'trade', 'Hyperliquid trading key', 'Active on this device', { sub: 'Lets Novra place orders without a wallet prompt' }),
+        row('builder', 'info', 'Builder fee approval', 'Max 0.05%'),
+        row('disclosures', 'book', 'Accepted disclosures', '3 accepted'),
+      ])}
+
+      ${group('Notifications', [
+        row('notif', 'bell', 'Channels', 'Email, Telegram, Browser'),
+        row('thresholds', 'alert', 'Alerts & thresholds', 'Liquidation risk < 5%'),
+      ])}
+
+      <section><div class="pa-group-title">Refer friends</div>
+        <div class="nc-card nc-ink pa-ref">
+          <div class="col grow gap-4"><span class="t-small muted">Your referral code</span><span class="pa-code" style="color:var(--accent1)">ALEXM-25</span><span class="t-caption muted">4 friends joined · $86.40 earned in fee rebates</span></div>
+          <div class="row gap-8"><button class="nc-btn lime" data-copy="ALEXM-25">${icon('copy', 16)}Copy</button><button class="nc-btn" style="background:var(--ink-raised);color:var(--on-ink)" data-copy="https://novra.app/r/ALEXM-25">Share link</button></div>
+        </div></section>
+
+      <section><div class="nc-card pa-list">
+        ${row('help', 'message', 'Help & support', '')}
+        ${row('logout', 'logout', 'Log out', '', { danger: true })}
+      </div><p class="t-caption n3 mt-12" style="text-align:center">Novra v1.0 · Non-custodial: Novra never holds your keys.</p></section>
+    </div>`;
+  }
+  render();
+
+  PF.install({ onKyc: render });
+})();
+</script>
+</body>
+</html>

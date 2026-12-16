@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile C · Security score · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .pc { display: flex; flex-direction: column; gap: 20px; }
+  .pc-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pc-title h1 { font-family: var(--font-display); font-size: 36px; line-height: 40px; letter-spacing: -0.03em; font-weight: var(--weight-medium); }
+  .pc-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .pc-score { position: relative; overflow: hidden; border-radius: 28px; padding: 28px; isolation: isolate; }
+  .pc-score::before { content: ""; position: absolute; z-index: -1; left: -140px; bottom: -200px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(220,255,52,.18), transparent 65%); }
+  .pc-meter { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .pc-meter i { height: 10px; border-radius: 999px; background: var(--ink-raised); }
+  .pc-meter i.on { background: var(--accent1); }
+  .pc-level { font-family: var(--font-display); font-size: 40px; line-height: 44px; letter-spacing: -0.03em; font-weight: var(--weight-medium); }
+  .pc-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pc-check { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: var(--ink-raised); text-align: left; }
+  .pc-check .st { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+  .pc-check.ok .st { background: rgba(111, 209, 74, .16); color: var(--tick-up); }
+  .pc-check.todo .st { background: var(--accent1); color: var(--on-accent); }
+  .pc-check.warn .st { background: rgba(255, 191, 23, .18); color: #ffcf4d; }
+  .pc-check.bad .st { background: rgba(255, 107, 118, .18); color: var(--tick-down); }
+  .pc-id { padding: 24px; display: flex; flex-direction: column; gap: 4px; }
+  .pc-kv { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--surface3); }
+  .pc-kv .k { width: 110px; flex-shrink: 0; color: var(--neutral2); font-size: var(--text-small-size); }
+  .pc-kv .v { flex: 1; min-width: 0; font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pc-kv button { color: var(--neutral2); }
+  .pc-kv button:hover { color: var(--neutral1); }
+  .pc-todo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .pc-cta { padding: 18px; border-radius: 20px; display: flex; flex-direction: column; gap: 12px; text-align: left; transition: transform var(--duration), box-shadow var(--duration); }
+  .pc-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-medium); }
+  .pc-cta .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(11,11,10,.08); }
+  .pc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .pc-card { padding: 22px; }
+  .pc-card h2 { font-family: var(--font-display); font-size: 18px; line-height: 24px; letter-spacing: -0.015em; font-weight: var(--weight-medium); }
+  .pc-wallet { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .pc-wallet .pf-qr { width: 120px; height: 120px; padding: 10px; margin: 0; }
+  .pc-dev { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+  .pc-dev + .pc-dev { border-top: 1px solid var(--surface3); }
+  .pc-dev .ic { width: 38px; height: 38px; border-radius: 12px; background: var(--surface2); display: grid; place-items: center; flex-shrink: 0; }
+  .pc-log { position: relative; padding-left: 22px; }
+  .pc-log::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--surface3); }
+  .pc-log > div { position: relative; padding: 8px 0; }
+  .pc-log > div::before { content: ""; position: absolute; left: -20px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface1); border: 2px solid var(--neutral3); }
+  .pc-log > div.hi::before { border-color: var(--ink); background: var(--accent1); }
+  .pc-states { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--surface2); }
+  .pc-states button { height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: var(--weight-medium); color: var(--neutral2); }
+  .pc-states button.active { background: var(--ink); color: var(--on-ink); }
+  .pc-states button { white-space: nowrap; flex-shrink: 0; }
+  .pc-prev { max-width: 100%; }
+  .pc-prev .pc-states { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .pc-prev .pc-states::-webkit-scrollbar { display: none; }
+  @media (max-width: 767px) { .pc-prev { flex-wrap: nowrap !important; width: 100%; } .pc-prev .t-small { flex-shrink: 0; } }
+  @media (max-width: 1100px) { .pc-top, .pc-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 767px) {
+    .pc { gap: 16px; }
+    .pc-title h1 { font-size: 28px; line-height: 32px; }
+    .pc-score { padding: 22px 18px; border-radius: 24px; }
+    .pc-level { font-size: 32px; line-height: 36px; }
+    .pc-checks { grid-template-columns: minmax(0, 1fr); }
+    .pc-todo { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+    .pc-todo > * { min-width: 240px; }
+    .pc-id, .pc-card { padding: 18px; }
+    .pc-kv .k { width: 90px; }
+    .pc-wallet { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+    .pc-wallet .pf-qr { width: 96px; height: 96px; padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script src="/concepts/profile/forms.js"></script>
+<script>
+(function () {
+  const { icon, user, esc } = NC;
+  const v = 'c';
+  const main = NC.shell({ page: 'profile', v, title: 'Account', shell: 'topnav', mobileTitle: 'Account', actions: '' });
+
+  function render() {
+    const kyc = PF.kyc(), K = PF.KYC[kyc];
+    const checks = [
+      ['2fa', 'Two-factor auth', 'Authenticator app', 'ok'],
+      ['password', 'Password', 'Changed 3 months ago', 'ok'],
+      ['recovery', 'Recovery email', 'a.morgan.backup@…', 'ok'],
+      ['backup', 'Wallet backup', 'iCloud + password', 'ok'],
+      ['passkey', 'Passkey', 'Not set up', 'todo'],
+      ['kyc', 'Identity (KYC)', K.label, kyc === 'verified' ? 'ok' : kyc === 'pending' ? 'warn' : kyc === 'rejected' ? 'bad' : 'todo'],
+    ];
+    const score = checks.filter(c => c[3] === 'ok').length;
+    const level = score >= 6 ? 'Strong' : score >= 4 ? 'Good' : 'Weak';
+    const stIcon = s => s === 'ok' ? 'check' : s === 'warn' ? 'clock' : s === 'bad' ? 'alert' : 'plus';
+    const todo = [
+      ['passkey', 'userCheck', 'Add a passkey', 'Sign in with Face ID. Can\'t be phished.', 'lime'],
+      kyc !== 'verified' ? ['kyc', 'idCard', kyc === 'pending' ? 'Verification in review' : kyc === 'rejected' ? 'Retry verification' : 'Verify your identity', kyc === 'pending' ? 'We\'ll notify you when it\'s done.' : 'Unlocks all Invest deals and higher limits.', kyc === 'pending' ? '' : 'lime'] : null,
+      ['notif', 'message', 'Connect Telegram', 'Get liquidation alerts even with the site closed.', 'soft'],
+      ['thresholds', 'bell', 'Set withdrawal alerts', 'Get notified for anything over $5,000.', 'soft'],
+    ].filter(Boolean).slice(0, 3);
+
+    main.innerHTML = `<div class="pc">
+      <div class="pc-title"><div><div class="nc-eyebrow">Account & security</div><h1 class="mt-4">${user.name}</h1></div>
+        <div class="row gap-8 wrap pc-prev"><span class="t-small n2">Preview KYC</span><span class="pc-states">${Object.keys(PF.KYC).map(s => `<button class="${s === kyc ? 'active' : ''}" data-kyc="${s}">${PF.KYC[s].label}</button>`).join('')}</span></div></div>
+
+      <div class="pc-top">
+        <section class="nc-card nc-ink pc-score">
+          <div class="row between"><span class="t-small muted">Security level</span><span class="nc-pill" style="background:var(--ink-raised);color:var(--on-ink-muted)">${score} of ${checks.length} done</span></div>
+          <div class="pc-level mt-8">${level}</div>
+          <div class="pc-meter mt-16">${checks.map((c, i) => `<i class="${i < score ? 'on' : ''}"></i>`).join('')}</div>
+          <p class="t-small muted mt-12">${score >= 6 ? 'Everything is set up. Nice.' : 'Finish the items below to protect your account and unlock every product.'}</p>
+          <div class="pc-checks mt-20">${checks.map(([k, t, s, st]) => `<button class="pc-check ${st}" data-edit="${k}"><span class="st">${icon(stIcon(st), 14)}</span><span class="col grow"><b class="t-label-sm">${t}</b><span class="t-caption muted">${esc(s)}</span></span>${st === 'ok' ? '' : icon('chevronRight', 14)}</button>`).join('')}</div>
+        </section>
+
+        <section class="nc-card pc-id">
+          <div class="row gap-12" style="padding-bottom:16px"><span class="nc-avatar lg">${user.initials}</span><div class="col grow"><b class="t-h4">${user.name}</b><span class="row gap-8">${K.pill}<span class="t-caption n2">since ${user.joined}</span></span></div><button class="nc-btn ghost sm" data-edit="name">Edit</button></div>
+          ${[['Full name', esc(user.name), 'name'], ['Email', esc(user.email), 'email'], ['Phone', esc(user.phone), 'phone'], ['Country', esc(user.country), 'country'], ['Login', 'Google via Privy', 'login'], ['KYC level', kyc === 'verified' ? user.kycLevel : K.label, 'kyc']].map(([k, val, key]) => `<div class="pc-kv"><span class="k">${k}</span><span class="v">${val}</span><button data-edit="${key}" aria-label="Edit ${k}">${icon('chevronRight', 16)}</button></div>`).join('')}
+        </section>
+      </div>
+
+      ${todo.length ? `<section><div class="nc-sec-head"><h2>Recommended next</h2></div><div class="pc-todo">${todo.map(([k, ic, t, s, tone]) => `<button class="pc-cta ${tone === 'lime' ? 'nc-lime' : 'nc-card'}" style="${tone === 'soft' ? 'background:var(--accent2-solid);border-color:transparent' : ''}" data-edit="${k}"><span class="ic">${icon(ic, 20)}</span><span class="col gap-4"><b class="t-h5">${t}</b><span class="t-small" style="opacity:.75">${s}</span></span><span class="t-label-sm row gap-4">${tone ? 'Start' : 'View status'} ${icon('chevronRight', 14)}</span></button>`).join('')}</div></section>` : ''}
+
+      <div class="pc-grid">
+        <div class="col gap-20">
+          <section class="nc-card pc-card">
+            <div class="row between"><h2>Wallet</h2><span class="nc-pill ok">${icon('shield', 12)}Backed up</span></div>
+            <div class="pc-wallet mt-16"><div class="pf-qr">${PF.qr()}</div><div class="col gap-8" style="min-width:0"><span class="nc-label">${esc(user.walletType)} · Arbitrum, Base, Ethereum</span><b class="num" style="font-size:20px">${user.walletShort}</b><div class="row gap-8 wrap"><button class="nc-btn ink sm" data-copy="${user.wallet}">${icon('copy', 14)}Copy</button><button class="nc-btn ghost sm" data-edit="wallet">${icon('qr', 14)}Show QR</button></div></div></div>
+            <div class="mt-16">${user.linked.map(l => `<div class="pc-dev"><span class="ic">${icon('wallet', 18)}</span><span class="col grow"><b class="t-label">${l.name} <span class="nc-pill">Linked</span></b><span class="t-caption n2">${l.addr} · ${l.chain}</span></span><button class="nc-btn ghost sm" data-edit="linked">Manage</button></div>`).join('')}
+              <div class="pc-dev"><span class="ic">${icon('lock', 18)}</span><span class="col grow"><b class="t-label">Private key</b><span class="t-caption n2">Split between this device and Privy</span></span><button class="nc-btn ghost sm" data-edit="wtype">Export</button></div></div>
+          </section>
+          <section class="nc-card pc-card">
+            <h2>Trading permissions</h2>
+            <div class="pc-dev mt-8"><span class="ic">${icon('trade', 18)}</span><span class="col grow"><b class="t-label">Hyperliquid trading key</b><span class="t-caption n2">Active on this device · trade only, can't withdraw</span></span><button class="nc-btn ghost sm" data-edit="agent">Rotate / revoke</button></div>
+            <div class="pc-dev"><span class="ic">${icon('info', 18)}</span><span class="col grow"><b class="t-label">Builder fee approval</b><span class="t-caption n2">Max 0.05% · charged 0.025%</span></span><button class="nc-btn ghost sm" data-edit="builder">Manage</button></div>
+            <div class="pc-dev"><span class="ic">${icon('book', 18)}</span><span class="col grow"><b class="t-label">Disclosures</b><span class="t-caption n2">Novra terms, Ondo equity, perps risk</span></span><button class="nc-btn ghost sm" data-edit="disclosures">View</button></div>
+          </section>
+          <section class="nc-card nc-ink pc-card">
+            <div class="row between"><h2>Refer & earn</h2><span class="nc-pill lime">25% back</span></div>
+            <div class="row gap-12 mt-16 wrap"><span class="num" style="font-size:26px;color:var(--accent1);letter-spacing:.06em">ALEXM-25</span><span class="grow"></span><button class="nc-btn lime sm" data-copy="ALEXM-25">${icon('copy', 14)}Copy</button></div>
+            <p class="t-small muted mt-8">4 friends joined · $86.40 earned</p>
+          </section>
+        </div>
+        <div class="col gap-20">
+          <section class="nc-card pc-card">
+            <div class="row between"><h2>Active devices</h2><button class="nc-link" data-edit="sessions">Manage ${icon('chevronRight', 14)}</button></div>
+            <div class="mt-8">${user.sessions.map(s => `<div class="pc-dev"><span class="ic">${icon(s.device.startsWith('iPhone') ? 'phone' : 'monitor', 18)}</span><span class="col grow"><b class="t-label">${s.device}</b><span class="t-caption n2">${s.where} · ${s.when}</span></span>${s.current ? '<span class="nc-pill ok">This device</span>' : '<button class="nc-btn ghost sm" data-edit="sessions">Log out</button>'}</div>`).join('')}</div>
+          </section>
+          <section class="nc-card pc-card">
+            <div class="row between"><h2>Notifications</h2><button class="nc-link" data-edit="thresholds">Alerts ${icon('chevronRight', 14)}</button></div>
+            <div class="mt-4">${PF.opt('Email', esc(user.email), true)}${PF.opt('Telegram', 'Not connected', false)}${PF.opt('Browser notifications', 'Allowed on this browser', true)}</div>
+            <div class="nc-kv mt-4"><span>Liquidation warning</span><span>Within 5% of liq. price</span></div>
+          </section>
+          <section class="nc-card pc-card">
+            <h2>Security activity</h2>
+            <div class="pc-log mt-12">${[['Logged in', 'MacBook Pro · London', 'Today, 08:41', true], ['Withdrawal approved with 2FA', '$500 to 0x91cE…44Ab', 'Dec 10, 19:22'], ['New device', 'iPhone 16 · Safari', 'Dec 2, 07:15'], ['Hyperliquid key approved', 'MacBook Pro', 'Apr 6, 2026'], ['Two-factor turned on', 'Authenticator app', 'Apr 4, 2026']].map(([t, s, w, hi]) => `<div class="${hi ? 'hi' : ''}"><div class="row between gap-8"><b class="t-label-sm">${t}</b><span class="t-caption n3">${w}</span></div><span class="t-caption n2">${s}</span></div>`).join('')}</div>
+          </section>
+          <section class="nc-card pc-card row gap-12">
+            <span class="col grow"><b class="t-label">Log out</b><span class="t-caption n2">Your wallet and funds stay safe.</span></span><button class="nc-btn ink sm" data-edit="logout">${icon('logout', 14)}Log out</button>
+          </section>
+        </div>
+      </div>
+    </div>`;
+  }
+  function show() { render(); const a = main.querySelector('.pc-states .active'); if (a) a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 40; }
+  show();
+  PF.install({ onKyc: show });
+})();
+</script>
+</body>
+</html>

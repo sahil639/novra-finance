@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile B · Settings tabs · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .pb-who { display: flex; align-items: center; gap: 14px; padding: 4px 0 24px; }
+  .pb { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .pb-nav { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 2px; }
+  .pb-nav button { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 10px; color: var(--neutral2); font-weight: var(--weight-medium); text-align: left; }
+  .pb-nav button:hover { background: var(--surface2-hovered); color: var(--neutral1); }
+  .pb-nav button.active { background: var(--surface1); color: var(--neutral1); box-shadow: var(--shadow-short); }
+  .pb-nav button.active::before { content: ""; width: 3px; height: 18px; border-radius: 3px; background: var(--accent1); margin-left: -6px; margin-right: -4px; }
+  .pb-nav .sep { height: 1px; background: var(--surface3); margin: 8px 4px; }
+  .pb-panel { display: flex; flex-direction: column; gap: 20px; max-width: 820px; min-width: 0; }
+  .pb-sec { padding: 0; overflow: hidden; }
+  .pb-sec-h { padding: 20px 24px 4px; }
+  .pb-sec-h h3 { font-family: var(--font-display); font-size: 18px; line-height: 24px; letter-spacing: -0.015em; font-weight: var(--weight-medium); }
+  .pb-line { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 24px; }
+  .pb-line + .pb-line { border-top: 1px solid var(--surface3); }
+  .pb-line .k { color: var(--neutral2); font-size: var(--text-small-size); }
+  .pb-line .v { font-weight: var(--weight-medium); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pb-line .v small { display: block; font-weight: 400; color: var(--neutral2); font-size: 12px; }
+  .pb-matrix { width: 100%; border-collapse: collapse; }
+  .pb-matrix th { font-size: 12px; color: var(--neutral2); font-weight: var(--weight-medium); text-align: center; padding: 12px 8px; border-bottom: 1px solid var(--surface3); }
+  .pb-matrix th:first-child { text-align: left; padding-left: 24px; }
+  .pb-matrix td { padding: 12px 8px; border-bottom: 1px solid var(--surface3); text-align: center; }
+  .pb-matrix td:first-child { text-align: left; padding-left: 24px; }
+  .pb-matrix tr:last-child td { border-bottom: 0; }
+  .pb-check { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--surface3-hovered); display: inline-grid; place-items: center; }
+  .pb-check[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--accent1); }
+  .pb-level { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 24px; }
+  .pb-level + .pb-level { border-top: 1px solid var(--surface3); }
+  .pb-level .n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: var(--weight-medium); background: var(--surface2); }
+  .pb-level.done .n { background: var(--success-secondary); color: var(--success); }
+  .pb-level.cur .n { background: var(--accent1); }
+  .pb-walletbox { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 24px; }
+  .pb-walletbox .pf-qr { width: 140px; height: 140px; margin: 0; }
+  .pb-addr { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; word-break: break-all; padding: 12px 14px; border-radius: 12px; background: var(--surface2); }
+  .pb-state { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pb-danger { border-color: var(--critical-secondary); }
+  @media (max-width: 767px) { .pb-kyc { flex-wrap: wrap; } .pb-kyc > .col { flex-basis: calc(100% - 60px); } .pb-kyc > .nc-btn { width: 100%; } }
+  @media (max-width: 1023px) { .pb { grid-template-columns: 180px minmax(0, 1fr); gap: 20px; } .pb-line { grid-template-columns: 140px minmax(0, 1fr) auto; } }
+  @media (max-width: 767px) {
+    .pb-who { padding: 4px 0 12px; }
+    .pb { display: block; }
+    .pb-nav { position: sticky; top: 56px; z-index: 10; flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 0 -16px 16px; padding: 8px 16px; background: color-mix(in srgb, var(--bg-page) 94%, transparent); backdrop-filter: blur(12px); }
+    .pb-nav::-webkit-scrollbar { display: none; }
+    .pb-nav .sep, .pb-nav button.active::before, .pb-nav button svg { display: none; }
+    .pb-nav button { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--surface3); background: var(--surface1); font-size: 13px; white-space: nowrap; }
+    .pb-nav button.active { background: var(--ink); color: var(--on-ink); border-color: var(--ink); box-shadow: none; }
+    .pb-sec-h { padding: 16px 16px 2px; }
+    .pb-line { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 16px; }
+    .pb-line .k { grid-column: 1; }
+    .pb-line .v { grid-column: 1; grid-row: 2; }
+    .pb-line > :last-child { grid-column: 2; grid-row: 1 / span 2; }
+    .pb-matrix th:first-child, .pb-matrix td:first-child { padding-left: 16px; }
+    .pb-level { padding: 14px 16px; grid-template-columns: 32px minmax(0, 1fr); }
+    .pb-level > :last-child { grid-column: 2; justify-self: start; }
+    .pb-walletbox { grid-template-columns: minmax(0, 1fr); padding: 16px; justify-items: center; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script src="/concepts/profile/forms.js"></script>
+<script>
+(function () {
+  const { icon, user, esc } = NC;
+  const v = 'b';
+  const main = NC.shell({ page: 'profile', v, title: 'Settings', shell: 'sidebar', mobileTitle: 'Settings', actions: '' });
+  const TABS = [
+    ['profile', 'Profile', 'account'], ['security', 'Security', 'shield'], ['verification', 'Verification', 'idCard'], ['wallet', 'Wallet', 'wallet'],
+    ['permissions', 'Trading permissions', 'trade'], ['notifications', 'Notifications', 'bell'], ['referrals', 'Referrals', 'gift'],
+  ];
+  let tab = (location.hash || '#profile').slice(1);
+
+  const sec = (title, sub, body, extra) => `<section class="nc-card pb-sec ${extra || ''}"><div class="pb-sec-h"><h3>${title}</h3>${sub ? `<p class="t-small n2 mt-4">${sub}</p>` : ''}</div><div class="mt-8">${body}</div></section>`;
+  const line = (k, val, action, key) => `<div class="pb-line"><span class="k">${k}</span><span class="v">${val}</span>${action ? `<button class="nc-btn ghost sm" data-edit="${key}">${action}</button>` : '<span></span>'}</div>`;
+  const check = on => `<button class="pb-check" role="checkbox" aria-checked="${on}" data-chk>${on ? icon('check', 14) : ''}</button>`;
+
+  const PANELS = {
+    profile: () => sec('Personal information', 'This is how you appear on Novra. Your name must match your ID if you verify.',
+        line('Full name', esc(user.name), 'Edit', 'name') + line('Email', `${esc(user.email)} <span class="nc-pill ok">Verified</span>`, 'Change', 'email') + line('Phone', esc(user.phone), 'Change', 'phone') + line('Country of residence', esc(user.country), 'Change', 'country')) +
+      sec('Preferences', '', line('Display currency', 'USD ($)', 'Change', 'name') + line('Language', 'English', 'Change', 'name') + line('Time zone', 'London (GMT+0)', 'Change', 'name')) +
+      sec('Session', '', line('Log out', '<small>Log out of Novra on this device.</small>', 'Log out', 'logout') + line('Close account', '<small>Withdraw your funds first. Your wallet stays yours.</small>', 'Close', 'help'), 'pb-danger'),
+
+    security: () => sec('Sign-in', 'You log in through Privy. Add a second method so you never lose access.',
+        line('Login method', 'Google<small>' + esc(user.email) + '</small>', 'Manage', 'login') + line('Password', 'Set<small>Changed 3 months ago</small>', 'Change', 'password') + line('Passkey', '<span class="nc-pill lime">Recommended</span><small>Face ID, Touch ID or device PIN</small>', 'Set up', 'passkey') + line('Reset & recovery', 'Recovery email set<small>a.morgan.backup@mailbox.com</small>', 'Manage', 'recovery')) +
+      sec('Two-factor authentication', 'Asked when you log in, withdraw, or change security settings.',
+        line('Authenticator app', '<span class="nc-pill ok">On</span><small>Added Apr 4, 2026</small>', 'Manage', '2fa') + line('SMS code', 'Off<small>' + esc(user.phone) + '</small>', 'Turn on', '2fa') + line('Backup codes', '8 of 10 left', 'View', '2fa')) +
+      sec('Active devices', '', user.sessions.map(s => line(s.device, esc(s.where) + `<small>${s.when}</small>`, s.current ? '' : 'Log out', 'sessions')).join('') + `<div style="padding:12px 24px 20px"><button class="nc-btn ghost sm" style="color:var(--critical)" data-edit="sessions">Log out all other devices</button></div>`),
+
+    verification: () => {
+      const kyc = PF.kyc(), K = PF.KYC[kyc];
+      const lv = [['Level 0', 'Email verified', 'Trade, Stocks, Earn and transfers', true], ['Level 1', 'Identity document + selfie', 'Invest deals that need KYC, higher limits', kyc === 'verified'], ['Level 2', 'Proof of address', 'Pre-IPO deals and the highest limits', kyc === 'verified']];
+      return `<div class="row between wrap gap-8"><span class="t-small n2">Preview state</span><span class="pb-state">${Object.keys(PF.KYC).map(s => `<button class="nc-pill ${s === kyc ? 'ink' : ''}" data-kyc="${s}">${PF.KYC[s].label}</button>`).join('')}</span></div>` +
+        `<section class="nc-card ${kyc === 'rejected' ? '' : kyc === 'verified' ? '' : 'nc-ink'}" style="padding:24px">
+          <div class="row gap-16 pb-kyc"><span class="nc-coin lg" style="background:${kyc === 'verified' ? 'var(--success-secondary)' : kyc === 'rejected' ? 'var(--critical-secondary)' : 'var(--accent1)'};color:${kyc === 'verified' ? 'var(--success)' : kyc === 'rejected' ? 'var(--critical)' : 'var(--on-accent)'}">${icon(kyc === 'verified' ? 'userCheck' : kyc === 'rejected' ? 'alert' : kyc === 'pending' ? 'clock' : 'idCard', 22)}</span>
+          <div class="col grow gap-4"><div class="row gap-8"><b class="t-h5">Identity verification</b>${K.pill}</div><span class="t-small ${kyc === 'none' || kyc === 'pending' ? 'muted' : 'n2'}">${esc(K.val)}</span></div>
+          <button class="nc-btn ${kyc === 'verified' || kyc === 'pending' ? 'ghost' : 'lime'}" data-edit="kyc">${K.cta}</button></div>
+          ${kyc === 'none' ? '<p class="t-caption muted mt-12">KYC is optional. You can keep using Trade, Stocks and Earn without it.</p>' : ''}
+        </section>` +
+        sec('Verification levels', 'What each level unlocks.', lv.map(([n, t, s, done], i) => `<div class="pb-level ${done ? 'done' : ''} ${!done && (i === 1 || (i === 2 && lv[1][3])) ? 'cur' : ''}"><span class="n">${done ? icon('check', 16) : i}</span><span class="col"><b class="t-label">${n} · ${t}</b><span class="t-small n2">${s}</span></span>${done ? '<span class="nc-pill ok">Done</span>' : `<span class="nc-pill">Not done</span>`}</div>`).join('')) +
+        sec('Verification details', '', line('Provider', 'Sumsub · embedded in Novra', '', '') + line('Document', kyc === 'verified' ? 'Passport · ••••4821' : '—', '', '') + line('Verified on', kyc === 'verified' ? user.kycDate : '—', '', ''));
+    },
+
+    wallet: () => sec('Your Novra wallet', 'Created and secured by Privy. Novra never holds your keys.',
+        `<div class="pb-walletbox"><div class="pf-qr">${PF.qr()}</div><div class="col gap-12" style="min-width:0;width:100%"><span class="nc-label">Deposit address · Arbitrum, Base, Ethereum</span><div class="pb-addr">${user.wallet}</div><div class="row gap-8 wrap"><button class="nc-btn ink sm" data-copy="${user.wallet}">${icon('copy', 14)}Copy address</button><a class="nc-btn ghost sm" href="#">View on explorer ${icon('arrowUpRight', 14)}</a></div></div></div>` +
+        line('Wallet type', esc(user.walletType), 'Details', 'wtype') + line('Backup', '<span class="nc-pill ok">Backed up</span><small>iCloud Keychain + recovery password</small>', 'Manage', 'backup') + line('Private key', '<small>Only export if you are moving to another wallet.</small>', 'Export', 'wtype')) +
+      sec('Linked wallets', 'External wallets you can deposit from and withdraw to.', user.linked.map(l => line(esc(l.name), esc(l.addr) + `<small>${l.chain}</small>`, 'Unlink', 'linked')).join('') + `<div style="padding:12px 24px 20px"><button class="nc-btn lime sm" data-edit="linked">${icon('plus', 14)}Link a wallet</button></div>`),
+
+    permissions: () => sec('Hyperliquid trading key', 'A trading-only key on this device. It places and cancels orders without a wallet prompt and can never withdraw.',
+        line('Status', '<span class="nc-pill ok">Active</span><small>Approved Apr 6, 2026 · MacBook Pro</small>', 'Rotate', 'agent') + line('Revoke key', '<small>You will be asked to approve a new key before your next order.</small>', 'Revoke', 'agent')) +
+      sec('Builder fee approval', 'The maximum fee Novra can add to Hyperliquid orders. Every order shows the real fee before you confirm.', line('Approved maximum', '0.05%<small>Charged now: 0.025%</small>', 'Revoke', 'builder')) +
+      sec('Venue logins & disclosures', '', line('Ondo', '<span class="nc-pill ok">Connected</span><small>Equity disclosure accepted Apr 2, 2026</small>', 'View', 'disclosures') + line('Novra terms', 'Accepted Mar 12, 2026', 'View', 'disclosures') + line('Perpetuals risk notice', 'Accepted Apr 6, 2026', 'View', 'disclosures')),
+
+    notifications: () => {
+      const ev = [['Order filled', true, true, true], ['Liquidation risk (< 5% to liq.)', true, true, true], ['Liquidated', true, true, true], ['Invest request approved / rejected', true, false, true], ['Vault maturity (7d, 1d, matured)', true, true, false], ['Bridge completed / failed', false, false, true], ['Market opens for followed stocks', false, false, false], ['Product news & campaigns', false, false, false]];
+      return sec('Channels', 'Critical alerts always go by email or Telegram, not only the browser.',
+          line('Email', esc(user.email), 'Change', 'email') + line('Telegram', '@alexm_trades <span class="nc-pill ok">Connected</span>', 'Disconnect', 'notif') + line('Browser notifications', 'Allowed on this browser<small>On iPhone, add Novra to your home screen first</small>', 'Test', 'notif')) +
+        sec('What to send where', '', `<div style="overflow-x:auto"><table class="pb-matrix"><thead><tr><th>Event</th><th>Email</th><th>Telegram</th><th>Browser</th></tr></thead><tbody>${ev.map(([t, a, b, c]) => `<tr><td class="t-small">${t}</td><td>${check(a)}</td><td>${check(b)}</td><td>${check(c)}</td></tr>`).join('')}</tbody></table></div>`) +
+        sec('Thresholds', '', line('Liquidation warning', 'When within <b>5%</b> of liquidation price', 'Change', 'thresholds') + line('Large deposit or withdrawal', 'Over <b>$5,000</b>', 'Change', 'thresholds'));
+    },
+
+    referrals: () => `<section class="nc-card nc-ink" style="padding:28px"><div class="nc-eyebrow" style="color:var(--accent1)">Refer friends</div><div class="display mt-8" style="font-size:28px;line-height:32px;letter-spacing:-0.025em;font-weight:535">Give 25% off fees, get 25% back</div>
+        <div class="row gap-8 mt-20 wrap"><span class="nc-input" style="width:auto;display:inline-flex;align-items:center;background:var(--ink-raised);border-color:var(--ink-line);color:var(--on-ink);font-family:var(--font-display);letter-spacing:.06em">ALEXM-25</span><button class="nc-btn lime" data-copy="ALEXM-25">${icon('copy', 16)}Copy code</button><button class="nc-btn" style="background:var(--ink-raised);color:#fff" data-copy="https://novra.app/r/ALEXM-25">Copy link</button></div></section>
+      <div class="nc-grid nc-g3">${[['Friends joined', '4'], ['Traded', '3'], ['Earned', '$86.40']].map(([k, n]) => `<div class="nc-card pad"><div class="t-small n2">${k}</div><div class="num mt-4" style="font-size:28px;line-height:32px">${n}</div></div>`).join('')}</div>` +
+      sec('Your referrals', '', [['jamie.l', 'Dec 2', '$41.20'], ['priya.s', 'Nov 18', '$28.60'], ['tom.w', 'Oct 30', '$16.60'], ['nina.k', 'Oct 4', '$0.00']].map(([n, d, e]) => line(n, 'Joined ' + d, '', '').replace('<span></span>', `<b class="num">${e}</b>`)).join('')),
+  };
+
+  function render() {
+    if (!PANELS[tab]) tab = 'profile';
+    main.innerHTML = `<div class="pb-who"><span class="nc-avatar lg">${user.initials}</span><div class="col grow"><b class="t-h4">${user.name}</b><span class="t-small n2">${esc(user.email)} · ${user.walletShort}</span></div><span class="hide-m">${PF.KYC[PF.kyc()].pill}</span></div>
+      <div class="pb"><nav class="pb-nav" aria-label="Settings">${TABS.map(([id, l, ic], i) => `${i === 4 ? '<span class="sep"></span>' : ''}<button class="${id === tab ? 'active' : ''}" data-tab="${id}">${icon(ic, 18)}${l}</button>`).join('')}</nav>
+      <div class="pb-panel">${PANELS[tab]()}</div></div>`;
+    const a = main.querySelector('.pb-nav .active');
+    if (a && innerWidth < 768) a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 16;
+  }
+  render();
+  PF.install({ onKyc: render });
+  addEventListener('hashchange', () => { tab = location.hash.slice(1); render(); });
+  main.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) { tab = t.dataset.tab; history.replaceState(null, '', '#' + tab); render(); }
+    const c = e.target.closest('[data-chk]');
+    if (c) { const on = c.getAttribute('aria-checked') !== 'true'; c.setAttribute('aria-checked', on); c.innerHTML = on ? icon('check', 14) : ''; }
+  });
+})();
+</script>
+</body>
+</html>

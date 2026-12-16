@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio B · Account terminal · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .pb { display: flex; flex-direction: column; gap: 16px; }
+  .pb-stats { display: grid; grid-template-columns: 1.4fr repeat(5, minmax(0, 1fr)); border-radius: 18px; overflow: hidden; }
+  .pb-stat { padding: 16px 18px; border-left: 1px solid var(--surface3); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .pb-stat:first-child { border-left: 0; background: var(--ink); color: var(--on-ink); }
+  .pb-stat .k { font-size: 12px; color: var(--neutral2); display: flex; align-items: center; gap: 4px; }
+  .pb-stat:first-child .k { color: var(--on-ink-muted); }
+  .pb-stat .v { font-family: var(--font-display); font-size: 20px; line-height: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pb-stat:first-child .v { font-size: 28px; line-height: 32px; }
+  .pb-stat .s { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .pb-top { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; }
+  .pb-chart { padding: 18px 18px 8px; }
+  .pb-chart .ch { height: 220px; margin-top: 12px; }
+  .pb-meter { height: 6px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+  .pb-meter i { display: block; height: 100%; background: var(--ink); border-radius: 99px; }
+  .pb-al { display: flex; gap: 18px; align-items: center; }
+  .pb-al .nc-legend { flex: 1; gap: 7px; }
+  .pb-al .nc-legend span.n { color: var(--neutral3); font-variant-numeric: tabular-nums; margin-left: 6px; }
+  .pb-panel { overflow: hidden; }
+  .pb-tabs { display: flex; align-items: center; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--surface3); overflow-x: auto; scrollbar-width: none; }
+  .pb-tabs button { height: 40px; padding: 0 12px; font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .pb-tabs button i { font-style: normal; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--surface2); font-size: 11px; display: inline-grid; place-items: center; }
+  .pb-tabs button.active { color: var(--neutral1); border-bottom-color: var(--neutral1); }
+  .pb-tabs button.active i { background: var(--accent1); }
+  .pb-tools { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--surface3); flex-wrap: wrap; }
+  .pb-tools select, .pb-tools input { height: 32px; border-radius: 10px; border: 1px solid var(--surface3); background: var(--surface2); padding: 0 10px; font: inherit; font-size: 13px; color: var(--neutral1); }
+  .pb-tools input { width: 200px; }
+  .pb-wrap { overflow-x: auto; }
+  .pb-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .pb-t th { text-align: left; font-size: 11px; font-weight: var(--weight-medium); color: var(--neutral3); padding: 9px 12px; border-bottom: 1px solid var(--surface3); white-space: nowrap; letter-spacing: 0.02em; background: var(--surface1); }
+  .pb-t td { padding: 10px 12px; border-bottom: 1px solid var(--surface3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pb-t tr:last-child td { border-bottom: 0; }
+  .pb-t tbody tr:hover { background: var(--surface1-hovered); }
+  .pb-t .r { text-align: right; }
+  .pb-asset { display: flex; align-items: center; gap: 10px; }
+  .pb-asset .nc-coin { width: 26px; height: 26px; font-size: 10px; }
+  .pb-side { font-size: 11px; font-weight: var(--weight-medium); padding: 1px 6px; border-radius: 6px; }
+  .pb-side.l { background: var(--success-secondary); color: var(--success); }
+  .pb-side.s { background: var(--critical-secondary); color: var(--critical); }
+  .pb-act { height: 26px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--surface3); font-size: 12px; font-weight: var(--weight-medium); }
+  .pb-act:hover { background: var(--surface2); }
+  .pb-act.danger { color: var(--critical); }
+  .pb-foot { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 12px; color: var(--neutral3); border-top: 1px solid var(--surface3); }
+  @media (max-width: 1180px) { .pb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pb-stat:nth-child(4) { border-left: 0; } .pb-stat:nth-child(n+4) { border-top: 1px solid var(--surface3); } .pb-top { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 767px) {
+    .pb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pb-stat:first-child { grid-column: 1 / -1; }
+    .pb-stat { border-left: 0 !important; border-top: 1px solid var(--surface3); }
+    .pb-stat:nth-child(odd):not(:first-child) { border-left: 1px solid var(--surface3) !important; }
+    .pb-stat:nth-child(2) { border-top: 0; }
+    .pb-stat:nth-child(3) { border-top: 0; }
+    .pb-stat .v { font-size: 17px; line-height: 22px; }
+    .pb-chart .ch { height: 160px; }
+    .pb-al { flex-direction: column; align-items: stretch; }
+    .pb-al > div:first-child { align-self: center; }
+    .pb-tools input { width: 100%; order: -1; }
+    .pb-tools select { flex: 1; }
+    /* Dense table → stacked card rows */
+    .pb-t thead { display: none; }
+    .pb-t, .pb-t tbody { display: block; }
+    .pb-t tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 14px 14px; border-bottom: 1px solid var(--surface3); }
+    .pb-t td { display: flex; flex-direction: column; gap: 1px; padding: 0; border: 0; white-space: normal; text-align: left !important; }
+    .pb-t td::before { content: attr(data-l); font-size: 11px; color: var(--neutral3); }
+    .pb-t td:first-child { grid-column: 1 / -1; margin-bottom: 4px; }
+    .pb-t td:first-child::before { display: none; }
+    .pb-t td.act { grid-column: 1 / -1; flex-direction: row; gap: 8px; margin-top: 6px; }
+    .pb-t td.act::before { display: none; }
+    .pb-t td.act .pb-act { flex: 1; height: 34px; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const { icon, products, balance, pnlSeries, activity, coin, mark, money, pct, cls, area, donut, esc, toast, fmt } = NC;
+  const v = 'b';
+  const main = NC.shell({ page: 'portfolio', v, title: 'Portfolio', shell: 'sidebar', wide: true, mobileTitle: 'Portfolio',
+    actions: `<button class="nc-btn ghost sm hide-m" data-transfer>${icon('send', 16)}Transfer</button><button class="nc-btn lime sm" data-deposit>${icon('plus', 16)}Deposit</button>` });
+
+  /* Data: values per product add up to NC.products totals */
+  const POS = [
+    { c: 'btc', a: 'BTC', name: 'Bitcoin', type: 'Spot', product: 'Trade', venue: 'Hyperliquid', size: '0.0912', entry: 90697.0, markP: 97412.5, value: 8884.02, pnl: 612.40, cls: 'Crypto' },
+    { c: 'eth', a: 'ETH', name: 'Ethereum', type: 'Spot', product: 'Trade', venue: 'Hyperliquid', size: '1.42', entry: 3690.5, markP: 3628.4, value: 5152.33, pnl: -88.20, cls: 'Crypto' },
+    { c: 'sol', a: 'SOL-PERP', side: 's', lev: '3x', type: 'Perp', product: 'Trade', venue: 'Hyperliquid', size: '20', entry: 219.40, markP: 212.37, value: 450.00, pnl: 140.60, liq: 281.20, cls: 'Crypto' },
+    { c: 'gold', a: 'XAU-PERP', side: 'l', lev: '5x', type: 'Perp', product: 'Trade', venue: 'Trade.xyz', size: '0.4', entry: 2466.5, markP: 2641.3, value: 334.05, pnl: 69.92, liq: 2140.80, cls: 'Commodities' },
+    { c: 'nvidia', a: 'NVDAon', name: 'NVIDIA', type: 'Spot', product: 'Stocks', venue: 'Ondo', size: '24', entry: 125.43, markP: 142.18, value: 3412.32, pnl: 402.10, cls: 'Stocks & ETFs' },
+    { c: 'apple', a: 'AAPLon', name: 'Apple', type: 'Spot', product: 'Stocks', venue: 'Ondo', size: '14', entry: 236.20, markP: 243.01, value: 3402.14, pnl: 95.30, cls: 'Stocks & ETFs' },
+    { c: 'tesla', a: 'TSLAon', name: 'Tesla', type: 'Spot', product: 'Stocks', venue: 'Ondo', size: '6', entry: 367.39, markP: 357.09, value: 2142.54, pnl: -61.80, cls: 'Stocks & ETFs' },
+    { c: 'spx', a: 'SPYon', name: 'S&P 500 ETF', type: 'Spot', product: 'Stocks', venue: 'Ondo', size: '1.1336', entry: 592.24, markP: 603.18, value: 683.75, pnl: 12.40, cls: 'Stocks & ETFs' },
+  ];
+  const INV = [
+    { m: 'TM', name: 'Total US Market Index Fund', cat: 'Index funds', venue: 'Atlas', invested: 5000, value: 5412.30, pnl: 412.30, next: 'Quarterly · Jan 2', status: 'Active', cls: 'Funds' },
+    { m: 'HT', name: 'Harbor 6-Month Treasury Note', cat: 'Fixed income', venue: 'Midas', invested: 3000, value: 3000, pnl: 0, next: 'At maturity', status: 'Pending', cls: 'Fixed income' },
+    { m: 'CM', name: 'Cedar Municipal Bond Ladder', cat: 'Fixed income', venue: 'Northfield', invested: 2800, value: 2867.82, pnl: 67.82, next: 'Semi-annual · Feb 15', status: 'Active', cls: 'Fixed income' },
+  ];
+  const VAU = [
+    { c: 'usdc', name: 'Stable USDC Vault', apy: 7.0, venue: 'Novra × Midas', dep: 4000, value: 4062.18, pnl: 62.18, mat: 'Mar 16, 2027 · 61d', atMat: 4069.04 },
+    { c: 'usdc', name: 'Delta-Neutral Yield', apy: 9.1, venue: 'Novra Strategies', dep: 1958.47, value: 1992.99, pnl: 34.52, mat: 'Open · 3-day withdraw', atMat: null },
+  ];
+  const ORD = [
+    { c: 'eth', a: 'ETH', side: 'l', type: 'Limit buy', venue: 'Hyperliquid', size: '0.50', price: 3450.00, filled: '0%', placed: 'Today, 07:58' },
+    { c: 'nvidia', a: 'NVDAon', side: 's', type: 'Limit sell', venue: 'Ondo', size: '5', price: 150.00, filled: '0%', placed: 'Dec 14, 16:20' },
+  ];
+  const PEND = [
+    { ic: 'invest', what: 'Invest request', detail: 'Harbor 6-Month Treasury Note', amt: 3000, status: 'Awaiting issuer', eta: 'Dec 17' },
+    { ic: 'globe', what: 'Bridge', detail: 'USDC Base → Arbitrum · LI.FI', amt: 1200, status: '2 of 3 confirmations', eta: '~2 min' },
+    { ic: 'clock', what: 'Vault maturity', detail: 'Stable USDC Vault', amt: 4069.04, status: 'Matures, then redeem', eta: 'Mar 16, 2027' },
+  ];
+  const CLASSES = [['Crypto', 'var(--ink)'], ['Stocks & ETFs', '#7a9a00'], ['Fixed income', '#b9d82a'], ['Funds', '#5a7300'], ['Stable yield', 'var(--accent1)'], ['Commodities', '#e0c35a'], ['Cash', '#c9c9c1']].map(([name, color]) => {
+    const value = name === 'Cash' ? products[4].value : name === 'Stable yield' ? products[3].value : POS.filter(p => p.cls === name).reduce((a, p) => a + p.value, 0) + INV.filter(p => p.cls === name).reduce((a, p) => a + p.value, 0);
+    return { name, color, value, pct: value / balance.total * 100 };
+  }).sort((a, b) => b.value - a.value);
+
+  const upnl = POS.reduce((a, p) => a + p.pnl, 0);
+  const margin = 450 - 140.60 + 334.05 - 69.92; // perp margin posted
+  const stats = [
+    ['Total equity', money(balance.total), `<span style="color:var(--tick-up)">▲ ${money(balance.d24)} · ${pct(balance.d24pct)} 24h</span>`],
+    ['Available to deploy', money(balance.available), '<span class="n2">USDC · 1,200 bridging</span>'],
+    ['Unrealised PnL', `<span class="${cls(upnl)}">${money(upnl, { sign: true })}</span>`, '<span class="n2">Trade + Stocks</span>'],
+    ['Realised PnL · 30d', `<span class="up">${money(1284.55, { sign: true })}</span>`, '<span class="n2">Incl. yield $96.70</span>'],
+    ['All-time PnL', `<span class="up">${money(balance.pnl, { sign: true })}</span>`, `<span class="up">${pct(balance.pnlPct)}</span>`],
+    ['Margin used', money(margin), `<div class="pb-meter mt-4"><i style="width:${(margin / products[0].value * 100).toFixed(0)}%"></i></div><span class="n2">${(margin / products[0].value * 100).toFixed(1)}% of Trade equity</span>`],
+  ];
+
+  const assetCell = (o, sub) => `<span class="pb-asset">${o.c ? coin(o.c) : mark(o.m, 'ink')}<span class="col"><b>${esc(o.a || o.name)}</b><span class="t-caption n2">${sub}</span></span></span>`;
+  const pnlCell = (p, base) => `<span class="${cls(p)}">${p ? money(p, { sign: true }) : '$0.00'}${base ? ` <span class="t-caption">(${pct(p / base * 100)})</span>` : ''}</span>`;
+  const TABS = {
+    positions: { label: 'Positions', count: POS.length,
+      cols: ['Asset', 'Product', 'Venue', 'Size', 'Entry', 'Mark', 'Value', 'PnL', 'Liq. price', ''],
+      rows: POS.map(p => [assetCell(p, p.side ? `<span class="pb-side ${p.side}">${p.side === 'l' ? 'Long' : 'Short'} ${p.lev}</span>` : esc(p.name) + ' · ' + p.type), p.product, p.venue, p.size, fmt.usd(p.entry), fmt.usd(p.markP), money(p.value), pnlCell(p.pnl, p.value - p.pnl), p.liq ? fmt.usd(p.liq) : '—',
+        `<button class="pb-act" data-t="Opens TP/SL for ${esc(p.a)}">TP/SL</button><button class="pb-act danger" data-t="Close ${esc(p.a)}: fee breakdown, then sign">Close</button>`]),
+      right: [3, 4, 5, 6, 7, 8] },
+    orders: { label: 'Open orders', count: ORD.length,
+      cols: ['Asset', 'Type', 'Venue', 'Size', 'Price', 'Filled', 'Placed', ''],
+      rows: ORD.map(o => [assetCell(o, `<span class="pb-side ${o.side}">${o.side === 'l' ? 'Buy' : 'Sell'}</span>`), o.type, o.venue, o.size, fmt.usd(o.price), o.filled, o.placed, `<button class="pb-act" data-t="Edit order">Edit</button><button class="pb-act danger" data-t="Order cancelled">Cancel</button>`]),
+      right: [3, 4, 5] },
+    invest: { label: 'Investments', count: INV.length,
+      cols: ['Deal', 'Category', 'Issuer', 'Invested', 'Value', 'PnL', 'Next payout', 'Status', ''],
+      rows: INV.map(i => [assetCell(i, esc(i.cat)), i.cat, i.venue, money(i.invested), money(i.value), pnlCell(i.pnl, i.invested), i.next, i.status === 'Pending' ? '<span class="nc-pill warn">Pending</span>' : '<span class="nc-pill ok">Active</span>', `<button class="pb-act" data-t="Opens the deal view">Manage</button>`]),
+      right: [3, 4, 5] },
+    vaults: { label: 'Vaults', count: VAU.length,
+      cols: ['Vault', 'APY', 'Curator', 'Deposited', 'Value', 'Earned', 'Maturity', 'At maturity', ''],
+      rows: VAU.map(x => [assetCell(x, x.apy.toFixed(2) + '% APY'), x.apy.toFixed(2) + '%', x.venue, money(x.dep), money(x.value), pnlCell(x.pnl), x.mat, x.atMat ? money(x.atMat) : '—', `<button class="pb-act" data-t="Opens redeem">Redeem</button>`]),
+      right: [1, 3, 4, 5, 7] },
+    pending: { label: 'Pending', count: PEND.length,
+      cols: ['Item', 'Detail', 'Amount', 'Status', 'Expected'],
+      rows: PEND.map(p => [`<span class="pb-asset"><span class="nc-coin" style="background:var(--warning-secondary);color:var(--warning)">${icon(p.ic, 14)}</span><b>${p.what}</b></span>`, p.detail, money(p.amt), `<span class="nc-pill warn">${p.status}</span>`, p.eta]),
+      right: [2] },
+    history: { label: 'History', count: activity.length,
+      cols: ['Date', 'Type', 'Detail', 'Product', 'Amount', 'Status'],
+      rows: activity.map(a => [`<b>${esc(a.when)}</b>`, a.title, a.sub, a.product, `<span class="${a.amount > 0 ? 'up' : ''}">${a.amount ? money(a.amount, { sign: true }) : '—'}</span>`, a.status === 'pending' ? '<span class="nc-pill warn">Pending</span>' : a.status === 'failed' ? '<span class="nc-pill bad">Failed</span>' : '<span class="nc-pill ok">Done</span>']),
+      right: [4], product: activity.map(a => a.product) },
+  };
+
+  main.innerHTML = `<div class="pb">
+    <section class="nc-card pb-stats">${stats.map(([k, v2, s]) => `<div class="pb-stat"><span class="k">${k}</span><span class="v">${v2}</span><span class="s">${s}</span></div>`).join('')}</section>
+    <div class="pb-top">
+      <section class="nc-card pb-chart">
+        <div class="row between wrap gap-8"><div class="col"><span class="t-small n2">Equity</span><span class="num" style="font-size:22px" data-eqchg></span></div>
+          <div class="nc-tf" role="tablist" aria-label="Time range">${Object.keys(pnlSeries).map(k => `<button class="${k === '1W' ? 'active' : ''}" data-tf="${k}">${k}</button>`).join('')}</div></div>
+        <div class="ch nc-chart" data-chart></div>
+      </section>
+      <section class="nc-card pad">
+        <div class="nc-sec-head"><h2>Allocation</h2><div class="nc-tf"><button class="active" data-al="prod">Product</button><button data-al="class">Asset class</button></div></div>
+        <div class="pb-al" data-alloc></div>
+      </section>
+    </div>
+    <section class="nc-card pb-panel">
+      <div class="pb-tabs" role="tablist">${Object.keys(TABS).map((k, i) => `<button class="${i ? '' : 'active'}" data-tab="${k}" role="tab">${TABS[k].label}<i>${TABS[k].count}</i></button>`).join('')}</div>
+      <div class="pb-tools">
+        <input placeholder="Filter by asset or deal" aria-label="Filter" data-q>
+        <select aria-label="Product" data-prod><option value="">All products</option><option>Trade</option><option>Stocks</option><option>Invest</option><option>Earn</option><option>Wallet</option></select>
+        <select aria-label="Date range"><option>Last 30 days</option><option>Last 7 days</option><option>This year</option><option>All time</option></select>
+        <span class="grow hide-m"></span>
+        <button class="nc-btn ghost sm" data-csv>${icon('arrowDown', 14)}Export CSV</button>
+      </div>
+      <div class="pb-wrap"><table class="pb-t" data-table></table></div>
+      <div class="pb-foot"><span data-foot></span><span>Data age &lt; 5 s · live from Hyperliquid, Trade.xyz, Ondo, Midas</span></div>
+    </section>
+  </div>`;
+
+  /* Chart */
+  let tf = '1W';
+  function draw() {
+    const d = pnlSeries[tf], ch = d[d.length - 1] - d[0];
+    main.querySelector('[data-chart]').innerHTML = area(d, { color: '#0b0b0a', fill: '#dcff34', fillOpacity: 0.5, height: main.querySelector('[data-chart]').clientHeight, label: 'Equity ' + tf });
+    main.querySelector('[data-eqchg]').innerHTML = `${money(d[d.length - 1])} <span class="t-small ${cls(ch)}">${money(ch, { sign: true })} (${pct(ch / d[0] * 100)}) · ${tf}</span>`;
+  }
+  draw(); addEventListener('resize', draw);
+
+  /* Allocation */
+  function alloc(kind) {
+    const parts = kind === 'prod' ? products : CLASSES;
+    const size = matchMedia('(max-width: 767px)').matches ? 140 : 128;
+    main.querySelector('[data-alloc]').innerHTML = `<div>${donut(parts.map(p => ({ value: p.value, color: p.color })), size, 14, `<div class="col"><span class="t-caption n2">${kind === 'prod' ? '5 products' : parts.length + ' classes'}</span><b class="num" style="font-size:15px">${fmt.compact(balance.total)}</b></div>`)}</div>
+      <div class="nc-legend">${parts.map(p => `<div><i class="nc-sw" style="background:${p.color}"></i>${esc(p.name)}<b>${money(p.value)}<span class="n">${p.pct.toFixed(1)}%</span></b></div>`).join('')}</div>`;
+  }
+  alloc('prod');
+
+  /* Table */
+  let tab = 'positions';
+  function table() {
+    const T = TABS[tab], q = (main.querySelector('[data-q]').value || '').toLowerCase(), prod = main.querySelector('[data-prod]').value;
+    const rows = T.rows.map((r, i) => ({ r, i })).filter(({ r, i }) => {
+      const text = r.join(' ').replace(/<[^>]+>/g, ' ').toLowerCase();
+      const pOk = !prod || (T.product ? T.product[i] === prod : text.indexOf(prod.toLowerCase()) > -1 || (prod === 'Invest' && tab === 'invest') || (prod === 'Earn' && tab === 'vaults'));
+      return (!q || text.indexOf(q) > -1) && pOk;
+    });
+    main.querySelector('[data-table]').innerHTML = `<thead><tr>${T.cols.map((c, i) => `<th class="${T.right.indexOf(i) > -1 ? 'r' : ''}">${c}</th>`).join('')}</tr></thead>
+      <tbody>${rows.length ? rows.map(({ r }) => `<tr>${r.map((c, i) => `<td data-l="${T.cols[i]}" class="${T.right.indexOf(i) > -1 ? 'r' : ''} ${i === r.length - 1 && T.cols[i] === '' ? 'act r' : ''}">${c}</td>`).join('')}</tr>`).join('')
+        : `<tr><td colspan="${T.cols.length}" style="text-align:center;padding:32px" class="n2">Nothing matches these filters</td></tr>`}</tbody>`;
+    main.querySelector('[data-foot]').textContent = `${rows.length} of ${T.rows.length} ${T.label.toLowerCase()}`;
+  }
+  table();
+
+  function csv() {
+    const T = TABS[tab];
+    const strip = s => String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const rows = [T.cols.filter(Boolean)].concat(T.rows.map(r => r.slice(0, T.cols.filter(Boolean).length).map(strip)));
+    const blob = new Blob([rows.map(r => r.map(x => `"${x.replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `novra-${tab}.csv`; a.click();
+    toast(`${T.label} exported as CSV`);
+  }
+
+  main.addEventListener('input', e => { if (e.target.matches('[data-q]')) table(); });
+  main.addEventListener('change', e => { if (e.target.matches('[data-prod]')) table(); });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tf]');
+    if (t) { tf = t.dataset.tf; main.querySelectorAll('[data-tf]').forEach(b => b.classList.toggle('active', b === t)); draw(); }
+    const al = e.target.closest('[data-al]');
+    if (al) { main.querySelectorAll('[data-al]').forEach(b => b.classList.toggle('active', b === al)); alloc(al.dataset.al); }
+    const tb = e.target.closest('[data-tab]');
+    if (tb) { tab = tb.dataset.tab; main.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b === tb)); table(); }
+    if (e.target.closest('[data-csv]')) csv();
+    const act = e.target.closest('[data-t]');
+    if (act) toast(act.dataset.t);
+    if (e.target.closest('[data-transfer]')) toast('Opens transfer between products');
+  });
+})();
+</script>
+</body>
+</html>

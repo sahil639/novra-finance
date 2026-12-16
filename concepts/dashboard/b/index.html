@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard B · Widget board · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .db { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; grid-auto-flow: dense; }
+  .db-w { background: var(--surface1); border: 1px solid var(--surface3); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; transition: box-shadow var(--duration), transform var(--duration); }
+  a.db-w:hover, .db-w.link:hover { box-shadow: var(--shadow-medium); }
+  .db-w .wh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .db-w .wh h2 { font-family: var(--font-display); font-size: 16px; line-height: 22px; font-weight: var(--weight-medium); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .db-w .wh .go { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); color: var(--neutral2); }
+  .w-bal { grid-column: span 5; background: var(--accent1); border-color: var(--accent1); color: var(--on-accent); }
+  .w-bal .nc-big .c { color: rgba(11,11,10,.45); }
+  .w-bal .qa { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: auto; }
+  .w-bal .qa button { height: 44px; border-radius: 999px; background: var(--ink); color: var(--on-ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: var(--weight-medium); }
+  .w-bal .qa button.alt { background: rgba(11,11,10,.08); color: var(--on-accent); }
+  .w-bal .mini { display: flex; gap: 8px; }
+  .w-bal .mini span { flex: 1; background: rgba(11,11,10,.07); border-radius: 14px; padding: 10px 12px; }
+  .w-alloc { grid-column: span 4; }
+  .w-promo { grid-column: span 3; overflow: hidden; }
+  .db-w.w-promo { padding: 0; }
+  .w-promo .nc-banner { height: 100%; border-radius: 0; min-height: 260px; }
+  .w-hold { grid-column: span 4; }
+  .w-act { grid-column: span 5; }
+  .w-prof { grid-column: span 3; }
+  .w-prods { grid-column: span 12; }
+  .db-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .db-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px; border-radius: 999px; background: var(--surface2); font-size: 12px; font-weight: var(--weight-medium); }
+  .db-chip b { color: var(--neutral2); font-weight: var(--weight-medium); }
+  .db-act { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+  .db-act + .db-act { border-top: 1px solid var(--surface3); }
+  .db-act .ai { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--surface2); flex-shrink: 0; overflow: hidden; }
+  .db-act .ai .nc-coin { width: 36px; height: 36px; border-radius: 12px; }
+  .db-ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .db-prod { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px; background: var(--surface2); transition: background var(--duration-fast); }
+  .db-prod:hover { background: var(--surface2-hovered); }
+  .db-prod .ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--surface1); }
+  .db-check { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; }
+  .db-check i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-style: normal; }
+  .db-check i.ok { background: var(--success-secondary); color: var(--success); }
+  .db-check i.todo { background: var(--accent1); color: var(--on-accent); }
+  .db-edit { margin-left: auto; color: var(--neutral3); font-size: 12px; }
+  .db-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--neutral3); }
+  @media (max-width: 1280px) {
+    .w-bal { grid-column: span 7; } .w-alloc { grid-column: span 5; }
+    .w-promo { grid-column: span 4; } .w-hold { grid-column: span 4; } .w-prof { grid-column: span 4; }
+    .w-act { grid-column: span 12; }
+  }
+  @media (max-width: 1023px) {
+    .w-bal, .w-alloc, .w-act { grid-column: span 12; }
+    .w-promo, .w-hold, .w-prof { grid-column: span 6; }
+    .w-promo { grid-column: span 12; }
+  }
+  @media (max-width: 767px) {
+    .db { display: flex; flex-direction: column; gap: 12px; }
+    .db-w { border-radius: 22px; padding: 18px; }
+    .w-promo .nc-banner { min-height: 180px; }
+    .w-bal .qa { position: sticky; }
+    .db-prods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .db-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const { icon, user, products, balance, holdings, activity, ACT_ICON, coin, money, pct, cls, donut, esc, href, toast, sheet, spark, series } = NC;
+  const v = 'b';
+  const main = NC.shell({ page: 'dashboard', v, title: 'Home', shell: 'sidebar' });
+  const prodHref = id => href(id === 'cash' ? 'portfolio' : id === 'trade' || id === 'stocks' ? 'portfolio' : id, v);
+  const go = `<span class="go">${icon('chevronRight', 14)}</span>`;
+
+  // Balance widget (lime) with quick actions
+  const wBal = `<section class="db-w w-bal">
+    <div class="wh"><h2>${icon('wallet', 18)}Total balance</h2><span class="nc-pill" style="background:rgba(11,11,10,.08);color:var(--on-accent)">USD</span></div>
+    <div><div class="nc-big">${money(balance.total, { split: true })}</div>
+      <div class="t-small mt-4" style="font-weight:535">▲ ${money(balance.d24)} (${pct(balance.d24pct)}) today</div></div>
+    <div class="mini">
+      <span><div class="t-caption" style="opacity:.6">Ready to deploy</div><b class="num" style="font-size:17px">${money(balance.available)}</b></span>
+      <span><div class="t-caption" style="opacity:.6">All-time PnL</div><b class="num" style="font-size:17px">${money(balance.pnl, { sign: true })}</b></span>
+    </div>
+    <div class="qa"><button data-deposit>${icon('plus', 18)}Deposit</button><button class="alt" data-transfer>${icon('send', 18)}Transfer</button></div>
+  </section>`;
+
+  // Allocation donut + product chips
+  const parts = products.map(p => ({ value: p.value, color: p.color }));
+  const wAlloc = `<a class="db-w w-alloc" href="${href('portfolio', v)}">
+    <div class="wh"><h2>${icon('portfolio', 18)}Allocation</h2>${go}</div>
+    <div class="row gap-20" style="gap:20px">
+      ${donut(parts, 132, 18, `<div><div class="t-caption n2">5 products</div><div class="num" style="font-size:17px">$${(balance.total / 1000).toFixed(1)}k</div></div>`)}
+      <div class="nc-legend grow">${products.map(p => `<div><i class="nc-sw" style="background:${p.color}"></i>${p.name}<b>${p.pct.toFixed(0)}%</b></div>`).join('')}</div>
+    </div>
+    <div class="db-chips">${products.map(p => `<span class="db-chip">${icon(p.icon, 14)}${p.name} <b>${money(p.value).replace(/\.\d+$/, '')}</b></span>`).join('')}</div>
+  </a>`;
+
+  // Promo banner
+  const wPromo = `<section class="db-w w-promo"><div class="nc-banner">
+    <button class="x" aria-label="Dismiss" data-dismiss>${icon('close', 14)}</button>
+    <span class="nc-pill lime" style="align-self:flex-start">Campaign</span>
+    <div class="display" style="font-size:22px;line-height:26px;letter-spacing:-0.02em;font-weight:535">Earn 7% fixed on idle USDC</div>
+    <div class="t-small muted">Stable USDC Vault · 90 days · RWA</div>
+    <a class="nc-btn lime sm mt-8" style="align-self:flex-start" href="${href('earn', v)}">Start earning</a>
+  </div></section>`;
+
+  // Top holdings with sparklines
+  const top = holdings.filter(h => h.id !== 'usdc').sort((a, b) => b.value - a.value).slice(0, 5);
+  const wHold = `<a class="db-w w-hold" href="${href('portfolio', v)}">
+    <div class="wh"><h2>${icon('stocks', 18)}Top holdings</h2>${go}</div>
+    <div>${top.map((h, i) => `<div class="nc-row" style="padding:9px 0">${coin(h.id)}<span class="col grow"><b class="t-label db-ell">${esc(h.name)}</b><span class="t-caption n2">${esc(h.product)}</span></span>
+      <span class="hide-m">${spark(series(30 + i, 24, h.price, h.chg, 1.2), 56, 22)}</span>
+      <span class="col" style="align-items:flex-end;min-width:84px"><b class="t-label num">${money(h.value)}</b><span class="t-caption ${cls(h.chg)}">${pct(h.chg)}</span></span></div>`).join('')}</div>
+  </a>`;
+
+  // Recent activity
+  const pill = a => a.status === 'pending' ? `<span class="nc-pill warn">${icon('clock', 11)}Pending</span>` : a.status === 'failed' ? `<span class="nc-pill bad">Failed</span>` : '';
+  const wAct = `<section class="db-w w-act">
+    <div class="wh"><h2>${icon('activity', 18)}Recent activity</h2><a class="nc-link" href="#">See all ${icon('chevronRight', 14)}</a></div>
+    <div>${activity.slice(0, 6).map(a => `<a class="db-act" href="#" data-act>
+      <span class="ai">${a.coin ? coin(a.coin) : icon(ACT_ICON[a.kind] || 'activity', 18)}</span>
+      <span class="col grow" style="min-width:0"><span class="row gap-8"><b class="t-label db-ell">${esc(a.title)}</b>${pill(a)}</span><span class="t-caption n2 db-ell">${esc(a.sub)}</span></span>
+      <span class="col" style="align-items:flex-end;flex-shrink:0"><b class="t-label ${a.amount > 0 ? 'up' : ''}" style="font-variant-numeric:tabular-nums">${a.amount ? money(a.amount, { sign: true }) : '—'}</b><span class="t-caption n3">${esc(a.when)}</span></span></a>`).join('')}</div>
+  </section>`;
+
+  // Profile / account status
+  const checks = [
+    ['Name', user.name, true], ['Contact', user.email, true], ['KYC', 'Verified · Level 2', true],
+    ['Password & 2FA', '2FA on · password set', true], ['Passkey', 'Not set up', false], ['Wallet security', 'Backed up · Privy', true],
+  ];
+  const wProf = `<a class="db-w w-prof" href="${href('profile', v)}">
+    <div class="wh"><h2>${icon('account', 18)}Profile</h2>${go}</div>
+    <div class="row gap-12"><span class="nc-avatar lg">${user.initials}</span><div class="col" style="min-width:0"><b class="t-h5">${user.name}</b><span class="t-caption n2 db-ell">${user.phone}</span></div></div>
+    <div>${checks.map(([t, s, ok]) => `<div class="db-check"><i class="${ok ? 'ok' : 'todo'}">${icon(ok ? 'check' : 'plus', 12)}</i><span class="col" style="min-width:0"><b class="t-label-sm">${t}</b><span class="t-caption n2 db-ell">${esc(s)}</span></span></div>`).join('')}</div>
+  </a>`;
+
+  // Products row
+  const wProds = `<section class="db-w w-prods">
+    <div class="wh"><h2>${icon('grid', 18)}Products</h2><span class="db-hint">${icon('info', 14)}Tap a widget to open the product</span></div>
+    <div class="nc-grid nc-g4 db-prods-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:10px">${products.map(p => `<a class="db-prod" href="${prodHref(p.id)}">
+      <div class="row between"><span class="ic">${icon(p.icon, 18)}</span><span class="t-caption ${cls(p.chg)}">${p.chg ? pct(p.chg) : p.pct.toFixed(0) + '%'}</span></div>
+      <div><div class="t-small n2">${p.name}</div><div class="num" style="font-size:19px;line-height:24px">${money(p.value)}</div><div class="t-caption n3 mt-4 db-ell">${p.desc}</div></div></a>`).join('')}</div>
+  </section>`;
+
+  main.innerHTML = `<div class="db">${wBal}${wAlloc}${wPromo}${wHold}${wAct}${wProf}${wProds}</div>`;
+
+  main.addEventListener('click', e => {
+    if (e.target.closest('[data-dismiss]')) { e.preventDefault(); e.target.closest('.w-promo').remove(); }
+    if (e.target.closest('[data-act]')) { e.preventDefault(); toast('Opens the transaction detail'); }
+    if (e.target.closest('[data-transfer]')) transfer();
+  });
+
+  function transfer() {
+    const opts = products.map(p => `<option>${p.name} · ${money(p.value)}</option>`).join('');
+    sheet(`<div class="row between"><div class="nc-h2">Transfer</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+      <p class="t-small n2 mt-4">Move USDC between your products, or out to another address.</p>
+      <div class="nc-tf mt-16" style="display:flex"><button class="active" style="flex:1">Between products</button><button style="flex:1">To address</button></div>
+      <div class="col gap-12 mt-16">
+        <label class="col gap-6"><span class="nc-label">From</span><select class="nc-input">${opts.replace('<option>Cash', '<option selected>Cash')}</select></label>
+        <label class="col gap-6"><span class="nc-label">To</span><select class="nc-input">${opts.replace('<option>Earn', '<option selected>Earn')}</select></label>
+        <div class="nc-amount"><span class="num" style="font-size:28px;color:var(--neutral3)">$</span><input value="500" inputmode="decimal" aria-label="Amount"><button class="nc-pill">Max</button></div>
+        <div class="nc-kv"><span>Novra fee</span><span>$0.00</span></div>
+        <button class="nc-btn ink lg full" data-close>Transfer $500</button>
+      </div>`);
+  }
+})();
+</script>
+</body>
+</html>

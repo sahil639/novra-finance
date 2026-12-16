@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earn A · Yield table · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .ea-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .ea-head h2 { font-family: var(--font-display); font-size: 32px; line-height: 36px; letter-spacing: -0.03em; font-weight: var(--weight-medium); }
+  .ea-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 20px; }
+  .ea-stats > div { padding: 16px 20px; }
+  .ea-stats > div + div { border-left: 1px solid var(--surface3); }
+  .ea-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; margin-top: 20px; }
+  .ea-panel { position: sticky; top: 80px; padding: 20px; }
+  .ea-filters { display: flex; gap: 8px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--surface3); overflow-x: auto; scrollbar-width: none; }
+  .ea-filters::-webkit-scrollbar { display: none; }
+  .ea-filters .nc-chip { height: 30px; padding: 0 12px; }
+  .ea-table td, .ea-table th, .ea-pos td, .ea-pos th { white-space: nowrap; }
+  .ea-table td, .ea-pos td { padding-left: 14px; padding-right: 14px; }
+  .ea-filters .sep { width: 1px; height: 22px; background: var(--surface3); flex-shrink: 0; }
+  .ea-table tbody tr { cursor: pointer; }
+  .ea-table tbody tr.sel { background: var(--accent2-solid); }
+  .ea-table tbody tr.sel:hover { background: var(--accent2-solid); }
+  .ea-apy { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--accent1); font-family: var(--font-display); font-weight: var(--weight-medium); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .ea-days { width: 64px; height: 4px; border-radius: 4px; background: var(--surface3); overflow: hidden; margin-top: 6px; }
+  .ea-days i { display: block; height: 100%; background: var(--neutral1); }
+  .ea-sort { display: inline-flex; align-items: center; gap: 4px; color: inherit; font: inherit; }
+  .ea-pos td { padding-top: 12px; padding-bottom: 12px; }
+  .ea-mcard { display: none; }
+  @media (max-width: 1180px) { .ea-grid { grid-template-columns: minmax(0, 1fr); } .ea-panel { display: none; } }
+  @media (max-width: 1023px) { .ea-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ea-stats > div:nth-child(3) { border-left: 0; } .ea-stats > div:nth-child(n+3) { border-top: 1px solid var(--surface3); } }
+  @media (max-width: 767px) {
+    .ea-head h2 { font-size: 26px; line-height: 30px; }
+    .ea-stats > div { padding: 14px; }
+    .ea-tablewrap, .ea-postable { display: none; }
+    .ea-mcard { display: flex; flex-direction: column; }
+    .ea-filters { padding: 12px; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .ea-filters::-webkit-scrollbar { display: none; }
+    .ea-filters .sep { flex-shrink: 0; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const V = 'a';
+  /* ---- Earn kit (inlined in every Earn variation) ---- */
+  const { icon, esc, money, pct, coin, toast, sheet } = NC;
+  const vaults = NC.vaults, positions = NC.earnPositions;
+  const AVAIL = NC.balance.available;
+  const vaultById = id => vaults.find(x => x.id === id);
+  const posFor = id => positions.find(p => p.id === id);
+  const num = s => parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0;
+  const fmtNum = n => n ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
+  const riskPill = r => `<span class="nc-pill ${r === 'Low' ? 'ok' : r === 'Medium' ? 'warn' : 'bad'}">${esc(r)} risk</span>`;
+  const typePill = t => t === 'RWA' ? '<span class="nc-pill ink">RWA</span>' : '<span class="nc-pill">DeFi</span>';
+  const termLabel = vt => vt.days ? `${vt.maturity} · ${vt.days}d left` : vt.term.replace('Open · ', 'Open · ');
+  const apyHtml = (vt, size) => `<span class="num" style="font-size:${size || 16}px">${vt.apy.toFixed(2)}%</span>`;
+
+  // Quote for a deposit: fixed vaults lock APY to maturity, open vaults project one year
+  function quote(vt, amt) {
+    const fixed = !!vt.days, days = vt.days || 365;
+    const impact = fixed ? Math.min(9.5, (amt / vt.tvl) * 2000) : 0;   // % (PRD E2)
+    const venueFee = fixed ? amt * 0.0005 : 0;                          // swap fee
+    const novraFee = amt * 0.001;                                       // Novra fee, always shown on its own (G3)
+    const gas = amt ? 0.42 : 0;
+    const net = Math.max(0, amt * (1 - impact / 100) - venueFee - novraFee - gas);
+    const atMat = net * (1 + (vt.apy / 100) * days / 365);
+    return { fixed, days, impact, venueFee, novraFee, gas, net, atMat, yieldAmt: atMat - amt };
+  }
+
+  // Deposit / Redeem panel. mode: 'deposit' | 'redeem'
+  function formHtml(vt, mode) {
+    const pos = posFor(vt.id);
+    const tabs = `<div class="nc-tf" style="display:flex"><button class="${mode === 'deposit' ? 'active' : ''}" style="flex:1" data-mode="deposit">Deposit</button><button class="${mode === 'redeem' ? 'active' : ''}" style="flex:1" data-mode="redeem">Redeem</button></div>`;
+    if (mode === 'redeem') {
+      if (!pos) return `${tabs}<div class="col gap-8 mt-16" style="align-items:center;text-align:center;padding:24px 8px">
+          <span class="nc-coin lg" style="background:var(--surface2);color:var(--neutral3)">${icon('earn', 20)}</span>
+          <b class="t-label">No position in this vault yet</b><span class="t-small n2">Deposit first. Your position and redeem options show up here.</span>
+          <button class="nc-btn ghost sm mt-8" data-mode="deposit">Deposit instead</button></div>`;
+      const early = pos.value * 0.996;
+      return `${tabs}
+        <div class="nc-card pad mt-16" style="background:var(--surface2);border:0;border-radius:16px">
+          <div class="row between"><span class="t-small n2">Your position</span>${coin(vt.coin, 'sm')}</div>
+          <div class="num mt-4" style="font-size:24px">${money(pos.value)}</div>
+          <div class="t-caption n2">Deposited ${money(pos.deposited)} · earned <span class="up">${money(pos.earned, { sign: true })}</span></div>
+        </div>
+        <div class="col gap-8 mt-12" role="radiogroup" aria-label="How to redeem">
+          <label class="nc-card pad row gap-12" style="border-radius:16px;cursor:pointer"><input type="radio" name="rd" value="now" checked style="accent-color:#0b0b0a"><span class="col grow"><b class="t-label">${vt.days ? 'Redeem now at market price' : 'Redeem now'}</b><span class="t-caption n2">${vt.days ? 'Market price can differ from your locked APY' : vt.term.replace('Open · ', '').replace(/^./, c => c.toUpperCase())}</span></span><b class="t-label num">${money(vt.days ? early : pos.value)}</b></label>
+          ${vt.days ? `<label class="nc-card pad row gap-12" style="border-radius:16px;cursor:pointer"><input type="radio" name="rd" value="mat" style="accent-color:#0b0b0a"><span class="col grow"><b class="t-label">Wait for maturity · ${esc(vt.maturity)}</b><span class="t-caption n2">No fee · ${pos.left} days left</span></span><b class="t-label num up">${money(pos.atMaturity)}</b></label>` : ''}
+        </div>
+        <div class="mt-12"><div class="nc-kv"><span>Novra fee</span><span>$0.00</span></div><div class="nc-kv"><span>Network fee</span><span>~$0.38</span></div></div>
+        ${vt.days ? `<div class="row gap-8 t-caption n2 mt-8">${icon('info', 14)}Fixed APY applies only if held to maturity.</div>` : ''}
+        <button class="nc-btn ink lg full mt-16" data-redeem>Redeem</button>`;
+    }
+    const q0 = quote(vt, 1000);
+    return `${tabs}
+      <div class="row between mt-16"><span class="nc-label">You deposit</span><button class="t-caption n2" data-max>Available ${money(AVAIL)} · <b class="n1">Max</b></button></div>
+      <div class="nc-amount mt-6"><input value="1,000" inputmode="decimal" aria-label="Amount" data-amt><span class="nc-pill" style="height:30px;padding:0 10px 0 4px;background:var(--surface1)">${coin(vt.coin, 'sm')}${esc(vt.asset)}</span></div>
+      <div class="nc-card pad mt-12" style="background:var(--ink);color:var(--on-ink);border:0;border-radius:16px">
+        <div class="row between"><span class="t-small" style="color:var(--on-ink-muted)">${q0.fixed ? 'Fixed APY locked' : 'Current APY'}</span><span class="nc-pill lime">${vt.apy.toFixed(2)}%</span></div>
+        <div class="t-small mt-12" style="color:var(--on-ink-muted)">${q0.fixed ? `Amount at maturity · ${esc(vt.maturity)}` : 'Projected value in 1 year'}</div>
+        <div class="num" style="font-size:28px;line-height:34px" data-atmat>${money(q0.atMat)}</div>
+        <div class="t-caption" style="color:var(--accent1)" data-yield>${money(q0.yieldAmt, { sign: true })} ${q0.fixed ? 'yield' : 'estimated'}</div>
+      </div>
+      <div class="mt-12" data-kv></div>
+      <div data-warn></div>
+      <div class="row gap-8 t-caption n2 mt-8">${icon('info', 14)}${q0.fixed ? 'Fixed APY applies only if held to maturity.' : 'Open vault: APY is the current rate and can change.'}</div>
+      <button class="nc-btn lime lg full mt-16" data-deposit-go>Deposit</button>`;
+  }
+
+  function bindForm(root, vt, mode, rerender) {
+    root.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => rerender(b.dataset.mode)));
+    const rd = root.querySelector('[data-redeem]');
+    if (rd) rd.addEventListener('click', () => {
+      const atMat = (root.querySelector('input[name=rd]:checked') || {}).value === 'mat';
+      if (atMat) { toast(`Auto-redeem set for ${vt.maturity}`); return; }
+      flow(vt, 'Redeem', posFor(vt.id).value * (vt.days ? 0.996 : 1));
+    });
+    const inp = root.querySelector('[data-amt]');
+    if (!inp) return;
+    const go = root.querySelector('[data-deposit-go]');
+    let confirmed = false;
+    function upd() {
+      const amt = num(inp.value), q = quote(vt, amt);
+      root.querySelector('[data-atmat]').textContent = money(q.atMat);
+      root.querySelector('[data-yield]').textContent = `${money(q.yieldAmt, { sign: true })} ${q.fixed ? 'yield' : 'estimated'}`;
+      root.querySelector('[data-kv]').innerHTML = [
+        q.fixed ? ['Price impact', `<span class="${q.impact > 1 ? 'down' : ''}">${q.impact.toFixed(2)}%</span>`] : null,
+        q.fixed ? ['Swap fee (Pendle)', money(q.venueFee)] : null,
+        ['Novra fee (0.10%)', money(q.novraFee)],
+        ['Network fee', money(q.gas)],
+        ['Total cost', money(q.venueFee + q.novraFee + q.gas)],
+      ].filter(Boolean).map(([k, v]) => `<div class="nc-kv"><span>${k}</span><span>${v}</span></div>`).join('');
+      const w = root.querySelector('[data-warn]');
+      const over = amt > AVAIL;
+      if (q.impact > 5) w.innerHTML = `<label class="row gap-8 t-small mt-8" style="padding:12px;border-radius:12px;background:var(--critical-secondary);color:var(--critical)"><input type="checkbox" data-ok ${confirmed ? 'checked' : ''} style="accent-color:#c43f4b">Price impact is ${q.impact.toFixed(1)}%. I understand I get less than the quoted APY.</label>`;
+      else if (q.impact > 1) w.innerHTML = `<div class="row gap-8 t-small mt-8" style="padding:12px;border-radius:12px;background:var(--warning-secondary);color:var(--warning)">${icon('alert', 16)}High price impact (${q.impact.toFixed(2)}%). Try a smaller amount.</div>`;
+      else w.innerHTML = '';
+      const ok = w.querySelector('[data-ok]');
+      if (ok) ok.addEventListener('change', () => { confirmed = ok.checked; upd(); });
+      const blocked = !amt || over || (q.impact > 5 && !confirmed);
+      go.disabled = blocked;
+      go.textContent = !amt ? 'Enter an amount' : over ? 'Not enough USDC' : `Deposit ${money(amt)}`;
+    }
+    inp.addEventListener('input', () => { const n = num(inp.value); inp.value = inp.value.endsWith('.') ? inp.value : fmtNum(n); confirmed = false; upd(); });
+    root.querySelector('[data-max]').addEventListener('click', () => { inp.value = fmtNum(AVAIL); upd(); });
+    go.addEventListener('click', () => flow(vt, 'Deposit', num(inp.value)));
+    upd();
+  }
+
+  // Readable signing (G4) + shared progress (G5)
+  function flow(vt, action, amt) {
+    const steps = action === 'Deposit' ? [`Approve ${vt.asset}`, `Deposit to ${vt.name}`, 'Confirmed on ' + vt.chain] : [`Redeem from ${vt.name}`, 'Confirmed on ' + vt.chain];
+    sheet(`<div class="row between"><div class="nc-h2">${action} ${money(amt)}</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+      <div class="nc-card pad mt-16" style="background:var(--surface2);border:0;border-radius:16px">
+        <div class="nc-label">You are signing</div>
+        <div class="t-label mt-4">${action === 'Deposit' ? `Send ${money(amt)} ${esc(vt.asset)} into ${esc(vt.name)} (${esc(vt.curator)}) on ${esc(vt.chain)}.` : `Withdraw ${money(amt)} from ${esc(vt.name)} to your Novra wallet.`}</div>
+      </div>
+      <div class="col gap-12 mt-16" data-steps>${steps.map((s, i) => `<div class="row gap-12" data-step="${i}"><span class="nc-coin sm" style="background:var(--surface2);color:var(--neutral3)">${i + 1}</span><span class="t-label grow">${esc(s)}</span><span class="t-caption n3">Waiting</span></div>`).join('')}</div>
+      <a class="t-caption n2 mt-12" style="display:block;text-decoration:underline" href="#">View on explorer ↗</a>
+      <button class="nc-btn ink lg full mt-16" data-close disabled data-done>Waiting for signature…</button>`, (el) => {
+      let i = 0;
+      const tick = () => {
+        const rows = el.querySelectorAll('[data-step]');
+        rows.forEach((r, k) => {
+          const ic = r.querySelector('.nc-coin'), st = r.querySelector('.t-caption');
+          if (k < i) { ic.style.background = 'var(--success-secondary)'; ic.style.color = 'var(--success)'; ic.innerHTML = icon('check', 12); st.textContent = 'Done'; }
+          else if (k === i) { ic.style.background = 'var(--accent1)'; ic.style.color = 'var(--on-accent)'; st.textContent = 'In progress'; }
+        });
+        if (i < rows.length) { i++; setTimeout(tick, 800); }
+        else { const d = el.querySelector('[data-done]'); d.disabled = false; d.textContent = 'Done'; d.addEventListener('click', () => toast(`${action} complete · ${vt.name}`), { once: true }); }
+      };
+      tick();
+    });
+  }
+
+  function exposureHtml(vt) {
+    const tones = ['var(--ink)', '#7a9a00', 'var(--accent1)', '#c9c9c1'];
+    return `<div class="nc-bar" style="height:10px">${vt.exposure.map(([, p], i) => `<i style="width:${p}%;background:${tones[i % 4]}"></i>`).join('')}</div>
+      <div class="nc-legend mt-12">${vt.exposure.map(([n, p], i) => `<div><i class="nc-sw" style="background:${tones[i % 4]}"></i>${esc(n)}<b>${p}%</b></div>`).join('')}</div>`;
+  }
+  const RISKS = {
+    RWA: ['Issuer and custody risk on the underlying assets', 'Redemptions can take 1–3 business days', 'Smart-contract risk on the vault'],
+    DeFi: ['Smart-contract risk on the protocol', 'Rate can move if you exit before maturity', 'Liquidity can be thin during market stress'],
+  };
+  const risksHtml = vt => `<ul style="margin:0;padding-left:18px;display:grid;gap:6px" class="t-small n2">${RISKS[vt.type].map(r => `<li>${r}</li>`).join('')}</ul>`;
+  const countdown = p => p.left ? `${p.left} days to maturity` : 'Open · withdraw anytime';
+  /* ---- end kit ---- */
+  const main = NC.shell({ page: 'earn', v: V, title: 'Earn', shell: 'sidebar', mobileTitle: 'Earn' });
+  const st = { type: 'All', asset: 'All', term: 'All', sort: 'apy', sel: 'stable', mode: 'deposit' };
+  const deposited = positions.reduce((a, p) => a + p.deposited, 0), earned = positions.reduce((a, p) => a + p.earned, 0);
+  const avgApy = positions.reduce((a, p) => a + vaultById(p.id).apy * p.deposited, 0) / deposited;
+
+  function list() {
+    let l = vaults.filter(vt => (st.type === 'All' || vt.type === st.type) && (st.asset === 'All' || vt.asset === st.asset) && (st.term === 'All' || (st.term === 'Fixed' ? vt.days : !vt.days)));
+    l = l.slice().sort((a, b) => st.sort === 'apy' ? b.apy - a.apy : st.sort === 'tvl' ? b.tvl - a.tvl : (a.days || 999) - (b.days || 999));
+    return l;
+  }
+  const chip = (k, val, label) => `<button class="nc-chip ${st[k] === val ? 'active' : ''}" data-f="${k}" data-val="${val}">${label || val}</button>`;
+  const daysBar = vt => vt.days ? `<div class="ea-days"><i style="width:${Math.min(100, vt.days / 180 * 100)}%"></i></div>` : '';
+
+  function render() {
+    const rows = list();
+    main.innerHTML = `
+      <div class="ea-head">
+        <div><div class="nc-eyebrow">Fixed yield · DeFi & RWA</div><h2 class="mt-8">Earn stable yield on idle balance</h2><p class="t-body-lg n2 mt-8">Lock a fixed APY until maturity, or pick an open vault you can leave anytime.</p></div>
+        <div class="row gap-8"><span class="nc-pill">${icon('shield', 12)}Audited vaults</span><span class="nc-pill">${vaults.length} vaults</span></div>
+      </div>
+      <section class="nc-card ea-stats">
+        <div><div class="nc-label">Your deposits</div><div class="num mt-4" style="font-size:22px">${money(deposited)}</div></div>
+        <div><div class="nc-label">Earned to date</div><div class="num mt-4 up" style="font-size:22px">${money(earned, { sign: true })}</div></div>
+        <div><div class="nc-label">Your avg. fixed APY</div><div class="num mt-4" style="font-size:22px">${avgApy.toFixed(2)}%</div></div>
+        <div><div class="nc-label">Idle USDC to deploy</div><div class="row gap-8 mt-4"><span class="num" style="font-size:22px">${money(AVAIL)}</span></div></div>
+      </section>
+      <div class="ea-grid">
+        <div class="col gap-20" style="min-width:0">
+          <section class="nc-card" style="overflow:hidden">
+            <div class="nc-sec-head" style="padding:16px 16px 0;margin:0"><h2>Your positions</h2><span class="t-small n2">${positions.length} open</span></div>
+            <div class="ea-postable" style="overflow-x:auto"><table class="nc-table ea-pos"><thead><tr><th>Vault</th><th class="r">Value now</th><th class="r">Earned</th><th class="r">At maturity</th><th>Maturity</th><th></th></tr></thead><tbody>
+              ${positions.map(p => { const vt = vaultById(p.id); return `<tr data-sel="${vt.id}"><td><div class="row gap-12">${coin(vt.coin, 'sm')}<b class="t-label">${esc(vt.name)}</b></div></td><td class="r"><b class="t-label">${money(p.value)}</b><div class="t-caption n2">of ${money(p.deposited)}</div></td><td class="r up">${money(p.earned, { sign: true })}</td><td class="r">${p.atMaturity ? money(p.atMaturity) : '—'}</td><td><span class="t-small">${p.left ? p.left + ' days left' : 'Open'}</span></td><td class="r"><button class="nc-btn ghost sm" data-redeem-open="${vt.id}">Redeem</button></td></tr>`; }).join('')}
+            </tbody></table></div>
+            <div class="ea-mcard" style="padding:4px 16px 8px">${positions.map(p => { const vt = vaultById(p.id); return `<button class="nc-row" style="text-align:left;width:100%" data-redeem-open="${vt.id}">${coin(vt.coin)}<span class="col grow"><b class="t-label">${esc(vt.name)}</b><span class="t-caption n2">${esc(countdown(p))}</span></span><span class="col" style="align-items:flex-end"><b class="t-label num">${money(p.value)}</b><span class="t-caption up">${money(p.earned, { sign: true })}</span></span></button>`; }).join('')}</div>
+          </section>
+          <section class="nc-card" style="overflow:hidden">
+            <div class="ea-filters">
+              ${chip('type', 'All', 'All vaults')}${chip('type', 'DeFi')}${chip('type', 'RWA')}<span class="sep"></span>
+              ${['All', 'USDC', 'USDe', 'ETH', 'XAUt'].map(a => chip('asset', a, a === 'All' ? 'Any asset' : a)).join('')}<span class="sep"></span>
+              ${chip('term', 'All', 'Any term')}${chip('term', 'Fixed', 'Fixed term')}${chip('term', 'Open', 'Open')}
+            </div>
+            <div class="ea-tablewrap" style="overflow-x:auto"><table class="nc-table ea-table"><thead><tr>
+              <th>Vault</th><th>Type</th><th><button class="ea-sort" data-sort="apy">Fixed APY ${st.sort === 'apy' ? '↓' : ''}</button></th><th><button class="ea-sort" data-sort="days">Maturity ${st.sort === 'days' ? '↑' : ''}</button></th><th class="r"><button class="ea-sort" data-sort="tvl">TVL ${st.sort === 'tvl' ? '↓' : ''}</button></th><th>Risk</th></tr></thead><tbody>
+              ${rows.map(vt => `<tr class="${st.sel === vt.id ? 'sel' : ''}" data-sel="${vt.id}">
+                <td><div class="row gap-12">${coin(vt.coin)}<div class="col"><b class="t-label">${esc(vt.name)}</b><span class="t-caption n2">${esc(vt.asset)} · ${esc(vt.chain)}</span></div></div></td>
+                <td>${typePill(vt.type)}</td>
+                <td><span class="ea-apy">${vt.apy.toFixed(2)}%</span></td>
+                <td>${vt.days ? `<div class="t-label-sm">${esc(vt.maturity)}</div><div class="t-caption n2">${vt.days} days left</div>` : `<div class="t-label-sm">Open</div><div class="t-caption n2">${esc(vt.term.replace('Open · ', ''))}</div>`}</td>
+                <td class="r">${NC.fmt.compact(vt.tvl)}</td><td>${riskPill(vt.risk)}</td></tr>`).join('') || `<tr><td colspan="6" class="t-small n2" style="text-align:center;padding:40px">No vaults match these filters.</td></tr>`}
+            </tbody></table></div>
+            <div class="ea-mcard">
+              ${rows.map(vt => `<button class="nc-row" style="text-align:left;width:100%;padding:14px 16px" data-sel="${vt.id}">${coin(vt.coin)}
+                <span class="col grow" style="min-width:0"><b class="t-label">${esc(vt.name)}</b><span class="row gap-6 mt-4">${typePill(vt.type)}<span class="t-caption n2">${vt.days ? vt.days + 'd · ' + esc(vt.maturity) : 'Open'}</span></span></span>
+                <span class="col" style="align-items:flex-end;gap:4px"><span class="ea-apy">${vt.apy.toFixed(2)}%</span><span class="t-caption n3">TVL ${NC.fmt.compact(vt.tvl)}</span></span></button>`).join('')}
+            </div>
+          </section>
+          <p class="t-caption n3">APY is fixed only for fixed-term vaults held to maturity. Fees: venue fee + Novra fee (0.10%) + network fee, shown before you sign.</p>
+        </div>
+        <aside class="nc-card ea-panel" id="panel"></aside>
+      </div>`;
+    renderPanel(main.querySelector('#panel'));
+  }
+
+  function detailHead(vt) {
+    return `<div class="row gap-12">${coin(vt.coin, 'lg')}<div class="col grow"><b class="t-h5">${esc(vt.name)}</b><span class="t-caption n2">${esc(vt.curator)} · ${esc(vt.chain)}</span></div>${typePill(vt.type)}</div>
+      <p class="t-small n2 mt-12">${esc(vt.strategy)}</p>
+      <div class="row gap-6 mt-12 wrap">${riskPill(vt.risk)}<span class="nc-pill">${vt.days ? esc(vt.term) : esc(vt.term)}</span><span class="nc-pill">TVL ${NC.fmt.compact(vt.tvl)}</span></div>
+      <details class="mt-12"><summary class="t-label-sm" style="cursor:pointer">Exposure and risks</summary><div class="mt-12">${exposureHtml(vt)}</div><div class="mt-12">${risksHtml(vt)}</div></details>
+      <div style="height:1px;background:var(--surface3);margin:16px 0"></div>`;
+  }
+  function renderPanel(el) {
+    if (!el || getComputedStyle(el).display === 'none') return;
+    const vt = vaultById(st.sel);
+    el.innerHTML = detailHead(vt) + `<div data-form>${formHtml(vt, st.mode)}</div>`;
+    const f = el.querySelector('[data-form]');
+    bindForm(f, vt, st.mode, m => { st.mode = m; renderPanel(el); });
+  }
+  function openSheet(id, mode) {
+    const vt = vaultById(id);
+    sheet(`<div class="row between" style="margin-bottom:12px"><span class="nc-eyebrow">Vault</span><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>${detailHead(vt)}<div data-form></div>`, el => {
+      const f = el.querySelector('[data-form]');
+      const draw = m => { f.innerHTML = formHtml(vt, m); bindForm(f, vt, m, draw); };
+      draw(mode);
+    });
+  }
+  const narrow = () => matchMedia('(max-width: 1180px)').matches;
+
+  main.addEventListener('click', e => {
+    const f = e.target.closest('[data-f]');
+    if (f) { st[f.dataset.f] = f.dataset.val; render(); return; }
+    const s = e.target.closest('[data-sort]');
+    if (s) { st.sort = s.dataset.sort; render(); return; }
+    const r = e.target.closest('[data-redeem-open]');
+    if (r) { e.stopPropagation(); if (narrow()) openSheet(r.dataset.redeemOpen, 'redeem'); else { st.sel = r.dataset.redeemOpen; st.mode = 'redeem'; render(); } return; }
+    const row = e.target.closest('[data-sel]');
+    if (row) { if (narrow()) openSheet(row.dataset.sel, 'deposit'); else { st.sel = row.dataset.sel; st.mode = 'deposit'; render(); } }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -36,10 +36,11 @@
 <main class="page doc">
   <aside class="doc-toc" aria-label="Contents">
     <div class="t-label-sm n2">Contents</div>
-    <nav class="col mt-8"><a class="toc-link" href="#1-goal-and-scope">1. Goal and scope</a><a class="toc-link" href="#2-global-requirements">2. Global requirements</a><a class="toc-link" href="#3-onboarding-and-funding">3. Onboarding and funding</a><a class="toc-link" href="#4-stocks-ondo-us-stocks-perps-spot">4. Stocks (Ondo: US stocks, perps + spot)</a><a class="toc-link" href="#5-trade-hyperliquid-crypto-commodities-fx">5. Trade (Hyperliquid: crypto, commodities, FX)</a><a class="toc-link" href="#6-invest-midas">6. Invest (Midas)</a><a class="toc-link" href="#7-earn-pendle-pt">7. Earn (Pendle PT)</a><a class="toc-link" href="#8-portfolio-portfolio">8. Portfolio (/portfolio)</a><a class="toc-link" href="#9-settings">9. Settings</a><a class="toc-link" href="#10-notifications-v1">10. Notifications (v1)</a><a class="toc-link" href="#11-analytics-events-minimum">11. Analytics events (minimum)</a></nav>
+    <nav class="col mt-8"><a class="toc-link" href="#1-goal-and-scope">1. Goal and scope</a><a class="toc-link" href="#2-global-requirements">2. Global requirements</a><a class="toc-link" href="#3-onboarding-and-funding">3. Onboarding and funding</a><a class="toc-link" href="#4-home-account-overview">4. Home (account overview)</a><a class="toc-link" href="#5-markets-bar-top-bar">5. Markets bar (top bar)</a><a class="toc-link" href="#6-stocks-ondo-tokenized-stocks-and-rwa-spot-perps">6. Stocks (Ondo: tokenized stocks and RWA, spot + perps)</a><a class="toc-link" href="#7-trade-hyperliquid-crypto-tradexyz-tradfi">7. Trade (Hyperliquid: crypto; Trade.xyz: TradFi)</a><a class="toc-link" href="#8-invest-curated-real-world-assets">8. Invest (curated real-world assets)</a><a class="toc-link" href="#9-earn-vaults">9. Earn (vaults)</a><a class="toc-link" href="#10-portfolio-portfolio">10. Portfolio (/portfolio)</a><a class="toc-link" href="#11-account-account">11. Account (/account)</a><a class="toc-link" href="#12-notifications-v1">12. Notifications (v1)</a><a class="toc-link" href="#13-analytics-events-minimum">13. Analytics events (minimum)</a><a class="toc-link" href="#14-references">14. References</a><a class="toc-link" href="#15-open-questions">15. Open questions</a></nav>
   </aside>
   <article class="prose">
     <h1 id="novra-product-requirements-v1">Novra — Product Requirements (v1)</h1>
+<p><em>Updated 16 Dec 2026 with the product UI requirements: new Home, Markets bar and Account screens; Stocks modelled on Ondo; Invest as curated real-world-asset deals; Earn as vaults; Trade.xyz added as a venue. Open questions raised by the update are in <a href="#15-open-questions">section 15</a>.</em></p>
 <h2 id="1-goal-and-scope">1. Goal and scope</h2>
 <p>Novra is a non-custodial <strong>website</strong> where users trade, invest and earn from a single wallet. There is no native mobile app in v1: the same site serves desktop and mobile browsers.</p>
 <table>
@@ -52,33 +53,49 @@
 </thead>
 <tbody>
 <tr>
+<td><strong>Home</strong></td>
+<td>see the account at a glance, deposit, transfer, recent activity</td>
+<td>all</td>
+</tr>
+<tr>
 <td><strong>Stocks</strong></td>
-<td>trade US stocks, ETFs and indices as perps or spot (tokenized)</td>
+<td>trade tokenized US stocks, ETFs and other real-world assets (spot and perps)</td>
 <td>Ondo</td>
 </tr>
 <tr>
 <td><strong>Trade</strong></td>
-<td>trade crypto, commodity and FX perps</td>
+<td>trade crypto perps and spot</td>
 <td>Hyperliquid</td>
 </tr>
 <tr>
+<td></td>
+<td>trade TradFi markets (commodities, FX, indices)</td>
+<td>Trade.xyz</td>
+</tr>
+<tr>
 <td><strong>Invest</strong></td>
-<td>buy tokenized T-bill and yield funds</td>
-<td>Midas</td>
+<td>invest in curated real-world-asset deals (bonds and T-bills, private credit, funds, ETFs, pre-IPOs)</td>
+<td>Midas and deal partners</td>
 </tr>
 <tr>
 <td><strong>Earn</strong></td>
-<td>lock a fixed APY on stablecoins</td>
-<td>Pendle PT</td>
+<td>deposit idle balance into vaults that pay a fixed APY from DeFi and RWA strategies</td>
+<td>Pendle PT and vault partners</td>
 </tr>
 <tr>
 <td><strong>Portfolio</strong></td>
 <td>see everything in one place</td>
 <td>all</td>
 </tr>
+<tr>
+<td><strong>Account</strong></td>
+<td>profile, security, KYC, wallet</td>
+<td>Novra, Privy</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Users:</strong> crypto-native retail traders outside the US and other restricted regions.</p>
+<p><strong>Design rule:</strong> each product follows the patterns of the venue it integrates (e.g. Stocks follows Ondo, Trade follows Hyperliquid), inside the shared Novra design system.</p>
 <hr />
 <h2 id="2-global-requirements">2. Global requirements</h2>
 <p>Every product must meet these.</p>
@@ -92,7 +109,7 @@
 <tbody>
 <tr>
 <td>G1</td>
-<td><strong>Wallet:</strong> connect with Privy (embedded or external wallet), then one SIWE signature creates the Novra session.</td>
+<td><strong>Wallet:</strong> sign up / log in with Privy (embedded or external wallet), then one SIWE signature creates the Novra session.</td>
 </tr>
 <tr>
 <td>G2</td>
@@ -136,27 +153,133 @@
 <h2 id="3-onboarding-and-funding">3. Onboarding and funding</h2>
 <p><strong>Flow</strong></p>
 <ol>
-<li>Land → geo check → <strong>Connect wallet</strong> → sign SIWE → session.</li>
-<li>Sanctions screen runs silently. A blocked wallet sees "This wallet can't use Novra".</li>
-<li>Accept Novra terms (first time only).</li>
+<li><strong>Welcome screen</strong> → geo check.</li>
+<li><strong>Sign up / log in through Privy</strong> → sign SIWE → session.</li>
+<li><strong>Account creation</strong> (first time only): sanctions screen runs silently (a blocked wallet sees "This wallet can't use Novra"), then accept Novra terms.</li>
+<li><strong>KYC (optional)</strong> at sign-up. The user can skip it and start it later from Account. Products that need it ask for it when first opened.</li>
+<li><strong>Log in lands on Home</strong> (the default page), with access to every product from there.</li>
 <li><strong>Fund:</strong> the site detects USDC across supported chains. If the user's funds are on the wrong chain, offer a bridge route (LI.FI) as step 1 of the deposit.</li>
 <li>Product-specific setup happens lazily, the first time a user opens that product:<ul>
 <li>Trade: enable trading</li>
 <li>Stocks: Ondo login and terms</li>
-<li>Invest: KYC if required</li>
+<li>Invest: KYC if the deal requires it</li>
 </ul>
 </li>
 </ol>
-<p><strong>Data points:</strong> wallet address, Novra session status, USDC balance per chain, bridge quote (route, ETA, fee, amount received).</p>
+<p><strong>Data points:</strong> wallet address, Novra session status, KYC status, USDC balance per chain, bridge quote (route, ETA, fee, amount received).</p>
 <p><strong>Acceptance</strong></p>
 <ul>
 <li>A new user can connect and reach a tradable state on Trade in ≤ 4 wallet prompts (SIWE, set referrer, builder approval, agent approval), not counting funding transactions.</li>
 <li>Rejecting any signature returns to the previous step with no broken state.</li>
+<li>Skipping KYC never blocks Home, Trade or Portfolio.</li>
 </ul>
 <hr />
-<h2 id="4-stocks-ondo-us-stocks-perps-spot">4. Stocks (Ondo: US stocks, perps + spot)</h2>
-<h3 id="41-screens-and-data-points">4.1 Screens and data points</h3>
-<p><strong>Stocks list (<code>/stocks</code>)</strong></p>
+<h2 id="4-home-account-overview">4. Home (account overview)</h2>
+<p>The default page after login.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account overview</td>
+<td><strong>total balance</strong>, <strong>allocation %</strong> across products (Trade, Stocks, Invest, Earn, idle cash)</td>
+</tr>
+<tr>
+<td>Quick actions</td>
+<td><strong>Deposit</strong>, <strong>Transfer</strong> (between the wallet and products, and out to another address)</td>
+</tr>
+<tr>
+<td>Recent activity</td>
+<td>transactions across all products and the wallet: deposits, withdrawals, trades, investments, vault deposits and redemptions, with status and a link to the detail</td>
+</tr>
+<tr>
+<td>Holdings summary</td>
+<td>the user's top portfolio holdings (asset, product, value, change) with "View portfolio"</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>name, contact info, KYC status, personal security (password / 2FA set), wallet security (wallet type, backup), each with a link to fix it in Account</td>
+</tr>
+<tr>
+<td>Feature banner</td>
+<td>image card for an upcoming product launch or campaign, managed by Novra, dismissible</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Requirements</strong></p>
+<ul>
+<li>H1: Totals and allocation use the same sources and rules as Portfolio (P1, P2).</li>
+<li>H2: Recent activity shows pending items (bridges, invest requests) with their live status.</li>
+</ul>
+<hr />
+<h2 id="5-markets-bar-top-bar">5. Markets bar (top bar)</h2>
+<p>A bar at the top of the trading products listing the markets the user can trade.</p>
+<ul>
+<li><strong>Market type:</strong> Perps · Spot.</li>
+<li><strong>Asset categories:</strong> Crypto · Tokenized stocks · Commodities · Pre-IPOs · Forex · ETFs.</li>
+<li><strong>Venue by category:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Venue</th>
+<th>Markets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hyperliquid</td>
+<td>crypto perps and spot</td>
+</tr>
+<tr>
+<td>Ondo</td>
+<td>US stocks and RWA assets</td>
+</tr>
+<tr>
+<td>Trade.xyz</td>
+<td>TradFi markets (commodities, FX, indices)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The user chooses the markets and assets they want to trade; the bar opens the matching product screen (Stocks or Trade) and design.</li>
+</ul>
+<hr />
+<h2 id="6-stocks-ondo-tokenized-stocks-and-rwa-spot-perps">6. Stocks (Ondo: tokenized stocks and RWA, spot + perps)</h2>
+<p>Reference: <a href="https://app.ondo.finance/">app.ondo.finance</a>.</p>
+<h3 id="61-screens-and-data-points">6.1 Screens and data points</h3>
+<p><strong>Stocks home (<code>/stocks</code>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product headline</td>
+<td>short promo headline and intro</td>
+</tr>
+<tr>
+<td>Trending tokens</td>
+<td>most traded / biggest movers</td>
+</tr>
+<tr>
+<td>Latest listed tokens</td>
+<td>newest listings with listing date</td>
+</tr>
+<tr>
+<td>All tokens</td>
+<td>full list (below)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Token list</strong></p>
 <table>
 <thead>
 <tr>
@@ -188,8 +311,8 @@
 </tr>
 </tbody>
 </table>
-<p>Filters: All · Stocks · ETFs · Indices · sector. Search by ticker or name.</p>
-<p><strong>Stock detail (<code>/stocks/[symbol]</code>)</strong> has <strong>Spot | Perp</strong> tabs.</p>
+<p>Filters: All · Stocks · ETFs · Indices · sector. Search by ticker or name. Users can <strong>follow</strong> a token.</p>
+<p><strong>Token page (<code>/stocks/[symbol]</code>)</strong>: info about the token, charts and a buy / sell panel, with <strong>Spot | Perp</strong> tabs.</p>
 <table>
 <thead>
 <tr>
@@ -200,7 +323,11 @@
 <tbody>
 <tr>
 <td>Header</td>
-<td>ticker, name, mark price, 24h change, session badge, risk label</td>
+<td>ticker, name, mark price, 24h change, session badge, risk label, follow button</td>
+</tr>
+<tr>
+<td>Token info</td>
+<td>description, issuer, underlying, key stats</td>
 </tr>
 <tr>
 <td>Chart</td>
@@ -224,11 +351,11 @@
 </tr>
 </tbody>
 </table>
-<h3 id="42-flows">4.2 Flows</h3>
+<h3 id="62-flows">6.2 Flows</h3>
 <p><strong>First use:</strong> open Stocks → Ondo SIWE login → accept Ondo terms → accept equity disclosure (once) → deposit USDC to Ondo (Ethereum or Arbitrum).</p>
 <p><strong>Perp order:</strong> fill form → eligibility + session check → fee breakdown → submit → status → position appears.</p>
 <p><strong>Spot buy:</strong> enter amount → see tokens received after fee → submit → balance updates. <strong>Withdraw</strong> sends stock tokens to the user's Ethereum wallet.</p>
-<h3 id="43-requirements">4.3 Requirements</h3>
+<h3 id="63-requirements">6.3 Requirements</h3>
 <ul>
 <li>S1: Market closed → apply the class off-hours mode (warn, or limit-only). Show the reason.</li>
 <li>S2: Leverage slider capped at Novra's class cap, and never above the venue cap.</li>
@@ -238,8 +365,8 @@
 </ul>
 <p><strong>Acceptance:</strong> a user places, modifies and cancels a perp limit order, buys and sells a spot stock, and withdraws a stock token. Each action shows the correct fee breakdown.</p>
 <hr />
-<h2 id="5-trade-hyperliquid-crypto-commodities-fx">5. Trade (Hyperliquid: crypto, commodities, FX)</h2>
-<h3 id="51-screen-data-points-tradesymbol">5.1 Screen data points (<code>/trade/[symbol]</code>)</h3>
+<h2 id="7-trade-hyperliquid-crypto-tradexyz-tradfi">7. Trade (Hyperliquid: crypto; Trade.xyz: TradFi)</h2>
+<h3 id="71-screen-data-points-tradesymbol">7.1 Screen data points (<code>/trade/[symbol]</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -250,7 +377,7 @@
 <tbody>
 <tr>
 <td>Market selector</td>
-<td>symbol, class chip (Crypto / Commodities / FX), price, 24h change, volume, funding, "low fee" badge (HIP-3 growth mode), deployer (HIP-3)</td>
+<td>symbol, class chip (Crypto / Commodities / FX / Indices), venue, price, 24h change, volume, funding, "low fee" badge (HIP-3 growth mode), deployer (HIP-3)</td>
 </tr>
 <tr>
 <td>Header</td>
@@ -262,7 +389,7 @@
 </tr>
 <tr>
 <td>Order form</td>
-<td>side, type (market / limit / stop / TP-SL), size, leverage + cross/isolated, reduce-only, post-only, est. liquidation price, margin, fee breakdown (user's real HL rate + Novra fee)</td>
+<td>side, type (market / limit / stop / TP-SL), size, leverage + cross/isolated, reduce-only, post-only, est. liquidation price, margin, fee breakdown (user's real venue rate + Novra fee)</td>
 </tr>
 <tr>
 <td>Account panel</td>
@@ -270,24 +397,121 @@
 </tr>
 </tbody>
 </table>
-<h3 id="52-flows">5.2 Flows</h3>
+<h3 id="72-flows">7.2 Flows</h3>
 <p><strong>Enable trading (once per device):</strong> one step with up to 3 signatures: set referrer (if none), approve builder fee, approve agent key. Then no more wallet prompts for trading.</p>
 <p><strong>Order:</strong> form → checks → submit (agent key signs) → fill/rest status → account updates live.</p>
 <p><strong>Deposit / withdraw:</strong> deposit USDC from Arbitrum (bridge first if needed). Withdraw is signed by the main wallet and shows the withdrawal fee.</p>
-<h3 id="53-requirements">5.3 Requirements</h3>
+<h3 id="73-requirements">7.3 Requirements</h3>
 <ul>
-<li>T1: Market data and orders go directly to Hyperliquid. Trading must work even if the Novra backend is down.</li>
-<li>T2: The agent key is stored per device. Settings has "Revoke / rotate".</li>
+<li>T1: Market data and orders go directly to the venue. Trading must work even if the Novra backend is down.</li>
+<li>T2: The agent key is stored per device. Account has "Revoke / rotate".</li>
 <li>T3: If the builder approval is missing or revoked, re-prompt with an explanation. Never fail silently.</li>
 <li>T4: Report per-order errors from batch responses individually.</li>
 <li>T5: Show a liquidation-risk warning when the liquidation price is within 5% of mark.</li>
 </ul>
 <p><strong>Acceptance:</strong> after enabling trading, the user places market, limit and TP/SL orders, changes leverage, closes a position and withdraws, all with no backend call in the trading path.</p>
 <hr />
-<h2 id="6-invest-midas">6. Invest (Midas)</h2>
-<h3 id="61-screen-data-points">6.1 Screen data points</h3>
-<p><strong>Product list (<code>/invest</code>):</strong> name, token (e.g. mTBILL), class (Treasury / Yield strategy), current APY, NAV, TVL, risk label, KYC required (yes/no), min deposit, chains.</p>
-<p><strong>Product detail (<code>/invest/[product]</code>)</strong></p>
+<h2 id="8-invest-curated-real-world-assets">8. Invest (curated real-world assets)</h2>
+<p><strong>Promo headline:</strong> "Explore and invest in curated real-world assets". Sub-line: "Start growing wealth by investing in real assets."</p>
+<h3 id="81-categories">8.1 Categories</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed income and debt</td>
+<td>bonds and T-bills (e.g. Midas mTBILL), private credit</td>
+</tr>
+<tr>
+<td>Mutual funds</td>
+<td></td>
+</tr>
+<tr>
+<td>Index funds</td>
+<td></td>
+</tr>
+<tr>
+<td>ETFs</td>
+<td></td>
+</tr>
+<tr>
+<td>Pre-IPOs</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-screen-data-points">8.2 Screen data points</h3>
+<p><strong>Deal list (<code>/invest</code>):</strong> deal name, category, issuer, ROI / current APY, minimum ticket, risk label, KYC required (yes/no), chains. Filter by category.</p>
+<p><strong>Deal page (<code>/invest/[deal]</code>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deal details</td>
+<td>name of deal, issuer, description, underlying, <strong>minimum investment ticket</strong>, <strong>ROI</strong> (with APY / NAV history chart), <strong>liquidation terms</strong>, <strong>distribution timelines</strong>, fees (deposit fee, instant fee), redemption time (instant vs request)</td>
+</tr>
+<tr>
+<td>Deal docs</td>
+<td>downloadable documents (term sheet, prospectus, audits)</td>
+</tr>
+<tr>
+<td>Invest form</td>
+<td>payment token, amount, est. tokens received (NAV − fees), instant vs request option (instant if within daily limit), minimum ticket check, <strong>Invest</strong> button</td>
+</tr>
+<tr>
+<td>Withdraw form</td>
+<td>amount, output token, est. received, instant vs request, any lock-up from the liquidation terms</td>
+</tr>
+</tbody>
+</table>
+<p><strong>My investments (<code>/invest/mine</code>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List</td>
+<td>deal name, category, value, cost basis, ROI earned, status; category filter</td>
+</tr>
+<tr>
+<td>Allocation</td>
+<td>portfolio pie chart by category and by deal</td>
+</tr>
+<tr>
+<td>Deal view</td>
+<td>per-investment page with <strong>performance</strong> chart, distributions received and upcoming, pending requests (status, submitted date, expected settle), withdraw</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-flow">8.3 Flow</h3>
+<p>Eligibility check → (KYC if the deal requires it) → approve token → invest (instant, or request) → instant: balance updates / request: shows as <strong>Pending</strong> until settled (notified).</p>
+<h3 id="84-requirements">8.4 Requirements</h3>
+<ul>
+<li>I1: Read fees, min amount and daily limit on-chain before quoting. Default to "request" when instant isn't possible, and explain why.</li>
+<li>I2: Pending requests are visible in Invest, Home and Portfolio, with status changes pushed live (SSE).</li>
+<li>I3: KYC flow is embedded (vendor SDK). The status is visible in Account.</li>
+<li>I4: Liquidation terms and lock-ups are shown before the Invest button, not only in the docs.</li>
+</ul>
+<p><strong>Acceptance:</strong> a user invests instantly in one deal, submits one request, sees it pending and then settled, sees it in My investments with performance, and withdraws.</p>
+<hr />
+<h2 id="9-earn-vaults">9. Earn (vaults)</h2>
+<p><strong>Headline:</strong> "Earn stable yield on idle balance". Users <strong>explore vaults</strong> that pay a <strong>fixed APY</strong> from DeFi and RWA strategies (e.g. "Vault · earn 7% APY").</p>
+<h3 id="91-screen-data-points">9.1 Screen data points</h3>
+<p><strong>Vault list (<code>/earn</code>):</strong> vault name, asset (USDC, USDe…), <strong>fixed APY</strong>, strategy type (DeFi / RWA), term or maturity date and days left, TVL / liquidity, chain, risk badge.</p>
+<p><strong>Vault page (<code>/earn/[vault]</code>)</strong></p>
 <table>
 <thead>
 <tr>
@@ -298,68 +522,33 @@
 <tbody>
 <tr>
 <td>Overview</td>
-<td>description, underlying, issuer, APY history chart, NAV history, fees (deposit fee, instant fee), redemption time (instant vs request)</td>
+<td>strategy description, APY, term, underlying, risks</td>
 </tr>
 <tr>
 <td>Deposit form</td>
-<td>payment token, amount, est. tokens received (NAV − fees), instant vs request option (instant if within daily limit), min amount check</td>
+<td>token in, amount, <strong>amount at maturity / projected yield</strong>, fixed APY locked, price impact, fees, gas</td>
 </tr>
 <tr>
 <td>Redeem form</td>
-<td>amount, output token, est. received, instant vs request</td>
+<td>amount, est. received; early redemption at market price (may differ from locked APY); redeem after maturity (no fee)</td>
 </tr>
 <tr>
 <td>My position</td>
-<td>balance, current value, cost basis, yield earned, pending requests (status, submitted date, expected settle)</td>
+<td>deposited, value now, value at maturity, maturity countdown, yield earned</td>
 </tr>
 </tbody>
 </table>
-<h3 id="62-flow">6.2 Flow</h3>
-<p>Eligibility check → (KYC if required) → approve token → deposit (instant, or request) → instant: balance updates / request: shows as <strong>Pending</strong> until settled (notified).</p>
-<h3 id="63-requirements">6.3 Requirements</h3>
+<p>Fixed-term vaults are built on <strong>Pendle PT</strong> (buy PT = deposit, sell PT early or redeem at maturity).</p>
+<h3 id="92-requirements">9.2 Requirements</h3>
 <ul>
-<li>I1: Read fees, min amount and daily limit on-chain before quoting. Default to "request" when instant isn't possible, and explain why.</li>
-<li>I2: Pending requests are visible in Invest and in Portfolio, with status changes pushed live (SSE).</li>
-<li>I3: KYC flow is embedded (vendor SDK). The status is visible in Settings.</li>
-</ul>
-<p><strong>Acceptance:</strong> a user deposits instantly into one product, submits one request deposit, sees it pending and then settled, and redeems.</p>
-<hr />
-<h2 id="7-earn-pendle-pt">7. Earn (Pendle PT)</h2>
-<h3 id="71-screen-data-points">7.1 Screen data points</h3>
-<p><strong>Markets list (<code>/earn</code>):</strong> asset (USDC, USDe…), <strong>fixed APY</strong>, maturity date, days left, liquidity, chain, underlying class badge.</p>
-<p><strong>Market detail (<code>/earn/[market]</code>)</strong></p>
-<table>
-<thead>
-<tr>
-<th>Block</th>
-<th>Fields</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Buy form</td>
-<td>token in, amount, PT received, <strong>amount at maturity</strong>, fixed APY locked, price impact, swap fee, gas</td>
-</tr>
-<tr>
-<td>Position</td>
-<td>PT held, value now, value at maturity, maturity countdown</td>
-</tr>
-<tr>
-<td>Actions</td>
-<td>sell before maturity (market price, may differ from locked APY); redeem after maturity (no fee)</td>
-</tr>
-</tbody>
-</table>
-<h3 id="72-requirements">7.2 Requirements</h3>
-<ul>
-<li>E1: Always show "Fixed APY applies only if held to maturity" on the buy and sell forms.</li>
+<li>E1: Always show "Fixed APY applies only if held to maturity" on the deposit and redeem forms.</li>
 <li>E2: Show a warning above 1% price impact. Block above 5% unless the user confirms.</li>
 <li>E3: Send notifications 7 days and 1 day before maturity, and at maturity ("Redeem now").</li>
 <li>E4: Validate the router address in returned calldata against the allowlist.</li>
 </ul>
-<p><strong>Acceptance:</strong> a user buys a PT, sees the amount at maturity, sells part early, and redeems after maturity (tested on a fork).</p>
+<p><strong>Acceptance:</strong> a user deposits into a vault, sees the amount at maturity, redeems part early, and redeems after maturity (tested on a fork). Positions show in Earn, Home and Portfolio.</p>
 <hr />
-<h2 id="8-portfolio-portfolio">8. Portfolio (<code>/portfolio</code>)</h2>
+<h2 id="10-portfolio-portfolio">10. Portfolio (<code>/portfolio</code>)</h2>
 <table>
 <thead>
 <tr>
@@ -369,12 +558,16 @@
 </thead>
 <tbody>
 <tr>
-<td>Summary</td>
-<td>total value, 24h change, available cash (USDC per venue/chain)</td>
+<td>Account summary</td>
+<td><strong>total balance</strong>, <strong>available balance to deploy</strong> (idle USDC per venue/chain), 24h change</td>
+</tr>
+<tr>
+<td>PnL</td>
+<td>total PnL with a <strong>timeline chart</strong> (1D, 1W, 1M, 1Y, All)</td>
 </tr>
 <tr>
 <td>Allocation</td>
-<td>by asset class (crypto, US stocks, commodities, FX, treasury, yield, stable yield) and by product</td>
+<td>assets allocated across products (Trade, Stocks, Invest, Earn, idle), and by asset class (crypto, US stocks, commodities, FX, fixed income, funds, pre-IPO, stable yield)</td>
 </tr>
 <tr>
 <td>Positions</td>
@@ -382,11 +575,11 @@
 </tr>
 <tr>
 <td>Pending</td>
-<td>Midas requests, bridges in progress, PTs near maturity</td>
+<td>invest requests, bridges in progress, vaults near maturity</td>
 </tr>
 <tr>
 <td>History</td>
-<td>fills, deposits, withdrawals, redemptions, PT trades, filters by product, date, CSV export</td>
+<td>fills, deposits, withdrawals, transfers, investments, redemptions, vault deposits; filters by product, date, CSV export</td>
 </tr>
 </tbody>
 </table>
@@ -396,10 +589,48 @@
 <li>P2: Totals are labeled as estimates when any source is stale.</li>
 </ul>
 <hr />
-<h2 id="9-settings">9. Settings</h2>
-<p>Linked wallets, KYC status + start KYC, Hyperliquid agent (revoke/rotate), builder fee approval (current max, revoke), accepted disclosures, notification channels (email, Telegram, browser notifications) and thresholds, referral code and stats.</p>
+<h2 id="11-account-account">11. Account (<code>/account</code>)</h2>
+<p>Replaces the separate Settings page.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account details</td>
+<td>full name, contact info (email, phone)</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>password, 2FA, reset / recovery</td>
+</tr>
+<tr>
+<td>KYC</td>
+<td>status, start or resume KYC</td>
+</tr>
+<tr>
+<td>Wallet</td>
+<td>wallet address (copy, explorer link), linked wallets, wallet type and backup</td>
+</tr>
+<tr>
+<td>Trading permissions</td>
+<td>Hyperliquid agent (revoke/rotate), builder fee approval (current max, revoke), accepted disclosures</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>channels (email, Telegram, browser notifications) and thresholds</td>
+</tr>
+<tr>
+<td>Referral</td>
+<td>referral code and stats</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="10-notifications-v1">10. Notifications (v1)</h2>
+<h2 id="12-notifications-v1">12. Notifications (v1)</h2>
 <table>
 <thead>
 <tr>
@@ -413,11 +644,11 @@
 <td>in-site toast + browser notification + Telegram/email</td>
 </tr>
 <tr>
-<td>Midas request approved / rejected</td>
+<td>Invest request approved / rejected, distribution paid</td>
 <td>in-site + email</td>
 </tr>
 <tr>
-<td>PT maturity: 7d, 1d, matured</td>
+<td>Vault maturity: 7d, 1d, matured</td>
 <td>in-site + email</td>
 </tr>
 <tr>
@@ -425,15 +656,60 @@
 <td>in-site</td>
 </tr>
 <tr>
-<td>Market opens (opt-in, per stock)</td>
+<td>Market opens (opt-in, per followed stock)</td>
 <td>browser notification or email</td>
 </tr>
 </tbody>
 </table>
 <p>There is no native app, so there are no app push notifications. Browser notifications (Web Push) need the user's permission and on iOS only work after "add to home screen" (G10). Anything critical (liquidation risk, maturity) must also go by <strong>email or Telegram</strong>, not only browser notifications. In-site toasts only reach users who have the site open.</p>
 <hr />
-<h2 id="11-analytics-events-minimum">11. Analytics events (minimum)</h2>
-<p><code>wallet_connected</code>, <code>session_created</code>, <code>kyc_started</code> / <code>kyc_completed</code>, <code>trading_enabled</code> (venue), <code>deposit_completed</code> (venue, amount), <code>order_submitted</code> / <code>order_failed</code> (venue, class, type, error code), <code>invest_deposit</code> (product, mode), <code>earn_buy</code> (market), <code>withdraw_completed</code>, <code>signature_rejected</code> (step). No private keys or full addresses go to analytics. Use hashed wallet id.</p>
+<h2 id="13-analytics-events-minimum">13. Analytics events (minimum)</h2>
+<p><code>wallet_connected</code>, <code>session_created</code>, <code>kyc_started</code> / <code>kyc_completed</code> / <code>kyc_skipped</code>, <code>trading_enabled</code> (venue), <code>deposit_completed</code> (venue, amount), <code>transfer_completed</code>, <code>order_submitted</code> / <code>order_failed</code> (venue, class, type, error code), <code>invest_deposit</code> (deal, category, mode), <code>earn_deposit</code> (vault), <code>withdraw_completed</code>, <code>token_followed</code>, <code>banner_clicked</code> (campaign), <code>signature_rejected</code> (step). No private keys or full addresses go to analytics. Use hashed wallet id.</p>
+<hr />
+<h2 id="14-references">14. References</h2>
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://app.ondo.finance/">app.ondo.finance</a></td>
+<td>Stocks: token lists, token page</td>
+</tr>
+<tr>
+<td><a href="https://www.ether.fi/">ether.fi</a></td>
+<td>vaults, account overview</td>
+</tr>
+<tr>
+<td><a href="https://grvt.io/">grvt.io</a></td>
+<td>trading UI</td>
+</tr>
+<tr>
+<td><a href="https://www.tria.so/">tria.so</a></td>
+<td>self-custodial account, home</td>
+</tr>
+<tr>
+<td><a href="https://phantom.com/">phantom.com</a></td>
+<td>wallet, activity, onboarding</td>
+</tr>
+<tr>
+<td><a href="https://www.kast.xyz/">kast.xyz</a></td>
+<td>account, deposit and transfer</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="15-open-questions">15. Open questions</h2>
+<ol>
+<li><strong>Invest venues:</strong> Midas covers T-bills. Which partners supply private credit, mutual funds, index funds, ETFs and pre-IPO deals?</li>
+<li><strong>Earn vaults:</strong> are all vaults Pendle PT fixed-term, or are there open-ended vaults (e.g. a 7% APY vault with no maturity)? Who runs the RWA strategies?</li>
+<li><strong>Pre-IPOs and ETFs</strong> appear in both the Markets bar (trading) and Invest (deals). Which product owns them?</li>
+<li><strong>Password and 2FA:</strong> Privy logins are email / social / wallet. Is there a Novra password, or does "password" mean the Privy login method?</li>
+<li><strong>Transfer:</strong> between products only, or also out to external addresses?</li>
+</ol>
   </article>
 </main>
 

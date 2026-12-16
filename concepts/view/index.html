@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare · Novra design concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .vw { min-height: 100svh; display: flex; flex-direction: column; background: #e9e9e4; }
+  .vw-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: var(--ink); color: var(--on-ink); flex-wrap: wrap; }
+  .vw-bar .nc-brand { color: var(--on-ink); font-size: 17px; }
+  .vw-bar .nc-brand svg { width: 24px; height: 24px; }
+  .vw-pages { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .vw-pages a { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; color: var(--on-ink-muted); font-weight: var(--weight-medium); font-size: 14px; white-space: nowrap; }
+  .vw-pages a:hover { color: var(--on-ink); }
+  .vw-pages a.active { background: var(--ink-raised); color: var(--on-ink); }
+  .vw-vars { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--ink-raised); }
+  .vw-vars a { height: 30px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; color: var(--on-ink-muted); font-size: 13px; font-weight: var(--weight-medium); white-space: nowrap; }
+  .vw-vars a.active { background: var(--accent1); color: var(--on-accent); }
+  .vw-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; padding: 24px; align-items: start; }
+  .vw-stage { display: flex; gap: 24px; align-items: flex-start; min-width: 0; }
+  .vw-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .vw-col .cap { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--neutral2); font-weight: var(--weight-medium); }
+  .vw-col .cap a { color: var(--neutral1); text-decoration: underline; }
+  .vw-desk { flex: 1; }
+  .vw-dframe { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: var(--bg-page); box-shadow: 0 30px 60px -30px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); }
+  .vw-dframe .chrome { height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #f1f1ee; border-bottom: 1px solid var(--surface3); }
+  .vw-dframe .chrome i { width: 9px; height: 9px; border-radius: 50%; background: #d4d4ce; }
+  .vw-dframe .vp { position: relative; overflow: hidden; }
+  .vw-dframe iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+  .vw-phone { width: 300px; flex-shrink: 0; }
+  .vw-pframe { position: relative; width: 300px; height: 649px; border-radius: 44px; padding: 10px; background: #111; box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
+  .vw-pframe .scr { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: var(--bg-page); }
+  .vw-pframe iframe { position: absolute; top: 0; left: 0; width: 390px; height: 876px; border: 0; transform: scale(0.7179); transform-origin: 0 0; }
+  .vw-info { position: sticky; top: 84px; }
+  .vw-info .nc-card { padding: 22px; }
+  .vw-info ol { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 12px; }
+  .vw-info li { counter-increment: p; display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14px; line-height: 20px; }
+  .vw-info li::before { content: counter(p); width: 24px; height: 24px; border-radius: 50%; background: var(--accent1); display: grid; place-items: center; font-size: 12px; font-weight: var(--weight-medium); }
+  @media (max-width: 1280px) { .vw-body { grid-template-columns: minmax(0, 1fr); } .vw-info { position: static; } }
+  @media (max-width: 900px) { .vw-stage { flex-direction: column; align-items: center; } .vw-desk { width: 100%; } .vw-body { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="vw">
+  <div class="vw-bar">
+    <a class="nc-brand" href="/concepts/" id="brand"></a>
+    <nav class="vw-pages" id="pages"></nav>
+    <span class="grow"></span>
+    <nav class="vw-vars" id="vars"></nav>
+  </div>
+  <div class="vw-body">
+    <div class="vw-stage">
+      <div class="vw-col vw-desk"><div class="cap"><span>Desktop · 1440 px</span><a id="open-d" target="_blank">Open full page ↗</a></div>
+        <div class="vw-dframe"><div class="chrome"><i></i><i></i><i></i></div><div class="vp" id="vp"><iframe id="fd" title="Desktop preview"></iframe></div></div></div>
+      <div class="vw-col vw-phone"><div class="cap"><span>Mobile · 390 px</span><a id="open-m" target="_blank">Open ↗</a></div>
+        <div class="vw-pframe"><div class="scr"><iframe id="fm" title="Mobile preview"></iframe></div></div></div>
+    </div>
+    <aside class="vw-info" id="info"></aside>
+  </div>
+</div>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const { PAGES, ONBOARDING, esc, N } = NC;
+  document.documentElement.classList.remove('nc-embed');
+  document.getElementById('brand').innerHTML = N.brandMark + '<span>Concepts</span>';
+  const q = new URLSearchParams(location.search);
+  const pageId = q.get('page') || 'dashboard';
+  const all = PAGES.concat([{ id: 'onboarding', name: 'Onboarding', variations: [{ id: 'a', name: 'Full flow', ref: ONBOARDING.ref, url: ONBOARDING.url, points: [
+    'Built in the Dashboard A (Kast) style: one focused card per step on a dark brand backdrop.',
+    'Privy handles sign-up and login (email code, Google, Apple, or an existing wallet) and creates the embedded wallet.',
+    'Every case is reachable from the "Cases" switcher: blocked region, wrong code, rejected signature, sanctioned wallet, KYC skipped / pending / failed, no funds and wrong chain.'] }] }]);
+  const page = all.find(p => p.id === pageId) || all[0];
+  const v = page.variations.find(x => x.id === q.get('v')) || page.variations[0];
+  const src = `/concepts/${page.id}/${v.id}/`;
+  document.title = `${page.name} ${v.id.toUpperCase()} · Novra concepts`;
+  document.getElementById('pages').innerHTML = all.map(p => `<a class="${p.id === page.id ? 'active' : ''}" href="?page=${p.id}&v=${p.id === page.id ? v.id : 'a'}">${p.name}</a>`).join('');
+  document.getElementById('vars').innerHTML = page.variations.map(x => `<a class="${x.id === v.id ? 'active' : ''}" href="?page=${page.id}&v=${x.id}">${x.id.toUpperCase()} · ${esc(x.name)}</a>`).join('');
+  const fd = document.getElementById('fd'), fm = document.getElementById('fm'), vp = document.getElementById('vp');
+  fd.src = src + '?embed'; fm.src = src + '?embed';
+  document.getElementById('open-d').href = src; document.getElementById('open-m').href = src;
+  function fit() { const s = vp.clientWidth / 1440; fd.style.transform = `scale(${s})`; vp.style.height = (900 * s) + 'px'; }
+  addEventListener('resize', fit); fit();
+  document.getElementById('info').innerHTML = `<div class="nc-card">
+    <div class="nc-eyebrow">${esc(page.name)} · Variation ${v.id.toUpperCase()}</div>
+    <div class="nc-h2 mt-8">${esc(v.name)}</div>
+    <div class="t-small n2 mt-8">Reference: <a class="n1" style="text-decoration:underline" href="${v.url}" target="_blank" rel="noopener">${esc(v.ref)}</a> · Novra branding as the base</div>
+    <div class="t-label-sm mt-20">What it takes from ${esc(v.ref)}</div>
+    <ol>${v.points.map(p => `<li><span>${esc(p)}</span></li>`).join('')}</ol>
+  </div>`;
+})();
+</script>
+</body>
+</html>

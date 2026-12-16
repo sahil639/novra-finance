@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard C · Wallet view · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .wv { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .wv-bal { text-align: center; padding: 12px 0 4px; }
+  .wv-bal .acct { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 4px; border-radius: 999px; background: var(--surface1); border: 1px solid var(--surface3); font-size: 13px; font-weight: var(--weight-medium); }
+  .wv-bal .acct .nc-avatar { width: 26px; height: 26px; font-size: 10px; }
+  .wv-big { font-family: var(--font-display); font-size: 60px; line-height: 64px; letter-spacing: -0.04em; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; margin-top: 18px; }
+  .wv-big .c { color: var(--neutral3); }
+  .wv-chg { display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 15px; font-weight: var(--weight-medium); }
+  .wv-chg .p { padding: 2px 8px; border-radius: 999px; background: var(--success-secondary); }
+  .wv-qa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .wv-qa button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 12px; border-radius: 20px; background: var(--surface1); border: 1px solid var(--surface3); font-size: 13px; font-weight: var(--weight-medium); transition: transform var(--duration-fast), background var(--duration-fast); }
+  .wv-qa button:hover { background: var(--surface1-hovered); transform: translateY(-1px); }
+  .wv-qa button i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); font-style: normal; }
+  .wv-qa button.primary i { background: var(--accent1); }
+  .wv-alloc { padding: 16px 18px; }
+  .wv-alloc .nc-bar { height: 10px; }
+  .wv-alloc .lg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--neutral2); }
+  .wv-alloc .lg span { display: inline-flex; align-items: center; gap: 6px; }
+  .wv-alloc .lg b { color: var(--neutral1); font-weight: var(--weight-medium); }
+  .wv-promo { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; border-radius: 20px; background: var(--ink); color: var(--on-ink); position: relative; overflow: hidden; isolation: isolate; }
+  .wv-promo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 140% at 100% 50%, rgba(220,255,52,.4), transparent 60%); }
+  .wv-promo .art { width: 52px; height: 52px; border-radius: 16px; background: var(--accent1); color: var(--on-accent); display: grid; place-items: center; flex-shrink: 0; }
+  .wv-promo .x { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); color: var(--on-ink); flex-shrink: 0; }
+  .wv-list { padding: 4px 0 8px; }
+  .wv-tabs { padding: 0 18px; }
+  .wv-tabs button { font-size: 15px; }
+  .wv-item { display: flex; align-items: center; gap: 12px; padding: 12px 18px; transition: background var(--duration-fast); }
+  .wv-item:hover { background: var(--surface1-hovered); }
+  .wv-item .pi { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); flex-shrink: 0; }
+  .wv-ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wv-sub { font-size: 12px; color: var(--neutral3); font-weight: var(--weight-medium); padding: 12px 18px 2px; }
+  .wv-sec { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+  .wv-sec + .wv-sec { border-top: 1px solid var(--surface3); }
+  .wv-status { display: flex; gap: 6px; flex-wrap: wrap; }
+  .wv-status span { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--surface2); font-size: 12px; font-weight: var(--weight-medium); }
+  .wv-status span.ok { background: var(--success-secondary); color: var(--success); }
+  .wv-status span.todo { background: var(--accent1); color: var(--on-accent); }
+  @media (max-width: 767px) {
+    .wv { gap: 16px; }
+    .wv-big { font-size: 44px; line-height: 48px; margin-top: 14px; }
+    .wv-qa { gap: 8px; }
+    .wv-qa button { background: none; border: 0; padding: 0; }
+    .wv-qa button i { width: 54px; height: 54px; background: var(--surface1); border: 1px solid var(--surface3); }
+    .wv-qa button.primary i { background: var(--accent1); border-color: var(--accent1); }
+    .wv-item, .wv-sub { padding-left: 16px; padding-right: 16px; }
+    .wv-tabs { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const { icon, user, products, balance, holdings, activity, ACT_ICON, coin, money, pct, cls, allocBar, esc, href, toast, sheet } = NC;
+  const v = 'c';
+  const main = NC.shell({ page: 'dashboard', v, shell: 'topnav', actions: '' });
+  const prodHref = id => href(id === 'cash' || id === 'trade' || id === 'stocks' ? 'portfolio' : id, v);
+
+  const pill = a => a.status === 'pending' ? `<span class="nc-pill warn">${icon('clock', 11)}Pending</span>` : a.status === 'failed' ? `<span class="nc-pill bad">Failed</span>` : '';
+  const tabs = {
+    Products: () => products.map(p => `<a class="wv-item" href="${prodHref(p.id)}">
+        <span class="pi" style="${p.id === 'earn' ? 'background:var(--accent1)' : p.id === 'trade' ? 'background:var(--ink);color:var(--accent1)' : ''}">${icon(p.icon, 18)}</span>
+        <span class="col grow" style="min-width:0"><b class="t-label">${p.name}</b><span class="t-caption n2 wv-ell">${p.desc} · ${p.venue}</span></span>
+        <span class="col" style="align-items:flex-end"><b class="t-label num">${money(p.value)}</b><span class="t-caption ${p.chg ? cls(p.chg) : 'n3'}">${p.chg ? pct(p.chg) : p.pct.toFixed(0) + '% of balance'}</span></span></a>`).join(''),
+    Holdings: () => holdings.slice().sort((a, b) => b.value - a.value).map(h => `<a class="wv-item" href="${href('portfolio', v)}">${coin(h.id, 'lg')}
+        <span class="col grow" style="min-width:0"><b class="t-label">${esc(h.name)}</b><span class="t-caption n2 wv-ell">${h.qty.toLocaleString('en-US')} ${esc(h.sym)} · ${esc(h.product)}</span></span>
+        <span class="col" style="align-items:flex-end"><b class="t-label num">${money(h.value)}</b><span class="t-caption ${cls(h.chg)}">${h.chg ? pct(h.chg) : '—'}</span></span></a>`).join(''),
+    Activity: () => {
+      const g = {}; activity.forEach(a => { const d = a.when.split(',')[0]; (g[d] = g[d] || []).push(a); });
+      return Object.keys(g).map(d => `<div class="wv-sub">${esc(d)}</div>` + g[d].map(a => `<a class="wv-item" href="#" data-act>
+        <span class="pi">${a.coin ? coin(a.coin) : icon(ACT_ICON[a.kind] || 'activity', 18)}</span>
+        <span class="col grow" style="min-width:0"><span class="row gap-8"><b class="t-label wv-ell">${esc(a.title)}</b>${pill(a)}</span><span class="t-caption n2 wv-ell">${esc(a.sub)}${a.note ? ' · ' + esc(a.note) : ''}</span></span>
+        <span class="col" style="align-items:flex-end;flex-shrink:0"><b class="t-label ${a.amount > 0 ? 'up' : ''}" style="font-variant-numeric:tabular-nums">${a.amount ? money(a.amount, { sign: true }) : '—'}</b><span class="t-caption n3">${esc(a.product)}</span></span></a>`).join('')).join('');
+    },
+  };
+
+  const sec = [['KYC', 'Verified', 'ok'], ['2FA', 'On', 'ok'], ['Password', 'Set', 'ok'], ['Wallet', 'Backed up', 'ok'], ['Passkey', 'Add', 'todo']];
+
+  main.innerHTML = `<div class="wv">
+    <section class="wv-bal">
+      <a class="acct" href="${href('profile', v)}"><span class="nc-avatar">${user.initials}</span>${user.name} · ${user.walletShort}${icon('copy', 14)}</a>
+      <div class="wv-big">${money(balance.total, { split: true })}</div>
+      <div class="wv-chg up"><span>+${money(balance.d24)}</span><span class="p">${pct(balance.d24pct)}</span><span class="n3" style="font-weight:485">24h</span></div>
+    </section>
+    <section class="wv-qa">
+      <button class="primary" data-deposit><i>${icon('plus', 20)}</i>Deposit</button>
+      <button data-transfer><i>${icon('send', 20)}</i>Transfer</button>
+      <button data-withdraw><i>${icon('arrowUpRight', 20)}</i>Withdraw</button>
+      <button data-receive><i>${icon('qr', 20)}</i>Receive</button>
+    </section>
+    <section class="nc-card wv-alloc">
+      <div class="row between"><span class="t-label-sm">Allocation</span><span class="t-caption n2">${money(balance.available)} ready to deploy</span></div>
+      <div class="mt-12">${allocBar(products)}</div>
+      <div class="lg">${products.map(p => `<span><i class="nc-sw" style="background:${p.color}"></i>${p.name} <b>${p.pct.toFixed(0)}%</b></span>`).join('')}</div>
+    </section>
+    <section class="wv-promo">
+      <span class="art">${icon('invest', 24)}</span>
+      <span class="col grow" style="min-width:0"><span class="nc-eyebrow" style="color:var(--accent1)">New · Pre-IPO</span><b class="t-label">Northwind Logistics pre-IPO is open</b><span class="t-caption" style="color:var(--on-ink-muted)">From $10,000 · until Jan 31</span></span>
+      <a class="nc-btn lime sm hide-m" href="${href('invest', v)}">View</a>
+      <button class="x" aria-label="Dismiss" data-dismiss>${icon('close', 12)}</button>
+    </section>
+    <section class="nc-card wv-list">
+      <div class="nc-tabs wv-tabs" role="tablist">${Object.keys(tabs).map((t, i) => `<button role="tab" class="${i ? '' : 'active'}" data-tab="${t}">${t}</button>`).join('')}</div>
+      <div id="wv-panel"></div>
+    </section>
+    <section class="nc-card" style="padding:4px 0">
+      <a class="wv-sec" href="${href('profile', v)}"><span class="nc-avatar">${user.initials}</span><span class="col grow" style="min-width:0"><b class="t-label">${user.name}</b><span class="t-caption n2 wv-ell">${user.email} · ${user.phone}</span></span>${icon('chevronRight', 16)}</a>
+      <div class="wv-sec"><span class="pi" style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface2)">${icon('shield', 16)}</span><div class="wv-status grow">${sec.map(([k, s, c]) => `<span class="${c}">${icon(c === 'ok' ? 'check' : 'plus', 12)}${k} · ${s}</span>`).join('')}</div></div>
+    </section>
+  </div>`;
+
+  const panel = main.querySelector('#wv-panel');
+  const show = t => { panel.innerHTML = tabs[t](); main.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === t)); };
+  show('Products');
+
+  main.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]'); if (t) show(t.dataset.tab);
+    if (e.target.closest('[data-dismiss]')) e.target.closest('.wv-promo').remove();
+    if (e.target.closest('[data-act]')) { e.preventDefault(); toast('Opens the transaction detail'); }
+    if (e.target.closest('[data-transfer]')) transfer();
+    if (e.target.closest('[data-withdraw]')) toast('Opens withdraw: address, chain, amount, fee');
+    if (e.target.closest('[data-receive]')) receive();
+  });
+
+  function transfer() {
+    const opts = products.map(p => `<option>${p.name} · ${money(p.value)}</option>`).join('');
+    sheet(`<div class="row between"><div class="nc-h2">Transfer</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+      <p class="t-small n2 mt-4">Move USDC between your products. No fee inside Novra.</p>
+      <div class="col gap-12 mt-16">
+        <label class="col gap-6"><span class="nc-label">From</span><select class="nc-input">${opts.replace('<option>Cash', '<option selected>Cash')}</select></label>
+        <label class="col gap-6"><span class="nc-label">To</span><select class="nc-input">${opts.replace('<option>Invest', '<option selected>Invest')}</select></label>
+        <div class="nc-amount"><span class="num" style="font-size:28px;color:var(--neutral3)">$</span><input value="2,000" inputmode="decimal" aria-label="Amount"><button class="nc-pill">Max</button></div>
+        <div class="nc-kv"><span>Novra fee</span><span>$0.00</span></div>
+        <button class="nc-btn lime lg full" data-close>Transfer $2,000</button>
+      </div>`);
+  }
+  function receive() {
+    sheet(`<div class="row between"><div class="nc-h2">Receive</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+      <div class="col gap-12 mt-16" style="align-items:center;text-align:center">
+        <div style="width:180px;height:180px;border-radius:20px;background:var(--surface2);display:grid;place-items:center">${icon('qr', 120)}</div>
+        <div class="t-small n2">Your Novra wallet · Arbitrum, Base, Ethereum</div>
+        <div class="num" style="font-size:15px;word-break:break-all">${user.wallet}</div>
+        <button class="nc-btn ink full" data-close>${icon('copy', 16)}Copy address</button>
+        <div class="t-caption n3">Send only USDC or supported tokens. Other chains are bridged on deposit.</div>
+      </div>`);
+  }
+})();
+</script>
+</body>
+</html>

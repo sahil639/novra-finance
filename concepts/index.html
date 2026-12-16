@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Novra · Design concepts</title>
+<meta name="description" content="Three design variations for Dashboard, Invest, Earn, Portfolio and Profile, plus the onboarding flow.">
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .gx { max-width: 1200px; margin: 0 auto; padding: 32px 24px 96px; }
+  .gx-hero { border-radius: 28px; padding: 40px; }
+  .gx-hero h1 { font-family: var(--font-display); font-size: 48px; line-height: 52px; letter-spacing: -0.035em; font-weight: var(--weight-medium); max-width: 720px; }
+  .gx-page { margin-top: 40px; }
+  .gx-var { display: flex; flex-direction: column; gap: 10px; padding: 20px; transition: transform var(--duration), box-shadow var(--duration); }
+  .gx-var:hover { transform: translateY(-2px); box-shadow: var(--shadow-large); }
+  .gx-var ol { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; line-height: 18px; color: var(--neutral2); }
+  .gx-letter { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--accent1); font-family: var(--font-display); font-weight: var(--weight-medium); font-size: 17px; }
+  @media (max-width: 767px) { .gx-hero { padding: 24px; } .gx-hero h1 { font-size: 32px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<div class="gx">
+  <div class="row between"><a class="nc-brand" id="brand" href="/"></a><a class="nc-btn ghost sm" href="/prd">Read the PRD</a></div>
+  <section class="gx-hero nc-ink mt-24 nc-banner" style="min-height:0">
+    <div class="nc-eyebrow" style="color:var(--accent1)">Design concepts · Dec 2026</div>
+    <h1 class="mt-12">Three directions for every core page</h1>
+    <p class="mt-12 muted" style="max-width:640px;font-size:16px;line-height:24px">Each variation keeps the Novra brand (lime on ink, Inter Tight) and borrows layout and UX from one competitor. Every page works on desktop and mobile. Open “Compare” to see both sizes side by side.</p>
+    <div class="row gap-8 mt-24 wrap"><a class="nc-btn lime" href="/concepts/view/?page=dashboard&v=a">Start comparing</a><a class="nc-btn" style="background:rgba(255,255,255,.12);color:#fff" href="/concepts/onboarding/a/">Try the onboarding flow</a></div>
+  </section>
+  <div id="list"></div>
+</div>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const { PAGES, esc, N, icon } = NC;
+  document.documentElement.classList.remove('nc-embed');
+  document.getElementById('brand').innerHTML = N.brandMark + '<span>novra</span>';
+  const card = (p, v) => `<div class="nc-card gx-var">
+    <div class="row gap-12"><span class="gx-letter">${v.id.toUpperCase()}</span><div class="col grow"><b class="t-h5">${esc(v.name)}</b><span class="t-small n2">Reference: ${esc(v.ref)}</span></div></div>
+    <ol>${v.points.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <div class="row gap-8 mt-8"><a class="nc-btn ink sm" href="/concepts/view/?page=${p.id}&v=${v.id}">Compare</a><a class="nc-btn ghost sm" href="/concepts/${p.id}/${v.id}/">Open page</a></div>
+  </div>`;
+  document.getElementById('list').innerHTML = PAGES.map(p => `<section class="gx-page">
+      <div class="nc-sec-head"><div><h2>${esc(p.name)}</h2><div class="t-small n2">${esc(p.sub)}</div></div></div>
+      <div class="nc-grid nc-g3">${p.variations.map(v => card(p, v)).join('')}</div>
+    </section>`).join('') + `<section class="gx-page"><div class="nc-sec-head"><div><h2>Onboarding</h2><div class="t-small n2">Every case, built in the Dashboard A style</div></div></div>
+      <a class="nc-card gx-var" href="/concepts/onboarding/a/" style="max-width:520px"><div class="row gap-12"><span class="gx-letter">${icon('userCheck', 18)}</span><div class="col grow"><b class="t-h5">Full onboarding flow</b><span class="t-small n2">Welcome → Privy sign-up → wallet → terms → optional KYC → fund → Home</span></div>${icon('chevronRight', 18)}</div></a></section>`;
+})();
+</script>
+</body>
+</html>

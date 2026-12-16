@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onboarding · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  html.nc-root, html.nc-root body { background: var(--ink); }
+  .ob { position: relative; min-height: 100svh; display: grid; grid-template-columns: 400px minmax(0, 1fr); color: var(--on-ink); isolation: isolate; overflow: hidden; }
+  .ob::before { content: ""; position: fixed; inset: 0; z-index: -2; background: radial-gradient(70% 60% at 85% 0%, rgba(220,255,52,.28), transparent 60%), radial-gradient(60% 60% at 0% 100%, rgba(52,160,102,.35), transparent 60%), var(--ink); }
+  .ob::after { content: ""; position: fixed; inset: 0; z-index: -1; background: url("/assets/brand/grain.png"); background-size: 256px; mix-blend-mode: overlay; opacity: .5; pointer-events: none; }
+  .ob-side { padding: 32px 36px; display: flex; flex-direction: column; gap: 32px; border-right: 1px solid var(--ink-line); }
+  .ob-side .nc-brand { color: var(--on-ink); }
+  .ob-steps { display: flex; flex-direction: column; gap: 4px; }
+  .ob-step { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 14px; color: var(--on-ink-muted); font-weight: var(--weight-medium); }
+  .ob-step i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; border: 1px solid var(--ink-line); flex-shrink: 0; }
+  .ob-step.now { background: var(--ink-raised); color: var(--on-ink); }
+  .ob-step.now i { background: var(--accent1); color: var(--on-accent); border-color: var(--accent1); }
+  .ob-step.done i { background: rgba(220,255,52,.16); color: var(--accent1); border-color: transparent; }
+  .ob-step small { display: block; font-weight: 400; font-size: 12px; color: var(--on-ink-muted); }
+  .ob-side-foot { margin-top: auto; font-size: 12px; color: var(--on-ink-muted); line-height: 18px; }
+  .ob-stage { display: grid; place-items: center; padding: 48px 24px; min-width: 0; }
+  .ob-card { width: 100%; max-width: 460px; background: var(--surface1); color: var(--neutral1); border-radius: 28px; padding: 32px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 20px; animation: ob-in .35s var(--ease); }
+  .ob-card.dark { background: var(--ink-raised); color: var(--on-ink); border: 1px solid var(--ink-line); }
+  .ob-card.dark .n2 { color: var(--on-ink-muted); }
+  @keyframes ob-in { from { opacity: 0; transform: translateY(8px); } }
+  .ob-card h2 { font-family: var(--font-display); font-size: 28px; line-height: 32px; letter-spacing: -0.025em; font-weight: var(--weight-medium); }
+  .ob-hero h2 { font-size: 40px; line-height: 44px; letter-spacing: -0.035em; }
+  .ob-foot { display: flex; flex-direction: column; gap: 10px; }
+  .ob-ic { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--surface2); }
+  .ob-ic.lime { background: var(--accent1); color: var(--on-accent); }
+  .ob-ic.bad { background: var(--critical-secondary); color: var(--critical); }
+  .ob-ic.warn { background: var(--warning-secondary); color: var(--warning); }
+  .ob-ic.ok { background: var(--success-secondary); color: var(--success); }
+  .ob-method { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border-radius: 16px; border: 1px solid var(--surface3); background: var(--surface1); font-weight: var(--weight-medium); width: 100%; text-align: left; transition: background var(--duration-fast); }
+  .ob-method:hover { background: var(--surface2); }
+  .ob-method .wl { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #fff; }
+  .ob-or { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--neutral3); }
+  .ob-or::before, .ob-or::after { content: ""; flex: 1; height: 1px; background: var(--surface3); }
+  .ob-otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .ob-otp input { height: 58px; text-align: center; border-radius: 14px; border: 1px solid var(--surface3); background: var(--surface2); font-family: var(--font-display); font-size: 24px; color: var(--neutral1); outline: none; width: 100%; }
+  .ob-otp input:focus { border-color: var(--neutral1); background: var(--surface1); box-shadow: 0 0 0 3px var(--accent2); }
+  .ob-otp.err input { border-color: var(--critical); color: var(--critical); background: var(--critical-secondary); }
+  .ob-note { display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 18px; background: var(--surface2); }
+  .ob-note.bad { background: var(--critical-secondary); color: var(--critical); }
+  .ob-note.warn { background: var(--warning-secondary); color: var(--warning); }
+  .ob-note.ok { background: var(--success-secondary); color: var(--success); }
+  .ob-note svg { flex-shrink: 0; margin-top: 1px; }
+  .ob-sign { border-radius: 18px; border: 1px solid var(--surface3); overflow: hidden; }
+  .ob-sign .hd { background: var(--surface2); padding: 12px 16px; font-size: 12px; color: var(--neutral2); display: flex; justify-content: space-between; }
+  .ob-sign .bd { padding: 8px 16px 12px; }
+  .ob-check { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 20px; cursor: pointer; }
+  .ob-check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; flex-shrink: 0; }
+  .ob-spin { width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--surface3); border-top-color: var(--ink); animation: ob-spin 0.9s linear infinite; }
+  .ob-card.dark .ob-spin { border-color: var(--ink-line); border-top-color: var(--accent1); }
+  @keyframes ob-spin { to { transform: rotate(360deg); } }
+  .ob-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ob-tile { padding: 16px; border-radius: 16px; border: 1px solid var(--surface3); display: flex; flex-direction: column; gap: 10px; text-align: left; font-weight: var(--weight-medium); }
+  .ob-tile.on { border-color: var(--neutral1); box-shadow: 0 0 0 3px var(--accent2); }
+  .ob-drop { border: 1.5px dashed var(--surface3-solid); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: var(--surface2); }
+  .ob-selfie { width: 180px; height: 180px; margin: 0 auto; border-radius: 50%; border: 3px solid var(--accent1); display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, var(--surface2), var(--surface3-solid)); color: var(--neutral3); }
+  .ob-qr { width: 168px; height: 168px; padding: 10px; border-radius: 16px; background: #fff; border: 1px solid var(--surface3); display: grid; grid-template-columns: repeat(21, 1fr); gap: 0; flex-shrink: 0; }
+  .ob-qr i { aspect-ratio: 1; }
+  .ob-chainrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+  .ob-chainrow + .ob-chainrow { border-top: 1px solid var(--surface3); }
+  .ob-route { display: flex; align-items: center; gap: 8px; padding: 14px; border-radius: 16px; background: var(--surface2); font-size: 13px; font-weight: var(--weight-medium); }
+  .ob-route .ln { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--neutral3) 0 4px, transparent 4px 8px); }
+  .ob-prog { height: 6px; border-radius: 999px; background: var(--surface3); overflow: hidden; }
+  .ob-prog > i { display: block; height: 100%; background: var(--ink); border-radius: inherit; transition: width .6s var(--ease); }
+  .ob-mhead { display: none; }
+  .ob .num, .ob-sign { font-feature-settings: "calt" 0; }
+  .ob-link { font-size: 13px; font-weight: var(--weight-medium); text-decoration: underline; color: var(--neutral2); }
+  .ob-back { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral2); align-self: flex-start; }
+  .ob-back svg { transform: rotate(180deg); }
+  .ob-sel { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--surface3); }
+  /* Cases switcher */
+  .ob-cases-btn { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent1); color: var(--on-accent); font-weight: var(--weight-medium); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .ob-cases { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: 360px; background: var(--surface1); color: var(--neutral1); box-shadow: var(--shadow-large); transform: translateX(105%); transition: transform .3s var(--ease); display: flex; flex-direction: column; }
+  .ob-cases.open { transform: none; }
+  .ob-cases-scrim { position: fixed; inset: 0; z-index: 45; background: var(--scrim); display: none; }
+  .ob-cases-scrim.open { display: block; }
+  .ob-cases .list { overflow: auto; padding: 8px 16px 24px; }
+  .ob-cases h4 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--neutral3); font-weight: var(--weight-medium); margin: 16px 8px 6px; }
+  .ob-cases button.cs { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 12px; text-align: left; font-size: 14px; }
+  .ob-cases button.cs:hover { background: var(--surface2); }
+  .ob-cases button.cs.on { background: var(--accent2-solid); font-weight: var(--weight-medium); }
+  .ob-cases button.cs .d { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  @media (max-width: 1023px) { .ob { grid-template-columns: 300px minmax(0, 1fr); } .ob-side { padding: 28px 20px; } }
+  @media (max-width: 767px) {
+    .ob { display: flex; flex-direction: column; }
+    .ob-side { display: none; }
+    .ob-mhead { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; }
+    .ob-mhead .nc-brand { color: var(--on-ink); font-size: 18px; }
+    .ob-mhead .nc-brand svg { width: 26px; height: 26px; }
+    .ob-mbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .ob-mbar i { height: 4px; border-radius: 999px; background: var(--ink-line); }
+    .ob-mbar i.on { background: var(--accent1); }
+    .ob-stage { flex: 1; display: flex; padding: 0; align-items: stretch; }
+    .ob-card { max-width: none; border-radius: 28px 28px 0 0; padding: 24px 20px 0; min-height: 100%; flex: 1; animation: none; }
+    .ob-card.dark { border: 0; }
+    .ob-card h2 { font-size: 26px; line-height: 30px; }
+    .ob-hero h2 { font-size: 34px; line-height: 38px; }
+    .ob-foot { position: sticky; bottom: 0; margin: auto -20px 0; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); background: inherit; border-top: 1px solid var(--surface3); }
+    .ob-card.dark .ob-foot { border-top-color: var(--ink-line); }
+    .ob-cases-btn { right: 12px; top: 10px; bottom: auto; height: 34px; padding: 0 12px; font-size: 13px; }
+    .ob-cases { top: auto; left: 0; width: auto; max-height: 78svh; border-radius: 24px 24px 0 0; transform: translateY(105%); }
+    .ob-qr { width: 140px; height: 140px; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const { icon, esc, user, coin, N } = NC;
+  const HOME = '/concepts/dashboard/a/';
+  const STEPS = [
+    ['Sign in', 'Email, Google, Apple or wallet'],
+    ['Wallet', 'Create and confirm your wallet'],
+    ['Profile', 'Name and terms'],
+    ['Verify', 'Identity check · optional'],
+    ['Fund', 'Add USDC to start'],
+  ];
+  const S = { screen: 'welcome', mode: 'new', method: 'email', email: 'alex.morgan@mailbox.com', kyc: 'none', terms: false, idType: 'passport', wallet: 'embedded', resend: 0 };
+
+  document.body.insertAdjacentHTML('afterbegin', `<div class="ob">
+    <aside class="ob-side"><a class="nc-brand" href="/concepts/">${N.brandMark}<span>novra</span></a>
+      <div><div class="nc-eyebrow" style="color:var(--accent1)">Get started</div><div class="display mt-8" style="font-size:28px;line-height:32px;letter-spacing:-0.03em;font-weight:535">One account for trading, investing and earning.</div></div>
+      <nav class="ob-steps" id="steps"></nav>
+      <div class="ob-side-foot">Self-custodial: your keys stay with you (secured by Privy). Novra never holds your funds.<br><br>Concept prototype · sample data</div>
+    </aside>
+    <div class="ob-mhead"><div class="row between"><a class="nc-brand" href="/concepts/">${N.brandMark}<span>novra</span></a></div><div class="ob-mbar" id="mbar"></div><span class="t-caption" id="mstep" style="color:var(--on-ink-muted);margin-top:-4px"></span></div>
+    <main class="ob-stage"><section class="ob-card" id="card" aria-live="polite"></section></main>
+  </div>
+  <button class="ob-cases-btn" id="cases-btn">${icon('grid', 18)}Cases</button>
+  <div class="ob-cases-scrim" id="cases-scrim"></div>
+  <aside class="ob-cases" id="cases" aria-label="Onboarding cases"><div class="row between" style="padding:18px 20px 8px"><div><b class="t-h5">Cases</b><div class="t-caption n2">Jump to any step and state</div></div><button class="nc-icon-btn" id="cases-x" aria-label="Close">${icon('close', 18)}</button></div><div class="list" id="cases-list"></div></aside>`);
+
+  const card = document.getElementById('card');
+  const btn = (label, go, kind, extra) => `<button class="nc-btn ${kind || 'lime'} lg full" ${go ? `data-go="${go}"` : ''} ${extra || ''}>${label}</button>`;
+  const back = go => `<button class="ob-back" data-go="${go}">${icon('chevronRight', 14)}Back</button>`;
+  const note = (kind, ic, html) => `<div class="ob-note ${kind}">${icon(ic, 16)}<span>${html}</span></div>`;
+  const ic = (name, kind) => `<div class="ob-ic ${kind || ''}">${icon(name, 26)}</div>`;
+  const spin = '<div class="ob-spin"></div>';
+  const wl = (bg, t) => `<span class="wl" style="background:${bg}">${t}</span>`;
+  const WALLETS = [['MetaMask', '#f6851b', 'MM'], ['Rabby', '#7084ff', 'RB'], ['Coinbase Wallet', '#0052ff', 'CB'], ['WalletConnect', '#3b99fc', 'WC']];
+
+  function qr() {
+    const r = N.rng(7); let cells = '';
+    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+      const finder = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7;
+      let on;
+      if (finder(0, 0) || finder(14, 0) || finder(0, 14)) {
+        const fx = x >= 14 ? x - 14 : x, fy = y >= 14 ? y - 14 : y;
+        on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4);
+      } else on = r() > 0.52;
+      cells += `<i style="background:${on ? 'var(--ink)' : 'transparent'}"></i>`;
+    }
+    return `<div class="ob-qr" aria-label="Deposit address QR code">${cells}</div>`;
+  }
+
+  // Each screen: step index (0-4, -1 none), dark card or not, html
+  const SCREENS = {
+    welcome: () => ({ step: -1, dark: true, cls: 'ob-hero', html: `
+      <span class="nc-pill lime" style="align-self:flex-start">Self-custodial · Non-US</span>
+      <h2>Trade, invest and earn from one account.</h2>
+      <p class="n2" style="font-size:15px;line-height:22px">Global markets on Hyperliquid, tokenized stocks on Ondo, real-world-asset deals and fixed-APY vaults. Every fee shown before you sign.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${[['Trade', 'trade'], ['Invest', 'invest'], ['Earn', 'earn']].map(([t, i]) => `<div style="padding:14px;border-radius:16px;background:var(--ink);border:1px solid var(--ink-line)">${icon(i, 20)}<div class="t-label-sm mt-8">${t}</div></div>`).join('')}</div>
+      <div class="ob-foot">${btn('Create account', 'geo', 'lime', 'data-mode="new"')}<button class="nc-btn lg full" style="background:rgba(255,255,255,.1);color:#fff" data-go="geo" data-mode="returning">I already have an account</button>
+      <p class="t-caption" style="color:var(--on-ink-muted);text-align:center">By continuing you confirm you are not a US person or resident of a restricted region.</p></div>` }),
+    geo: () => ({ step: 0, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:32px 0">${spin}<h2 style="font-size:22px">Checking your region</h2><p class="t-small n2">Novra is not available in every country. This takes a second.</p></div>`, auto: ['auth', 1200] }),
+    'geo-blocked': () => ({ step: -1, html: `${ic('globe', 'bad')}<h2>Novra isn't available in your region</h2>
+      <p class="n2">We detected you are in the <b class="n1">United States</b>. Novra can't offer trading, investing or earning to US persons or residents of restricted regions.</p>
+      ${note('', 'info', 'Using a VPN to get around this breaks our terms and can lock your account and funds later.')}
+      <div class="ob-foot">${btn('Join the waitlist for your region', '', 'ink', 'data-toast="Waitlist form: email + country"')}<a class="ob-link" style="text-align:center" href="/prd">See supported countries</a></div>` }),
+    auth: () => ({ step: 0, html: `${S.mode === 'returning' ? back('welcome') : back('welcome')}
+      <div><h2>${S.mode === 'returning' ? 'Welcome back' : 'Create your account'}</h2><p class="n2 mt-8">${S.mode === 'returning' ? 'Log in the same way you signed up.' : 'Sign up with email or a social login, and we create a wallet for you. Or connect one you already have.'}</p></div>
+      <label class="col gap-6"><span class="nc-label">Email</span><input class="nc-input" type="email" value="${esc(S.email)}" id="email" autocomplete="email"></label>
+      ${btn('Continue with email', 'code', 'lime', 'data-method="email"')}
+      <div class="ob-or">or</div>
+      <div class="col gap-8">
+        <button class="ob-method" data-go="${S.mode === 'returning' ? 'welcome-back' : 'wallet-created'}" data-method="google">${icon('google', 22)}Continue with Google</button>
+        <button class="ob-method" data-go="${S.mode === 'returning' ? 'welcome-back' : 'wallet-created'}" data-method="apple">${icon('apple', 22)}Continue with Apple</button>
+        <button class="ob-method" data-go="wallet-pick">${icon('wallet', 22)}Connect a wallet<span class="grow"></span><span class="nc-stack">${WALLETS.slice(0, 3).map(w => `<span class="nc-coin sm" style="background:${w[1]}">${w[2][0]}</span>`).join('')}</span></button>
+      </div>
+      <p class="t-caption n3" style="text-align:center">Secured by Privy · ${S.mode === 'returning' ? 'New here? ' : 'Have an account? '}<button class="ob-link" data-go="auth" data-mode="${S.mode === 'returning' ? 'new' : 'returning'}">${S.mode === 'returning' ? 'Create account' : 'Log in'}</button></p>` }),
+    code: (st) => {
+      const err = st === 'wrong', exp = st === 'expired';
+      const vals = err ? '482190'.split('') : exp ? '______'.split('').map(() => '') : ['', '', '', '', '', ''];
+      return { step: 0, html: `${back('auth')}
+        <div><h2>Check your email</h2><p class="n2 mt-8">We sent a 6-digit code to <b class="n1">${esc(S.email)}</b>.</p></div>
+        <div class="ob-otp ${err ? 'err' : ''}" id="otp">${vals.map((v, i) => `<input inputmode="numeric" autocomplete="one-time-code" value="${v}" aria-label="Digit ${i + 1}">`).join('')}</div>
+        ${err ? note('bad', 'alert', 'That code is wrong. You have <b>2 tries</b> left before we send a new one.') : ''}
+        ${exp ? note('warn', 'clock', 'This code expired after 10 minutes. Send a new one to continue.') : ''}
+        <div class="row between t-small"><span class="n2" id="resend-t">${exp ? 'Code expired' : 'Resend in <b class="n1">0:' + String(S.resend || 42).padStart(2, '0') + '</b>'}</span><button class="ob-link" data-go="code" data-state="" data-toast="New code sent">${exp ? 'Send new code' : 'Resend code'}</button></div>
+        <div class="ob-foot">${btn(exp ? 'Send new code' : 'Verify', exp ? 'code' : (S.mode === 'returning' ? 'welcome-back' : 'wallet-created'), 'lime', exp ? 'data-state="" data-toast="New code sent"' : '')}<button class="ob-link" style="text-align:center" data-go="auth">Use a different email</button></div>` };
+    },
+    'email-linked': () => ({ step: 0, html: `${ic('mail', 'warn')}<h2>This email is linked to a Google login</h2>
+      <p class="n2"><b class="n1">${esc(S.email)}</b> already has a Novra account that signs in with Google. Use the same method so you keep the same wallet.</p>
+      ${note('', 'info', 'Each login method has its own wallet. Logging in a different way would create a second, empty account.')}
+      <div class="ob-foot"><button class="ob-method" data-go="welcome-back">${icon('google', 22)}Continue with Google</button><button class="ob-link" style="text-align:center" data-go="auth">Use a different email</button></div>` }),
+    'wallet-pick': () => ({ step: 0, html: `${back('auth')}<div><h2>Connect a wallet</h2><p class="n2 mt-8">Use a wallet you already have. Funds stay in that wallet; Novra asks for a signature to log you in.</p></div>
+      <div class="col gap-8">${WALLETS.map(([n, c, t], i) => `<button class="ob-method" data-go="${i === 1 ? 'wallet-missing' : 'wallet-connecting'}" data-wallet="${n}">${wl(c, t)}${n}<span class="grow"></span>${i === 0 ? '<span class="nc-pill ok">Detected</span>' : i === 1 ? '<span class="nc-pill">Not installed</span>' : ''}</button>`).join('')}</div>
+      <p class="t-caption n3">Supported networks: Arbitrum, Ethereum, Base. You'll sign on Arbitrum.</p>` }),
+    'wallet-connecting': () => ({ step: 0, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:24px 0">${wl('#f6851b', 'MM').replace('wl"', 'wl" ').replace('style="', 'style="width:56px;height:56px;border-radius:16px;font-size:16px;')}${spin}<h2 style="font-size:22px">Open MetaMask to connect</h2><p class="t-small n2">Approve the connection request in your wallet. Novra only sees your address.</p></div>
+      <div class="ob-foot"><button class="nc-btn ghost lg full" data-go="wallet-rejected">Simulate: rejected in wallet</button><button class="nc-btn lime lg full" data-go="siwe" data-wallet-ext="1">Simulate: approved</button></div>` }),
+    'wallet-rejected': () => ({ step: 0, html: `${ic('close', 'bad')}<h2>Connection request rejected</h2><p class="n2">You declined the request in MetaMask. Nothing was shared and nothing was signed.</p>
+      <div class="ob-foot">${btn('Try again', 'wallet-connecting')}<button class="ob-link" style="text-align:center" data-go="auth">Use email or social login instead</button></div>` }),
+    'wallet-missing': () => ({ step: 0, html: `${ic('wallet', 'warn')}<h2>Rabby isn't installed</h2><p class="n2">We couldn't find the Rabby extension in this browser. Install it and refresh, or connect from your phone with WalletConnect.</p>
+      <div class="ob-foot"><a class="nc-btn ink lg full" href="https://rabby.io" target="_blank" rel="noopener">Get Rabby ↗</a><button class="nc-btn ghost lg full" data-go="wallet-connecting">Use WalletConnect (QR)</button><button class="ob-link" style="text-align:center" data-go="wallet-pick">Pick another wallet</button></div>` }),
+    'wallet-created': (st) => st === 'creating' ? ({ step: 1, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:32px 0">${spin}<h2 style="font-size:22px">Creating your wallet</h2><p class="t-small n2">Privy creates a self-custodial wallet tied to your login. No seed phrase to write down.</p></div>`, auto: ['wallet-created:', 1300] }) : ({ step: 1, html: `
+      ${ic('checkCircle', 'lime')}<div><h2>Your wallet is ready</h2><p class="n2 mt-8">This is your Novra wallet address. You can export the key any time in Profile.</p></div>
+      <div class="ob-sel"><span class="nc-avatar">${user.initials}</span><span class="col grow"><b class="t-label num">${user.walletShort}</b><span class="t-caption n2">Privy embedded wallet · Arbitrum</span></span><button class="nc-icon-btn" data-toast="Address copied" aria-label="Copy">${icon('copy', 16)}</button></div>
+      ${note('', 'shield', 'Recovery is handled by Privy with your login. Add a passkey later in Profile for faster, safer sign-in.')}
+      <div class="ob-foot">${btn('Continue', 'siwe')}</div>` }),
+    siwe: () => ({ step: 1, html: `${back(S.wallet === 'external' ? 'wallet-pick' : 'wallet-created')}
+      <div><h2>Confirm it's you</h2><p class="n2 mt-8">One signature proves you own this wallet and starts your Novra session. It's free and moves no money.</p></div>
+      <div class="ob-sign"><div class="hd"><span>What you are signing</span><span>No gas · no transfer</span></div><div class="bd">
+        <div class="nc-kv"><span>Action</span><span>Sign in to Novra</span></div>
+        <div class="nc-kv"><span>Wallet</span><span>${user.walletShort}</span></div>
+        <div class="nc-kv"><span>Website</span><span>app.novra.finance</span></div>
+        <div class="nc-kv"><span>Network</span><span>Arbitrum One</span></div>
+        <div class="nc-kv"><span>Valid until</span><span>7 days, or until you log out</span></div>
+      </div></div>
+      ${note('', 'info', 'If your wallet asks you to approve spending or send funds here, reject it. This step never does that.')}
+      <div class="ob-foot">${btn('Sign message', S.mode === 'returning' ? 'welcome-back' : 'sanctions')}<button class="nc-btn ghost lg full" data-go="siwe-rejected">Simulate: rejected</button></div>` }),
+    'siwe-rejected': () => ({ step: 1, html: `${ic('alert', 'warn')}<h2>Signature not completed</h2><p class="n2">You rejected the sign-in message, so we couldn't start your session. Your wallet and details are kept; just try again.</p>
+      <div class="ob-foot">${btn('Try again', 'siwe')}<button class="ob-link" style="text-align:center" data-go="auth">Log in another way</button></div>` }),
+    sanctions: () => ({ step: 2, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:32px 0">${spin}<h2 style="font-size:22px">Setting up your account</h2><p class="t-small n2">Running a quick wallet safety check.</p></div>`, auto: ['account', 1100] }),
+    sanctioned: () => ({ step: -1, html: `${ic('shield', 'bad')}<h2>This wallet can't use Novra</h2><p class="n2">Our compliance check flagged <b class="n1">0x9A1c…7E02</b>. We can't open an account for it, and we can't share the details of the check.</p>
+      ${note('', 'info', 'If you think this is a mistake, contact support with your wallet address. Do not try again with another wallet linked to this one.')}
+      <div class="ob-foot"><button class="nc-btn ink lg full" data-toast="Opens support form with the wallet address prefilled">Contact support</button><button class="ob-link" style="text-align:center" data-go="welcome">Log out</button></div>` }),
+    account: () => ({ step: 2, html: `
+      <div><h2>Tell us about you</h2><p class="n2 mt-8">This is how your account appears. You can change it later in Profile.</p></div>
+      <div class="nc-grid nc-g2" style="gap:10px"><label class="col gap-6"><span class="nc-label">First name</span><input class="nc-input" value="Alex"></label><label class="col gap-6"><span class="nc-label">Last name</span><input class="nc-input" value="Morgan"></label></div>
+      <label class="col gap-6"><span class="nc-label">Country of residence</span><select class="nc-input"><option>United Kingdom</option><option>Germany</option><option>Singapore</option><option>United Arab Emirates</option></select></label>
+      <label class="col gap-6"><span class="nc-label">Referral code <span class="n3">· optional</span></span><input class="nc-input" placeholder="e.g. NOVRA-AX12"></label>
+      <label class="ob-check"><input type="checkbox" id="terms" ${S.terms ? 'checked' : ''}><span>I accept the Novra <a class="ob-link" href="#">Terms of use</a> and <a class="ob-link" href="#">Privacy policy</a>, and confirm I'm not a US person.</span></label>
+      <div class="ob-foot"><button class="nc-btn lime lg full" id="acct-go" data-go="kyc" ${S.terms ? '' : 'disabled'}>Create account</button><span class="t-caption n3" id="terms-hint" style="text-align:center" ${S.terms ? 'hidden' : ''}>Accept the terms to continue</span></div>` }),
+    kyc: () => ({ step: 3, html: `
+      ${ic('userCheck', 'lime')}<div><h2>Verify your identity</h2><p class="n2 mt-8">Optional now. Trade and Portfolio work without it. Some Invest deals and higher limits need it.</p></div>
+      <div class="col gap-8">${[['Trade crypto & stocks', 'No verification needed', true], ['Earn vaults', 'No verification needed', true], ['Invest in RWA deals', 'Needs verification', false], ['Withdraw over $10,000 / day', 'Needs verification', false]].map(([t, s, ok]) => `<div class="row gap-12"><span class="ob-ic ${ok ? 'ok' : ''}" style="width:32px;height:32px;border-radius:10px">${icon(ok ? 'check' : 'lock', 16)}</span><span class="col grow"><b class="t-label-sm">${t}</b><span class="t-caption n2">${s}</span></span></div>`).join('')}</div>
+      <p class="t-caption n3">Takes about 3 minutes. You'll need an ID and your camera. Checked by our verification partner; Novra stores only the result.</p>
+      <div class="ob-foot">${btn('Verify now', 'kyc-id')}<button class="nc-btn ghost lg full" data-go="fund" data-kyc="skipped">Skip for now</button></div>` }),
+    'kyc-id': () => ({ step: 3, html: `${back('kyc')}<div><h2>Choose your ID</h2><p class="n2 mt-8">Issued by: <b class="n1">United Kingdom</b></p></div>
+      <div class="ob-tiles">${[['passport', 'Passport', 'passport'], ['id', 'ID card', 'idCard'], ['license', 'Driving licence', 'license'], ['res', 'Residence permit', 'idCard']].map(([k, t, i]) => `<button class="ob-tile ${S.idType === k ? 'on' : ''}" data-id="${k}">${icon(i, 24)}${t}</button>`).join('')}</div>
+      <div class="ob-foot">${btn('Continue', 'kyc-doc')}</div>` }),
+    'kyc-doc': () => ({ step: 3, html: `${back('kyc-id')}<div><h2>Photo of your passport</h2><p class="n2 mt-8">Open it to the photo page. All corners visible, no glare.</p></div>
+      <div class="ob-drop">${icon('camera', 32)}<b class="t-label">Take a photo</b><span class="t-small n2">or <button class="ob-link" data-toast="File picker: JPG, PNG or PDF, max 10 MB">upload a file</button></span></div>
+      <p class="t-caption n3">On desktop you can scan a QR to continue on your phone.</p>
+      <div class="ob-foot">${btn('Continue', 'kyc-selfie')}</div>` }),
+    'kyc-selfie': () => ({ step: 3, html: `${back('kyc-doc')}<div><h2>Take a selfie</h2><p class="n2 mt-8">Centre your face in the circle and follow the prompt to turn your head.</p></div>
+      <div class="ob-selfie">${icon('account', 64)}</div>
+      <div class="ob-foot">${btn('Start camera', 'kyc-address')}</div>` }),
+    'kyc-address': () => ({ step: 3, html: `${back('kyc-selfie')}<div><h2>Home address</h2><p class="n2 mt-8">Must match a proof of address dated in the last 3 months.</p></div>
+      <label class="col gap-6"><span class="nc-label">Address</span><input class="nc-input" value="14 Wharf Road"></label>
+      <div class="nc-grid nc-g2" style="gap:10px"><label class="col gap-6"><span class="nc-label">City</span><input class="nc-input" value="London"></label><label class="col gap-6"><span class="nc-label">Postcode</span><input class="nc-input" value="N1 7GR"></label></div>
+      <div class="ob-drop" style="padding:18px">${icon('upload', 22)}<span class="t-small">Upload a utility bill or bank statement</span></div>
+      <div class="ob-foot">${btn('Submit for review', 'kyc-pending')}</div>` }),
+    'kyc-pending': () => ({ step: 3, html: `${ic('clock', 'warn')}<h2>We're reviewing your documents</h2><p class="n2">Usually under 10 minutes, up to 24 hours. We'll email you and show it in Profile. You can keep going.</p>
+      <div class="ob-prog"><i style="width:60%"></i></div><div class="row between t-caption n2"><span>Submitted</span><span>In review</span><span>Done</span></div>
+      <div class="ob-foot">${btn('Continue to funding', 'fund', 'lime', 'data-kyc="pending"')}<button class="ob-link" style="text-align:center" data-go="kyc-approved">Simulate: approved</button><button class="ob-link" style="text-align:center" data-go="kyc-rejected">Simulate: rejected</button></div>` }),
+    'kyc-approved': () => ({ step: 3, html: `${ic('checkCircle', 'ok')}<h2>You're verified</h2><p class="n2">Every Novra product is open to you, including Invest deals and higher withdrawal limits.</p>
+      <div class="ob-foot">${btn('Continue', 'fund', 'lime', 'data-kyc="approved"')}</div>` }),
+    'kyc-rejected': () => ({ step: 3, html: `${ic('alert', 'bad')}<h2>We couldn't verify you</h2><p class="n2">Your documents didn't pass this time.</p>
+      ${note('bad', 'info', '<b>Reason:</b> the passport photo is blurry and the bottom lines (MRZ) can\'t be read.')}
+      <p class="t-small n2">You have <b class="n1">2 more attempts</b>. Trade, Earn and Portfolio still work in the meantime.</p>
+      <div class="ob-foot">${btn('Retake passport photo', 'kyc-doc')}<button class="nc-btn ghost lg full" data-go="fund" data-kyc="skipped">Do it later</button></div>` }),
+    fund: () => ({ step: 4, html: `${S.kyc === 'skipped' ? '<span class="nc-pill warn" style="align-self:flex-start">Identity not verified · you can do it later</span>' : S.kyc === 'pending' ? '<span class="nc-pill warn" style="align-self:flex-start">Identity in review</span>' : ''}
+      <div><h2>Fund your account</h2><p class="n2 mt-8">We found USDC in your wallets. Novra runs on Arbitrum; we'll bridge the rest for you.</p></div>
+      <div>${[['Arbitrum', 1240, true], ['Base', 820.5, false], ['Ethereum', 310, false]].map(([c, a, ok]) => `<div class="ob-chainrow">${coin('usdc')}<span class="col grow"><b class="t-label">${a.toLocaleString('en-US', { minimumFractionDigits: 2 })} USDC</b><span class="t-caption n2">on ${c}</span></span>${ok ? '<span class="nc-pill ok">Ready</span>' : `<button class="nc-pill warn" data-go="bridge">Bridge</button>`}</div>`).join('')}</div>
+      <div class="nc-amount"><span class="num" style="font-size:28px;color:var(--neutral3)">$</span><input value="1,240" inputmode="decimal" aria-label="Amount"><button class="nc-pill">Max</button></div>
+      <div class="ob-foot">${btn('Deposit 1,240 USDC', 'funded')}<button class="nc-btn ghost lg full" data-go="bridge">Bridge 820.50 USDC from Base</button><button class="ob-link" style="text-align:center" data-go="done">Skip for now</button></div>` }),
+    'fund-none': () => ({ step: 4, html: `<div><h2>Add USDC to start</h2><p class="n2 mt-8">We didn't find USDC in your wallet. Send some to your Novra address.</p></div>
+      <div class="row gap-16 wrap" style="align-items:center">${qr()}<div class="col gap-8 grow" style="min-width:160px"><span class="nc-label">Your deposit address</span><b class="num" style="font-size:15px;word-break:break-all;letter-spacing:0">${user.wallet}</b><button class="nc-btn ghost sm" style="align-self:flex-start" data-toast="Address copied">${icon('copy', 14)}Copy</button></div></div>
+      ${note('warn', 'alert', 'Send only <b>USDC</b> on <b>Arbitrum, Base or Ethereum</b>. Other tokens or networks may be lost.')}
+      <div class="ob-foot"><button class="nc-btn lime lg full" data-go="funded">I've sent it</button><button class="nc-btn ghost lg full" data-toast="Card on-ramp: coming soon">Buy with card · soon</button><button class="ob-link" style="text-align:center" data-go="done">Skip for now</button></div>` }),
+    bridge: () => ({ step: 4, html: `${back('fund')}<div><h2>Bridge to Arbitrum</h2><p class="n2 mt-8">Your USDC is on Base. We'll move it in one step with LI.FI.</p></div>
+      <div class="ob-route">${coin('usdc', 'sm')}Base<span class="ln"></span>${icon('globe', 16)} LI.FI<span class="ln"></span>${coin('usdc', 'sm')}Arbitrum</div>
+      <div><div class="nc-kv"><span>You send</span><span>820.50 USDC</span></div><div class="nc-kv"><span>Route</span><span>Across via LI.FI</span></div><div class="nc-kv"><span>Estimated time</span><span>~2 min</span></div><div class="nc-kv"><span>Bridge fee</span><span>$0.62</span></div><div class="nc-kv"><span>Network fee (gas)</span><span>$0.04</span></div><div class="nc-kv"><span>Novra fee</span><span>$0.00</span></div><div class="nc-kv" style="border-top:1px solid var(--surface3);margin-top:6px;padding-top:10px"><span class="n1"><b>You receive</b></span><span>819.84 USDC</span></div></div>
+      <p class="t-caption n3">Quote refreshes in 28 s. You'll sign 2 prompts: approve USDC, then bridge.</p>
+      <div class="ob-foot">${btn('Bridge and deposit', 'bridging')}</div>` }),
+    bridging: () => ({ step: 4, html: `<div><h2>Bridging your USDC</h2><p class="n2 mt-8">You can leave this page; we'll notify you when it lands.</p></div>
+      <div class="col gap-12">${[['Approve USDC', 'done'], ['Send on Base', 'done'], ['Arrive on Arbitrum', 'now'], ['Deposit to Novra', '']].map(([t, s], i) => `<div class="row gap-12"><span class="ob-ic ${s === 'done' ? 'ok' : s === 'now' ? 'lime' : ''}" style="width:32px;height:32px;border-radius:50%">${s === 'done' ? icon('check', 16) : s === 'now' ? '<span class="ob-spin" style="width:16px;height:16px;border-width:2px"></span>' : i + 1}</span><span class="t-label-sm grow">${t}</span>${s === 'done' ? `<a class="ob-link t-caption" href="#">Explorer ↗</a>` : ''}</div>`).join('')}</div>
+      <div class="ob-prog"><i style="width:68%"></i></div><p class="t-caption n2">About 1 min left</p>
+      <div class="ob-foot"><button class="nc-btn lime lg full" data-go="funded">Simulate: arrived</button><button class="nc-btn ghost lg full" data-go="bridge-failed">Simulate: failed</button></div>` }),
+    'bridge-failed': () => ({ step: 4, html: `${ic('alert', 'bad')}<h2>The bridge didn't go through</h2><p class="n2">The route ran out of liquidity before your transfer. <b class="n1">Your 820.50 USDC is still on Base</b>; nothing was lost.</p>
+      ${note('', 'info', 'We never retry on our own. Check the new quote and confirm again.')}
+      <div class="ob-foot">${btn('Get a new quote', 'bridge')}<button class="nc-btn ghost lg full" data-go="fund-none">Deposit another way</button><button class="ob-link" style="text-align:center" data-go="done">Skip for now</button></div>` }),
+    funded: () => ({ step: 4, html: `${ic('checkCircle', 'ok')}<h2>1,240.00 USDC added</h2><p class="n2">Your money is in your Novra wallet and ready to trade, invest or earn.</p>
+      <div class="ob-foot">${btn('Go to Home', 'done')}</div>` }),
+    done: () => ({ step: 5, dark: true, cls: 'ob-hero', html: `<span class="ob-ic lime">${icon('check', 26)}</span>
+      <h2>You're all set, ${user.first}.</h2>
+      <p class="n2" style="font-size:15px;line-height:22px">Your account is open. Start with what you came for:</p>
+      <div class="col gap-8">${[['trade', 'Trade crypto and stocks', 'Hyperliquid · Ondo'], ['invest', 'Explore real-world assets', S.kyc === 'approved' ? 'All deals open' : 'Some deals need verification'], ['earn', 'Earn 7% fixed on USDC', 'Stable USDC Vault']].map(([i, t, s]) => `<a href="${HOME.replace('dashboard', i === 'trade' ? 'dashboard' : i)}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ink);border:1px solid var(--ink-line)">${icon(i, 20)}<span class="col grow"><b class="t-label">${t}</b><span class="t-caption" style="color:var(--on-ink-muted)">${s}</span></span>${icon('chevronRight', 16)}</a>`).join('')}</div>
+      ${S.kyc === 'skipped' ? '<div class="nc-pill warn" style="align-self:flex-start">Verify your identity any time in Profile</div>' : ''}
+      <div class="ob-foot"><a class="nc-btn lime lg full" href="${HOME}">Go to Home</a></div>` }),
+    'welcome-back': () => ({ step: 5, dark: true, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:24px 0"><span class="nc-avatar xl">${user.initials}</span><h2>Welcome back, ${user.first}</h2><p class="n2">Session started on this device. Taking you to Home…</p>${spin}</div>
+      <div class="ob-foot"><a class="nc-btn lime lg full" href="${HOME}">Go to Home now</a></div>` }),
+    timeout: () => ({ step: -1, html: `${ic('clock', 'warn')}<h2>Your session timed out</h2><p class="n2">We lost the connection while signing you in. Nothing was signed or sent. Pick up where you left off.</p>
+      ${note('', 'info', 'Error NV-408 · request took longer than 30 s. Check your connection.')}
+      <div class="ob-foot">${btn('Try again', 'siwe')}<button class="ob-link" style="text-align:center" data-go="welcome">Start over</button></div>` }),
+  };
+
+  const CASES = [
+    ['Happy path', [['Welcome', 'welcome', 'new'], ['Region check', 'geo', 'new'], ['Sign up options', 'auth', 'new'], ['Email code', 'code', 'new'], ['Creating wallet', 'wallet-created:creating', 'new'], ['Wallet ready', 'wallet-created', 'new'], ['Sign-in signature (SIWE)', 'siwe', 'new'], ['Safety check', 'sanctions', 'new'], ['Profile + terms', 'account', 'new'], ['KYC intro', 'kyc', 'new'], ['KYC: ID type', 'kyc-id'], ['KYC: document photo', 'kyc-doc'], ['KYC: selfie', 'kyc-selfie'], ['KYC: address', 'kyc-address'], ['Fund: USDC detected', 'fund'], ['Funded', 'funded'], ['All set → Home', 'done']]],
+    ['Returning user', [['Log in', 'auth', 'returning'], ['Welcome back → Home', 'welcome-back', 'returning']]],
+    ['Region & compliance', [['Blocked region', 'geo-blocked'], ['Sanctioned wallet', 'sanctioned']]],
+    ['Email login', [['Wrong code', 'code:wrong'], ['Expired code + resend', 'code:expired'], ['Email linked to Google', 'email-linked']]],
+    ['External wallet', [['Pick a wallet', 'wallet-pick'], ['Waiting for wallet', 'wallet-connecting'], ['Connection rejected', 'wallet-rejected'], ['Wallet not installed', 'wallet-missing']]],
+    ['Signature & session', [['Signature rejected', 'siwe-rejected'], ['Terms not accepted', 'account:noterms'], ['Session timed out', 'timeout']]],
+    ['KYC outcomes', [['Skipped (verify later)', 'fund:skipped'], ['Pending review', 'kyc-pending'], ['Approved', 'kyc-approved'], ['Rejected + retry', 'kyc-rejected']]],
+    ['Funding', [['No funds found', 'fund-none'], ['Wrong chain → bridge', 'bridge'], ['Bridging in progress', 'bridging'], ['Bridge failed', 'bridge-failed']]],
+  ];
+
+  let timer;
+  function go(target, opts) {
+    clearTimeout(timer);
+    const [name, st] = target.split(':');
+    if (opts && opts.mode) S.mode = opts.mode;
+    if (name === 'account' && st === 'noterms') S.terms = false;
+    if (name === 'fund' && st === 'skipped') S.kyc = 'skipped';
+    if (name === 'geo' && opts && opts.mode) S.kyc = 'none';
+    S.screen = target;
+    const sc = SCREENS[name](st);
+    card.className = 'ob-card ' + (sc.dark ? 'dark ' : '') + (sc.cls || '');
+    card.innerHTML = sc.html;
+    // progress
+    const stepIdx = sc.step;
+    document.getElementById('steps').innerHTML = STEPS.map(([t, s], i) => {
+      const k = stepIdx === 5 || i < stepIdx ? 'done' : i === stepIdx ? 'now' : '';
+      return `<div class="ob-step ${k}"><i>${k === 'done' ? icon('check', 14) : i + 1}</i><span>${t}<small>${i === 3 && S.kyc === 'skipped' && stepIdx > 3 ? 'Skipped · do it later' : s}</small></span></div>`;
+    }).join('');
+    document.getElementById('mbar').innerHTML = STEPS.map((_, i) => `<i class="${stepIdx >= i ? 'on' : ''}"></i>`).join('');
+    document.getElementById('mstep').textContent = stepIdx >= 0 && stepIdx < 5 ? `Step ${stepIdx + 1} of 5 · ${STEPS[stepIdx][0]}` : stepIdx === 5 ? 'Done' : '';
+    document.querySelectorAll('#cases-list .cs').forEach(b => b.classList.toggle('on', b.dataset.t === target));
+    if (sc.auto) timer = setTimeout(() => go(sc.auto[0]), sc.auto[1]);
+    window.scrollTo(0, 0);
+    const first = card.querySelector('#otp input:not([value]), #otp input[value=""]');
+    if (first && name === 'code' && !st) first.focus();
+    if (name === 'code' && !st) tick();
+  }
+  // Resend countdown
+  function tick() {
+    let s = 42; const el = () => document.getElementById('resend-t');
+    const t = () => { if (!el() || !S.screen.startsWith('code') || S.screen.includes(':')) return; s--; el().innerHTML = s > 0 ? `Resend in <b class="n1">0:${String(s).padStart(2, '0')}</b>` : 'Didn\'t get it?'; if (s > 0) timer = setTimeout(t, 1000); };
+    timer = setTimeout(t, 1000);
+  }
+
+  document.getElementById('cases-list').innerHTML = CASES.map(([g, items]) => `<h4>${g}</h4>${items.map(([l, t, m]) => `<button class="cs" data-t="${t}" data-m="${m || ''}"><span class="d" style="background:${/blocked|sanctioned|wrong|expired|reject|fail|timeout|missing|linked|noterms/.test(t) ? 'var(--critical)' : /pending|skipped|bridge|none/.test(t) ? 'var(--warning)' : 'var(--success)'}"></span>${l}</button>`).join('')}`).join('');
+  const casesEl = document.getElementById('cases'), scrim = document.getElementById('cases-scrim');
+  const openCases = o => { casesEl.classList.toggle('open', o); scrim.classList.toggle('open', o); };
+  document.getElementById('cases-btn').onclick = () => openCases(true);
+  document.getElementById('cases-x').onclick = () => openCases(false);
+  scrim.onclick = () => openCases(false);
+  casesEl.addEventListener('click', e => { const b = e.target.closest('.cs'); if (!b) return; go(b.dataset.t, { mode: b.dataset.m || undefined }); if (innerWidth < 1100) openCases(false); });
+
+  card.addEventListener('click', e => {
+    const t = e.target.closest('[data-toast]'); if (t) NC.toast(t.dataset.toast);
+    const id = e.target.closest('[data-id]'); if (id) { S.idType = id.dataset.id; go('kyc-id'); return; }
+    const g = e.target.closest('[data-go]'); if (!g || g.disabled) return;
+    e.preventDefault();
+    if (g.dataset.kyc) S.kyc = g.dataset.kyc;
+    if (g.dataset.walletExt) S.wallet = 'external';
+    if (g.dataset.method === 'email') { const em = document.getElementById('email'); if (em) S.email = em.value; S.wallet = 'embedded'; }
+    if (g.dataset.method === 'google' || g.dataset.method === 'apple') S.wallet = 'embedded';
+    let target = g.dataset.go;
+    if (target === 'wallet-created' && !S.screen.startsWith('wallet-created')) target = 'wallet-created:creating';
+    if (target === 'code' && g.dataset.state !== undefined) target = 'code';
+    go(target, { mode: g.dataset.mode });
+  });
+  card.addEventListener('change', e => {
+    if (e.target.id !== 'terms') return;
+    S.terms = e.target.checked;
+    const b = document.getElementById('acct-go'), h = document.getElementById('terms-hint');
+    b.disabled = !S.terms; if (h) h.hidden = S.terms;
+  });
+  card.addEventListener('input', e => {
+    const inp = e.target.closest('#otp input'); if (!inp) return;
+    const boxes = [...card.querySelectorAll('#otp input')];
+    const digits = inp.value.replace(/\D/g, '').split('');
+    let i = boxes.indexOf(inp);
+    inp.value = digits.shift() || '';
+    while (digits.length && boxes[i + 1]) { i++; boxes[i].value = digits.shift(); }
+    if (inp.value && boxes[i + 1]) boxes[i + 1].focus();
+    const all = [...card.querySelectorAll('#otp input')].map(i => i.value).join('');
+    if (all.length === 6) go(all === '000000' ? 'code:wrong' : (S.mode === 'returning' ? 'welcome-back' : 'wallet-created:creating'));
+  });
+
+  // Deep link: ?case=screen[:state]
+  const c = new URLSearchParams(location.search).get('case');
+  go(c && SCREENS[c.split(':')[0]] ? c : 'welcome');
+})();
+</script>
+</body>
+</html>
