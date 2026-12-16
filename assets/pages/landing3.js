@@ -90,6 +90,43 @@
     el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
   });
 
+  /* Trade card ticker: frame-driven scroll so hover eases speed down and back up
+     instead of snapping to a stop; idle while the card is off screen. */
+  const tkCard = $('.bt-big');
+  const tracks = $$('.tk-track');
+  if (tkCard && tracks.length && !reduce) {
+    const cols = tracks.map((el) => {
+      el.classList.add('js');
+      const dur = parseFloat(getComputedStyle(el.parentElement).getPropertyValue('--dur')) || 34;
+      return { el, dir: el.classList.contains('down') ? 1 : -1, dur, half: 0, pos: 0 };
+    });
+    const measure = () => cols.forEach((c) => {
+      c.half = c.el.scrollHeight / 2;
+      if (c.dir > 0 && !c.pos) c.pos = -c.half; // "down" columns start shifted up
+    });
+    measure(); addEventListener('resize', measure);
+    let speed = 1, target = 1, last = 0, raf = 0, visible = false;
+    const frame = (t) => {
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+      speed += (target - speed) * (1 - Math.exp(-dt * 4)); // smooth ease towards target
+      cols.forEach((c) => {
+        if (!c.half) return;
+        c.pos += c.dir * (c.half / c.dur) * speed * dt;
+        if (c.pos <= -c.half) c.pos += c.half; else if (c.pos > 0) c.pos -= c.half;
+        c.el.style.transform = `translate3d(0, ${c.pos.toFixed(2)}px, 0)`;
+      });
+      raf = visible ? requestAnimationFrame(frame) : 0;
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = 0; measure(); raf = requestAnimationFrame(frame); }
+    }).observe(tkCard);
+    if (matchMedia('(hover: hover)').matches) {
+      tkCard.addEventListener('pointerenter', () => { target = 0.15; });
+      tkCard.addEventListener('pointerleave', () => { target = 1; });
+    }
+  }
+
   /* CTA stars */
   const stars = $('[data-stars]');
   if (stars) stars.innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;--d:${(i % 7) * 0.5}s"></i>`).join('');
