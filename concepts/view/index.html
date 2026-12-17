@@ -75,7 +75,7 @@
   const q = new URLSearchParams(location.search);
   const pageId = q.get('page') || 'dashboard';
   const all = PAGES.concat([{ id: 'onboarding', name: 'Onboarding', variations: [{ id: 'a', name: 'Full flow', ref: ONBOARDING.ref, url: ONBOARDING.url, points: [
-    'Built in the Dashboard A (Kast) style: one focused card per step on a dark brand backdrop.',
+    'Light, grouped-list style like Profile A: one white card per step, with a small floating step nav at the bottom instead of a sidebar.',
     'Privy handles sign-up and login (email code, Google, Apple, or an existing wallet) and creates the embedded wallet.',
     'Every case is reachable from the "Cases" switcher: blocked region, wrong code, rejected signature, sanctioned wallet, KYC skipped / pending / failed, no funds and wrong chain.'] }] }]);
   const page = all.find(p => p.id === pageId) || all[0];

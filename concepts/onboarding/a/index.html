@@ -11,24 +11,24 @@
 <link rel="stylesheet" href="/assets/novra.css">
 <link rel="stylesheet" href="/assets/concepts/concepts.css">
 <style>
-  html.nc-root, html.nc-root body { background: var(--ink); }
-  .ob { position: relative; min-height: 100svh; display: grid; grid-template-columns: 400px minmax(0, 1fr); color: var(--on-ink); isolation: isolate; overflow: hidden; }
-  .ob::before { content: ""; position: fixed; inset: 0; z-index: -2; background: radial-gradient(70% 60% at 85% 0%, rgba(220,255,52,.28), transparent 60%), radial-gradient(60% 60% at 0% 100%, rgba(52,160,102,.35), transparent 60%), var(--ink); }
-  .ob::after { content: ""; position: fixed; inset: 0; z-index: -1; background: url("/assets/brand/grain.png"); background-size: 256px; mix-blend-mode: overlay; opacity: .5; pointer-events: none; }
-  .ob-side { padding: 32px 36px; display: flex; flex-direction: column; gap: 32px; border-right: 1px solid var(--ink-line); }
-  .ob-side .nc-brand { color: var(--on-ink); }
-  .ob-steps { display: flex; flex-direction: column; gap: 4px; }
-  .ob-step { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 14px; color: var(--on-ink-muted); font-weight: var(--weight-medium); }
-  .ob-step i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; border: 1px solid var(--ink-line); flex-shrink: 0; }
-  .ob-step.now { background: var(--ink-raised); color: var(--on-ink); }
-  .ob-step.now i { background: var(--accent1); color: var(--on-accent); border-color: var(--accent1); }
-  .ob-step.done i { background: rgba(220,255,52,.16); color: var(--accent1); border-color: transparent; }
-  .ob-step small { display: block; font-weight: 400; font-size: 12px; color: var(--on-ink-muted); }
-  .ob-side-foot { margin-top: auto; font-size: 12px; color: var(--on-ink-muted); line-height: 18px; }
-  .ob-stage { display: grid; place-items: center; padding: 48px 24px; min-width: 0; }
-  .ob-card { width: 100%; max-width: 460px; background: var(--surface1); color: var(--neutral1); border-radius: 28px; padding: 32px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 20px; animation: ob-in .35s var(--ease); }
-  .ob-card.dark { background: var(--ink-raised); color: var(--on-ink); border: 1px solid var(--ink-line); }
-  .ob-card.dark .n2 { color: var(--on-ink-muted); }
+  html.nc-root, html.nc-root body { background: var(--bg-page); }
+  .ob { position: relative; min-height: 100svh; display: flex; flex-direction: column; color: var(--neutral1); }
+  .ob-top { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 32px; }
+  .ob-top .nc-brand { color: var(--neutral1); }
+  .ob-top .help { font-size: 13px; color: var(--neutral2); font-weight: var(--weight-medium); }
+  /* Floating step nav */
+  .ob-nav { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: var(--surface1); border: 1px solid var(--surface3); box-shadow: var(--shadow-large); transition: opacity .25s var(--ease), transform .25s var(--ease); }
+  .ob-nav.hide { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+  .ob-dot { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px; border-radius: 999px; font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral3); white-space: nowrap; }
+  .ob-dot i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; background: var(--surface2); color: var(--neutral2); flex-shrink: 0; }
+  .ob-dot span { display: none; }
+  .ob-dot.done i { background: var(--ink); color: var(--accent1); }
+  .ob-dot.skip i { background: var(--warning-secondary); color: var(--warning); }
+  .ob-dot.now { background: var(--accent1); color: var(--on-accent); padding: 0 12px 0 6px; }
+  .ob-dot.now i { background: var(--ink); color: var(--accent1); }
+  .ob-dot.now span { display: inline; }
+  .ob-stage { flex: 1; display: grid; place-items: center; padding: 8px 24px 120px; min-width: 0; }
+  .ob-card { width: 100%; max-width: 480px; background: var(--surface1); color: var(--neutral1); border: 1px solid var(--surface3); border-radius: 24px; padding: 32px; box-shadow: var(--shadow-medium); display: flex; flex-direction: column; gap: 20px; animation: ob-in .35s var(--ease); }
   @keyframes ob-in { from { opacity: 0; transform: translateY(8px); } }
   .ob-card h2 { font-family: var(--font-display); font-size: 28px; line-height: 32px; letter-spacing: -0.025em; font-weight: var(--weight-medium); }
   .ob-hero h2 { font-size: 40px; line-height: 44px; letter-spacing: -0.035em; }
@@ -40,6 +40,11 @@
   .ob-ic.ok { background: var(--success-secondary); color: var(--success); }
   .ob-method { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border-radius: 16px; border: 1px solid var(--surface3); background: var(--surface1); font-weight: var(--weight-medium); width: 100%; text-align: left; transition: background var(--duration-fast); }
   .ob-method:hover { background: var(--surface2); }
+  .ob-group { display: flex; flex-direction: column; border: 1px solid var(--surface3); border-radius: 18px; overflow: hidden; }
+  .ob-group > a, .ob-group > button { display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-align: left; width: 100%; }
+  .ob-group > * + * { border-top: 1px solid var(--surface3); }
+  .ob-group > a:hover, .ob-group > button:hover { background: var(--surface1-hovered); }
+  .ob-gi { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--surface2); flex-shrink: 0; }
   .ob-method .wl { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #fff; }
   .ob-or { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--neutral3); }
   .ob-or::before, .ob-or::after { content: ""; flex: 1; height: 1px; background: var(--surface3); }
@@ -58,7 +63,6 @@
   .ob-check { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 20px; cursor: pointer; }
   .ob-check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; flex-shrink: 0; }
   .ob-spin { width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--surface3); border-top-color: var(--ink); animation: ob-spin 0.9s linear infinite; }
-  .ob-card.dark .ob-spin { border-color: var(--ink-line); border-top-color: var(--accent1); }
   @keyframes ob-spin { to { transform: rotate(360deg); } }
   .ob-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .ob-tile { padding: 16px; border-radius: 16px; border: 1px solid var(--surface3); display: flex; flex-direction: column; gap: 10px; text-align: left; font-weight: var(--weight-medium); }
@@ -73,14 +77,13 @@
   .ob-route .ln { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--neutral3) 0 4px, transparent 4px 8px); }
   .ob-prog { height: 6px; border-radius: 999px; background: var(--surface3); overflow: hidden; }
   .ob-prog > i { display: block; height: 100%; background: var(--ink); border-radius: inherit; transition: width .6s var(--ease); }
-  .ob-mhead { display: none; }
   .ob .num, .ob-sign { font-feature-settings: "calt" 0; }
   .ob-link { font-size: 13px; font-weight: var(--weight-medium); text-decoration: underline; color: var(--neutral2); }
   .ob-back { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral2); align-self: flex-start; }
   .ob-back svg { transform: rotate(180deg); }
   .ob-sel { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--surface3); }
   /* Cases switcher */
-  .ob-cases-btn { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent1); color: var(--on-accent); font-weight: var(--weight-medium); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .ob-cases-btn { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: var(--weight-medium); box-shadow: var(--shadow-large); }
   .ob-cases { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: 360px; background: var(--surface1); color: var(--neutral1); box-shadow: var(--shadow-large); transform: translateX(105%); transition: transform .3s var(--ease); display: flex; flex-direction: column; }
   .ob-cases.open { transform: none; }
   .ob-cases-scrim { position: fixed; inset: 0; z-index: 45; background: var(--scrim); display: none; }
@@ -91,24 +94,18 @@
   .ob-cases button.cs:hover { background: var(--surface2); }
   .ob-cases button.cs.on { background: var(--accent2-solid); font-weight: var(--weight-medium); }
   .ob-cases button.cs .d { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  @media (max-width: 1023px) { .ob { grid-template-columns: 300px minmax(0, 1fr); } .ob-side { padding: 28px 20px; } }
   @media (max-width: 767px) {
-    .ob { display: flex; flex-direction: column; }
-    .ob-side { display: none; }
-    .ob-mhead { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; }
-    .ob-mhead .nc-brand { color: var(--on-ink); font-size: 18px; }
-    .ob-mhead .nc-brand svg { width: 26px; height: 26px; }
-    .ob-mbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .ob-mbar i { height: 4px; border-radius: 999px; background: var(--ink-line); }
-    .ob-mbar i.on { background: var(--accent1); }
-    .ob-stage { flex: 1; display: flex; padding: 0; align-items: stretch; }
-    .ob-card { max-width: none; border-radius: 28px 28px 0 0; padding: 24px 20px 0; min-height: 100%; flex: 1; animation: none; }
-    .ob-card.dark { border: 0; }
+    .ob-top { height: 56px; padding: 0 16px; }
+    .ob-top .nc-brand { font-size: 18px; } .ob-top .nc-brand svg { width: 26px; height: 26px; }
+    .ob-top .help { display: none; }
+    .ob-stage { display: block; padding: 4px 12px 104px; }
+    .ob-card { max-width: none; border-radius: 22px; padding: 22px 18px; gap: 18px; }
     .ob-card h2 { font-size: 26px; line-height: 30px; }
-    .ob-hero h2 { font-size: 34px; line-height: 38px; }
-    .ob-foot { position: sticky; bottom: 0; margin: auto -20px 0; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); background: inherit; border-top: 1px solid var(--surface3); }
-    .ob-card.dark .ob-foot { border-top-color: var(--ink-line); }
-    .ob-cases-btn { right: 12px; top: 10px; bottom: auto; height: 34px; padding: 0 12px; font-size: 13px; }
+    .ob-hero h2 { font-size: 32px; line-height: 36px; }
+    .ob-nav { bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .ob-dot { padding: 0 4px; }
+    .ob-dot.now { padding: 0 10px 0 4px; }
+    .ob-cases-btn { right: 12px; top: 11px; bottom: auto; height: 34px; padding: 0 12px; font-size: 13px; box-shadow: none; }
     .ob-cases { top: auto; left: 0; width: auto; max-height: 78svh; border-radius: 24px 24px 0 0; transform: translateY(105%); }
     .ob-qr { width: 140px; height: 140px; }
   }
@@ -132,13 +129,9 @@
   const S = { screen: 'welcome', mode: 'new', method: 'email', email: 'alex.morgan@mailbox.com', kyc: 'none', terms: false, idType: 'passport', wallet: 'embedded', resend: 0 };
 
   document.body.insertAdjacentHTML('afterbegin', `<div class="ob">
-    <aside class="ob-side"><a class="nc-brand" href="/concepts/">${N.brandMark}<span>novra</span></a>
-      <div><div class="nc-eyebrow" style="color:var(--accent1)">Get started</div><div class="display mt-8" style="font-size:28px;line-height:32px;letter-spacing:-0.03em;font-weight:535">One account for trading, investing and earning.</div></div>
-      <nav class="ob-steps" id="steps"></nav>
-      <div class="ob-side-foot">Self-custodial: your keys stay with you (secured by Privy). Novra never holds your funds.<br><br>Concept prototype · sample data</div>
-    </aside>
-    <div class="ob-mhead"><div class="row between"><a class="nc-brand" href="/concepts/">${N.brandMark}<span>novra</span></a></div><div class="ob-mbar" id="mbar"></div><span class="t-caption" id="mstep" style="color:var(--on-ink-muted);margin-top:-4px"></span></div>
+    <header class="ob-top"><a class="nc-brand" href="/concepts/">${N.brandMark}<span>novra</span></a><span class="help">Self-custodial · secured by Privy · sample data</span></header>
     <main class="ob-stage"><section class="ob-card" id="card" aria-live="polite"></section></main>
+    <nav class="ob-nav" id="steps" aria-label="Onboarding progress"></nav>
   </div>
   <button class="ob-cases-btn" id="cases-btn">${icon('grid', 18)}Cases</button>
   <div class="ob-cases-scrim" id="cases-scrim"></div>
@@ -169,13 +162,13 @@
 
   // Each screen: step index (0-4, -1 none), dark card or not, html
   const SCREENS = {
-    welcome: () => ({ step: -1, dark: true, cls: 'ob-hero', html: `
+    welcome: () => ({ step: -1, cls: 'ob-hero', html: `
       <span class="nc-pill lime" style="align-self:flex-start">Self-custodial · Non-US</span>
       <h2>Trade, invest and earn from one account.</h2>
       <p class="n2" style="font-size:15px;line-height:22px">Global markets on Hyperliquid, tokenized stocks on Ondo, real-world-asset deals and fixed-APY vaults. Every fee shown before you sign.</p>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${[['Trade', 'trade'], ['Invest', 'invest'], ['Earn', 'earn']].map(([t, i]) => `<div style="padding:14px;border-radius:16px;background:var(--ink);border:1px solid var(--ink-line)">${icon(i, 20)}<div class="t-label-sm mt-8">${t}</div></div>`).join('')}</div>
-      <div class="ob-foot">${btn('Create account', 'geo', 'lime', 'data-mode="new"')}<button class="nc-btn lg full" style="background:rgba(255,255,255,.1);color:#fff" data-go="geo" data-mode="returning">I already have an account</button>
-      <p class="t-caption" style="color:var(--on-ink-muted);text-align:center">By continuing you confirm you are not a US person or resident of a restricted region.</p></div>` }),
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${[['Trade', 'trade'], ['Invest', 'invest'], ['Earn', 'earn']].map(([t, i]) => `<div style="padding:14px;border-radius:16px;background:var(--surface2)">${icon(i, 20)}<div class="t-label-sm mt-8">${t}</div></div>`).join('')}</div>
+      <div class="ob-foot">${btn('Create account', 'geo', 'lime', 'data-mode="new"')}<button class="nc-btn ghost lg full" data-go="geo" data-mode="returning">I already have an account</button>
+      <p class="t-caption n3" style="text-align:center">By continuing you confirm you are not a US person or resident of a restricted region.</p></div>` }),
     geo: () => ({ step: 0, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:32px 0">${spin}<h2 style="font-size:22px">Checking your region</h2><p class="t-small n2">Novra is not available in every country. This takes a second.</p></div>`, auto: ['auth', 1200] }),
     'geo-blocked': () => ({ step: -1, html: `${ic('globe', 'bad')}<h2>Novra isn't available in your region</h2>
       <p class="n2">We detected you are in the <b class="n1">United States</b>. Novra can't offer trading, investing or earning to US persons or residents of restricted regions.</p>
@@ -297,13 +290,13 @@
       <div class="ob-foot">${btn('Get a new quote', 'bridge')}<button class="nc-btn ghost lg full" data-go="fund-none">Deposit another way</button><button class="ob-link" style="text-align:center" data-go="done">Skip for now</button></div>` }),
     funded: () => ({ step: 4, html: `${ic('checkCircle', 'ok')}<h2>1,240.00 USDC added</h2><p class="n2">Your money is in your Novra wallet and ready to trade, invest or earn.</p>
       <div class="ob-foot">${btn('Go to Home', 'done')}</div>` }),
-    done: () => ({ step: 5, dark: true, cls: 'ob-hero', html: `<span class="ob-ic lime">${icon('check', 26)}</span>
+    done: () => ({ step: 5, cls: 'ob-hero', html: `<span class="ob-ic lime">${icon('check', 26)}</span>
       <h2>You're all set, ${user.first}.</h2>
       <p class="n2" style="font-size:15px;line-height:22px">Your account is open. Start with what you came for:</p>
-      <div class="col gap-8">${[['trade', 'Trade crypto and stocks', 'Hyperliquid · Ondo'], ['invest', 'Explore real-world assets', S.kyc === 'approved' ? 'All deals open' : 'Some deals need verification'], ['earn', 'Earn 7% fixed on USDC', 'Stable USDC Vault']].map(([i, t, s]) => `<a href="${HOME.replace('dashboard', i === 'trade' ? 'dashboard' : i)}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ink);border:1px solid var(--ink-line)">${icon(i, 20)}<span class="col grow"><b class="t-label">${t}</b><span class="t-caption" style="color:var(--on-ink-muted)">${s}</span></span>${icon('chevronRight', 16)}</a>`).join('')}</div>
+      <div class="ob-group">${[['trade', 'Trade crypto and stocks', 'Hyperliquid · Ondo'], ['invest', 'Explore real-world assets', S.kyc === 'approved' ? 'All deals open' : 'Some deals need verification'], ['earn', 'Earn 7% fixed on USDC', 'Stable USDC Vault']].map(([i, t, s]) => `<a href="${HOME.replace('dashboard', i === 'trade' ? 'dashboard' : i)}" ><span class="ob-gi">${icon(i, 18)}</span><span class="col grow"><b class="t-label">${t}</b><span class="t-caption n2">${s}</span></span>${icon('chevronRight', 16)}</a>`).join('')}</div>
       ${S.kyc === 'skipped' ? '<div class="nc-pill warn" style="align-self:flex-start">Verify your identity any time in Profile</div>' : ''}
       <div class="ob-foot"><a class="nc-btn lime lg full" href="${HOME}">Go to Home</a></div>` }),
-    'welcome-back': () => ({ step: 5, dark: true, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:24px 0"><span class="nc-avatar xl">${user.initials}</span><h2>Welcome back, ${user.first}</h2><p class="n2">Session started on this device. Taking you to Home…</p>${spin}</div>
+    'welcome-back': () => ({ step: 5, html: `<div class="col gap-16" style="align-items:center;text-align:center;padding:24px 0"><span class="nc-avatar xl">${user.initials}</span><h2>Welcome back, ${user.first}</h2><p class="n2">Session started on this device. Taking you to Home…</p>${spin}</div>
       <div class="ob-foot"><a class="nc-btn lime lg full" href="${HOME}">Go to Home now</a></div>` }),
     timeout: () => ({ step: -1, html: `${ic('clock', 'warn')}<h2>Your session timed out</h2><p class="n2">We lost the connection while signing you in. Nothing was signed or sent. Pick up where you left off.</p>
       ${note('', 'info', 'Error NV-408 · request took longer than 30 s. Check your connection.')}
@@ -335,12 +328,13 @@
     card.innerHTML = sc.html;
     // progress
     const stepIdx = sc.step;
-    document.getElementById('steps').innerHTML = STEPS.map(([t, s], i) => {
-      const k = stepIdx === 5 || i < stepIdx ? 'done' : i === stepIdx ? 'now' : '';
-      return `<div class="ob-step ${k}"><i>${k === 'done' ? icon('check', 14) : i + 1}</i><span>${t}<small>${i === 3 && S.kyc === 'skipped' && stepIdx > 3 ? 'Skipped · do it later' : s}</small></span></div>`;
+    const nav = document.getElementById('steps');
+    nav.classList.toggle('hide', stepIdx < 0 || stepIdx > 4);
+    nav.innerHTML = STEPS.map(([t], i) => {
+      const skipped = i === 3 && S.kyc === 'skipped' && stepIdx > 3;
+      const k = i === stepIdx ? 'now' : skipped ? 'skip' : i < stepIdx ? 'done' : '';
+      return `<div class="ob-dot ${k}" title="${t}${skipped ? ' · skipped' : ''}"><i>${k === 'done' ? icon('check', 12) : skipped ? '!' : i + 1}</i><span>${t}</span></div>`;
     }).join('');
-    document.getElementById('mbar').innerHTML = STEPS.map((_, i) => `<i class="${stepIdx >= i ? 'on' : ''}"></i>`).join('');
-    document.getElementById('mstep').textContent = stepIdx >= 0 && stepIdx < 5 ? `Step ${stepIdx + 1} of 5 · ${STEPS[stepIdx][0]}` : stepIdx === 5 ? 'Done' : '';
     document.querySelectorAll('#cases-list .cs').forEach(b => b.classList.toggle('on', b.dataset.t === target));
     if (sc.auto) timer = setTimeout(() => go(sc.auto[0]), sc.auto[1]);
     window.scrollTo(0, 0);

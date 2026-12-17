@@ -50,7 +50,7 @@
   document.getElementById('list').innerHTML = PAGES.map(p => `<section class="gx-page">
       <div class="nc-sec-head"><div><h2>${esc(p.name)}</h2><div class="t-small n2">${esc(p.sub)}</div></div></div>
       <div class="nc-grid nc-g3">${p.variations.map(v => card(p, v)).join('')}</div>
-    </section>`).join('') + `<section class="gx-page"><div class="nc-sec-head"><div><h2>Onboarding</h2><div class="t-small n2">Every case, built in the Dashboard A style</div></div></div>
+    </section>`).join('') + `<section class="gx-page"><div class="nc-sec-head"><div><h2>Onboarding</h2><div class="t-small n2">Every case, in the light Profile A style</div></div></div>
       <a class="nc-card gx-var" href="/concepts/onboarding/a/" style="max-width:520px"><div class="row gap-12"><span class="gx-letter">${icon('userCheck', 18)}</span><div class="col grow"><b class="t-h5">Full onboarding flow</b><span class="t-small n2">Welcome → Privy sign-up → wallet → terms → optional KYC → fund → Home</span></div>${icon('chevronRight', 18)}</div></a></section>`;
 })();
 </script>
