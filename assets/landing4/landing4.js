@@ -144,6 +144,101 @@
   slots.forEach(function (s, i) { s.addEventListener('click', function () { if (i !== centre) { centre = i; layout(); } }); });
   layout(true);
 
+  /* ---------------- hero headline: letters pop into icons ---------------- */
+  (function titleFx() {
+    var h1 = $('.hero h1.fx');
+    if (!h1) return;
+    var ICONS = ['calendar', 'chat', 'espresso', 'table', 'headphones', 'heart', 'ticket', 'camera', 'popcorn', 'star']
+      .map(function (n) { return '/assets/landing4/icons/' + n + '.webp'; });
+    ICONS.forEach(function (src) { var im = new Image(); im.src = src; });
+    var deck = [], chars = [], mode = '';
+    var HOLD = 600, RADIUS = .3; // ms an icon stays after the pointer leaves; reach in em
+    h1.setAttribute('aria-label', h1.textContent.trim());
+
+    function draw() {
+      var m = matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop';
+      if (m === mode) return measure();
+      mode = m; chars = [];
+      h1.innerHTML = h1.dataset[m].split('|').map(function (line) {
+        return '<span class="ln" aria-hidden="true">' + line.split(' ').map(function (word) {
+          return '<span class="w">' + word.split('').map(function (c) { return '<span class="ch"><i class="g">' + esc(c) + '</i></span>'; }).join('') + '</span>';
+        }).join(' ') + '</span>';
+      }).join('');
+      chars = $$('.ch', h1);
+      measure();
+    }
+    function measure() {
+      var em = parseFloat(getComputedStyle(h1).fontSize);
+      chars.forEach(function (ch) {
+        ch.style.removeProperty('--w');
+        var w = $('.g', ch).getBoundingClientRect().width;
+        ch.style.setProperty('--w', w.toFixed(2) + 'px');
+        ch.style.setProperty('--wOn', Math.max(w, em * .82).toFixed(2) + 'px');
+      });
+    }
+    function nextIcon(avoid) {
+      if (!deck.length) deck = ICONS.slice().sort(function () { return Math.random() - .5; });
+      var src = deck.pop();
+      if (src === avoid && deck.length) { var alt = deck.pop(); deck.unshift(src); src = alt; }
+      return src;
+    }
+    function on(ch, hold) {
+      clearTimeout(ch._t);
+      if (!ch.classList.contains('on')) {
+        var o = $('.o', ch);
+        if (!o) { o = document.createElement('img'); o.className = 'o'; o.alt = ''; o.draggable = false; ch.appendChild(o); }
+        var prev = ch.previousElementSibling && $('.o', ch.previousElementSibling);
+        o.src = nextIcon(prev && prev.getAttribute('src'));
+        ch.style.setProperty('--r', (Math.random() * 26 - 13).toFixed(1) + 'deg');
+        ch.style.setProperty('--r0', (Math.random() * 60 - 30).toFixed(1) + 'deg');
+        void o.offsetWidth; // start from the folded pose every time
+        ch.classList.add('on');
+      }
+      ch._t = setTimeout(function () { ch.classList.remove('on'); }, hold || HOLD + Math.random() * 260);
+    }
+    function hit(x, y, hold) {
+      var em = parseFloat(getComputedStyle(h1).fontSize), r = em * RADIUS;
+      chars.forEach(function (ch) {
+        var b = ch.getBoundingClientRect();
+        var dx = Math.max(b.left - x, 0, x - b.right), dy = Math.max(b.top - y, 0, y - b.bottom);
+        if (dx * dx + dy * dy <= r * r) on(ch, hold);
+      });
+    }
+    var last = null;
+    function move(e) {
+      // fill the gap between pointer events so a fast swipe doesn't skip letters
+      if (last) {
+        var dx = e.clientX - last[0], dy = e.clientY - last[1], n = Math.min(12, Math.ceil(Math.hypot(dx, dy) / 14));
+        for (var i = 1; i <= n; i++) hit(last[0] + dx * i / n, last[1] + dy * i / n);
+      } else hit(e.clientX, e.clientY);
+      last = [e.clientX, e.clientY];
+    }
+    h1.addEventListener('pointermove', move);
+    h1.addEventListener('pointerdown', move);
+    h1.addEventListener('pointerleave', function () { last = null; });
+
+    // one sweep on load, so the effect shows itself before anyone hovers
+    function sweep() {
+      if (reduce.matches) return;
+      var lines = $$('.ln', h1), t = 0;
+      lines.forEach(function (ln, li) {
+        var b = ln.getBoundingClientRect(), steps = 22;
+        for (var i = 0; i <= steps; i++) (function (i, delay) {
+          setTimeout(function () {
+            var bb = ln.getBoundingClientRect();
+            hit(bb.left + (bb.width * i) / steps, bb.top + bb.height * .5, 240);
+          }, delay);
+        })(i, t + i * 46);
+        t += steps * 46 + 160;
+      });
+    }
+
+    draw();
+    var rt;
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { measure(); setTimeout(sweep, 900); });
+  })();
+
   /* ---------------- QR popover ---------------- */
   (function qr() {
     var el = $('[data-qr-code]'), n = 25, seed = 7, cells = '';
