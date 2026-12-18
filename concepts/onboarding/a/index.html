@@ -82,6 +82,8 @@
   .ob-back { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral2); align-self: flex-start; }
   .ob-back svg { transform: rotate(180deg); }
   .ob-sel { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--surface3); }
+  .ob-shot .ob-cases-btn { display: none; }
+  .ob-shot .ob-card { animation: none; }
   /* Cases switcher */
   .ob-cases-btn { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: var(--weight-medium); box-shadow: var(--shadow-large); }
   .ob-cases { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: 360px; background: var(--surface1); color: var(--neutral1); box-shadow: var(--shadow-large); transform: translateX(105%); transition: transform .3s var(--ease); display: flex; flex-direction: column; }
@@ -390,8 +392,9 @@
   });
 
   // Deep link: ?case=screen[:state]
-  const c = new URLSearchParams(location.search).get('case');
-  go(c && SCREENS[c.split(':')[0]] ? c : 'welcome');
+  const qs = new URLSearchParams(location.search), c = qs.get('case');
+  if (qs.has('shot')) document.documentElement.classList.add('ob-shot'); // clean captures: no Cases button
+  go(c && SCREENS[c.split(':')[0]] ? c : 'welcome', qs.get('mode') ? { mode: qs.get('mode') } : undefined);
 })();
 </script>
 </body>
