@@ -1,0 +1,109 @@
+/* Invest C and D = Invest A and B with the client's widget-board design language.
+   Same content and layout; only colours, borders, corners, stroke weights and spacing change.
+   Loaded after each page's own styles. Scoped to html.wg-root. Fonts stay Novra's. */
+html.wg-root {
+  --wg-page: #efefef; --wg-line: #e6e6e6; --wg-line-soft: #eeeeee; --wg-inset: #f5f5f5; --wg-dash: #d9d9d9;
+  --wg-ink: #141414; --wg-mute: #8a8a8a;
+  --wg-green: #14a85b; --wg-green-2: #3fd18a; --wg-orange: #f08a00; --wg-cyan: #1cbdf0; --wg-cyan-soft: #e1f5fd; --wg-cyan-ink: #0a83b0;
+  --wg-yellow: #fdd667; --wg-yellow-line: #f2c64a;
+  --wg-ring: 0 0 0 5px rgba(255, 255, 255, 0.65), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --bg-page: #f6f6f6;
+  --surface3: rgba(11, 11, 10, 0.09);
+}
+
+/* Page: dotted grey */
+html.wg-root, html.wg-root body { background: var(--wg-page); }
+html.wg-root .nc-main { background-color: var(--wg-page); background-image: radial-gradient(rgba(0, 0, 0, 0.075) 1px, transparent 1.3px); background-size: 9px 9px; }
+html.wg-root .nc-top { background: transparent; }
+html.wg-root .nc-top h1 { font-weight: 400; }
+
+/* Cards: white, hairline border, big corners, soft white ring */
+html.wg-root .nc-card,
+html.wg-root .ib-cat, html.wg-root .ib-kt > div, html.wg-root .ib-mstats > div, html.wg-root .ia-kpi {
+  background: #fff; border: 1px solid var(--wg-line); box-shadow: var(--wg-ring);
+}
+html.wg-root .nc-card { border-radius: 28px; }
+html.wg-root .nc-card.pad { padding: 24px; }
+html.wg-root .nc-card.pad-lg { padding: 28px; }
+html.wg-root .ib-cat, html.wg-root .ib-kt > div, html.wg-root .ib-mstats > div, html.wg-root .ia-kpi { border-radius: 20px; }
+html.wg-root .ia-card { border-radius: 28px; background: #fff; border-color: var(--wg-line); box-shadow: var(--wg-ring); padding: 24px; }
+html.wg-root .ia-card:hover, html.wg-root .ib-deal:hover, html.wg-root .ib-icard:hover { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.65), 0 16px 30px -18px rgba(0, 0, 0, 0.25); }
+html.wg-root .ib-deal { border-radius: 28px; }
+html.wg-root .ib-icard { border-radius: 24px; }
+html.wg-root .nc-grid, html.wg-root .ib-grid, html.wg-root .ia-grid { gap: 20px; }
+
+/* Banners become the reference's black card */
+html.wg-root .nc-ink, html.wg-root .nc-banner, html.wg-root .ia-promo {
+  --on-ink: #fff; --on-ink-muted: #9a9a9a; --ink-raised: #0c0c0c; --ink-line: #222;
+  background: #000 !important; color: #fff; border: 1px solid #000; box-shadow: var(--wg-ring); border-radius: 28px;
+}
+html.wg-root .ia-promo::after, html.wg-root .nc-banner::before, html.wg-root .nc-banner::after { display: none; }
+html.wg-root .ia-promo h2 span, html.wg-root .ia-promo .nc-label, html.wg-root .nc-ink .muted, html.wg-root .nc-banner .muted, html.wg-root .ia-promo .n2 { color: #9a9a9a !important; }
+html.wg-root .ib-hero h2 em { color: var(--wg-cyan); }
+html.wg-root .ib-hstats > div { background: #0c0c0c; border: 1px solid #222; border-radius: 20px; backdrop-filter: none; }
+html.wg-root .nc-ink .nc-pill:not(.lime):not(.ok):not(.warn):not(.bad), html.wg-root .nc-banner .nc-pill:not(.lime):not(.ok):not(.warn):not(.bad) { background: #0e0e0e !important; color: #fff !important; border: 1px solid #262626; }
+html.wg-root .ia-promo .nc-pill.lime, html.wg-root .nc-banner .nc-pill.lime { background: #0e0e0e; color: #fff; border: 1px solid #262626; }
+
+/* Type: regular-weight titles, big light numbers */
+html.wg-root .nc-sec-head h2, html.wg-root .nc-h2, html.wg-root .t-h5, html.wg-root .t-h4, html.wg-root .ib-dp-head h1 { font-weight: 400; }
+html.wg-root .ia-promo h2, html.wg-root .ib-hero h2 { font-weight: 400; letter-spacing: -0.035em; }
+html.wg-root .nc-big, html.wg-root .ia-roi, html.wg-root .ib-ret, html.wg-root .ib-hstats b, html.wg-root .ib-kt b, html.wg-root .ib-mstats b, html.wg-root .ia-stats b, html.wg-root .ia-kpi b, html.wg-root .num { font-weight: 400; letter-spacing: -0.03em; }
+html.wg-root .ia-card .ia-roi { font-size: 40px; line-height: 44px; }
+html.wg-root .ib-ret { font-size: 36px; line-height: 40px; }
+html.wg-root .nc-label, html.wg-root .t-caption.n2, html.wg-root .n2 { color: var(--wg-mute); }
+
+/* Dashed hair dividers */
+html.wg-root .nc-kv { border-color: var(--wg-dash) !important; }
+html.wg-root .ia-card .nc-kv { border-top: 1.5px dashed var(--wg-dash); }
+html.wg-root .ib-terms { border-top: 1.5px dashed var(--wg-dash); border-bottom: 1.5px dashed var(--wg-dash); }
+html.wg-root .nc-table th, html.wg-root .nc-table td { border-bottom-style: dashed; border-bottom-color: var(--wg-dash); }
+
+/* Controls: 12px-corner outlined chips, black when on */
+html.wg-root .nc-chip { height: 38px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--wg-line); background: #fff; font-size: 14px; color: #3a3a3a; }
+html.wg-root .nc-chip.active { background: var(--wg-ink); border-color: var(--wg-ink); color: #fff; }
+html.wg-root .ia-seg, html.wg-root .nc-tf { background: #fff; border: 1px solid var(--wg-line); border-radius: 14px; padding: 3px; }
+html.wg-root .ia-seg a, html.wg-root .nc-tf button { border-radius: 10px; }
+html.wg-root .ia-seg a.active, html.wg-root .nc-tf button.active { background: var(--wg-ink); color: #fff; box-shadow: none; }
+html.wg-root .ia-seg .cnt, html.wg-root .ib-tabs .cnt { background: var(--wg-orange); color: #fff; }
+html.wg-root .nc-tabs { border-bottom: 1.5px dashed var(--wg-dash); }
+html.wg-root .ia-find, html.wg-root .ia-sortsel { height: 38px; border-radius: 12px; border: 1px solid var(--wg-line); background: #fff; }
+html.wg-root .nc-icon-btn { border: 1px solid var(--wg-line); background: #fff; border-radius: 50%; }
+
+/* Tags: small 8px-corner tints in the reference colours */
+html.wg-root .nc-pill { height: 26px; padding: 0 9px; border-radius: 8px; font-size: 12px; font-weight: 500; background: var(--wg-inset); color: #3a3a3a; }
+html.wg-root .nc-pill.ok { background: rgba(20, 168, 91, 0.1); color: #0f8a4a; }
+html.wg-root .nc-pill.warn { background: rgba(240, 138, 0, 0.12); color: #b06500; }
+html.wg-root .nc-pill.bad { background: rgba(220, 50, 60, 0.1); color: #c22f3b; }
+html.wg-root .nc-pill.lime { background: var(--wg-cyan-soft); color: var(--wg-cyan-ink); }
+html.wg-root .nc-pill.ink { background: var(--wg-ink); color: #fff; }
+
+/* Buttons: black primary (shell Deposit keeps the brand lime) */
+html.wg-root .nc-content .nc-btn.lime { background: var(--wg-ink); color: #fff; }
+html.wg-root .nc-content .nc-btn.ghost, html.wg-root .nc-sheet .nc-btn.ghost { border-radius: 12px; }
+html.wg-root .nc-btn { border-radius: 999px; }
+
+/* Bars: hatched green progress, chunky rounded allocation bar */
+html.wg-root .ia-fund, html.wg-root .ib-prog { height: 10px; background: #ececec; }
+html.wg-root .ia-fund i, html.wg-root .ib-prog i { background: repeating-linear-gradient(-45deg, var(--wg-green) 0 4px, var(--wg-green-2) 4px 8px); }
+html.wg-root .nc-bar { height: 10px; gap: 3px; background: #ececec; }
+html.wg-root .ib-band::after { display: none; }
+
+/* Highlight tile = the reference's yellow note */
+html.wg-root .ib-kt > div.hi, html.wg-root .ib-mstats > div[style*="accent1"], html.wg-root .ib-mtop [style*="background:var(--accent1)"] { background: var(--wg-yellow) !important; border-color: var(--wg-yellow-line) !important; }
+
+/* Inputs, drawer and sheets */
+html.wg-root .nc-amount, html.wg-root .nc-input { border-radius: 16px; }
+html.wg-root .ia-drawer { background: #f3f3f3; }
+html.wg-root .ia-dhead { background: #fff; border-bottom: 1.5px dashed var(--wg-dash); }
+html.wg-root .nc-sheet { border-radius: 28px; border: 1px solid var(--wg-line); }
+
+@media (max-width: 767px) {
+  html.wg-root .nc-card, html.wg-root .ia-card, html.wg-root .ib-deal, html.wg-root .nc-ink, html.wg-root .ia-promo { border-radius: 24px; }
+  html.wg-root .nc-sheet { border-radius: 24px 24px 0 0; }
+}
+
+/* Deal-card colour bands → the reference's plain grey inset with a dashed edge */
+html.wg-root .ib-band { background: var(--wg-inset) !important; border-bottom: 1.5px dashed var(--wg-dash); }
+html.wg-root .ib-band .nc-pill:not(.ok):not(.warn) { background: #fff !important; color: #3a3a3a !important; border: 1px solid var(--wg-line); }
+html.wg-root .ib-band { color: var(--wg-ink) !important; }
+html.wg-root .ib-cat .ic { border-radius: 10px; }
