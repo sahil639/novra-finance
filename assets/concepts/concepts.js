@@ -32,11 +32,11 @@
 
   // Product allocation (Home + Portfolio). Colours stay inside the brand family.
   const products = [
-    { id: 'trade', name: 'Trade', desc: 'Crypto perps & spot', venue: 'Hyperliquid', value: 14820.4, chg: 3.1, color: 'var(--ink)', icon: 'trade' },
+    { id: 'trade', name: 'Trade', desc: 'Crypto perps & spot', venue: 'Hyperliquid', value: 14820.4, chg: 3.1, color: '#556a04', icon: 'trade' },
     { id: 'stocks', name: 'Stocks', desc: 'Tokenized US stocks', venue: 'Ondo', value: 9640.75, chg: 1.2, color: '#7a9a00', icon: 'stocks' },
     { id: 'invest', name: 'Invest', desc: 'Real-world assets', venue: 'Midas + partners', value: 11280.12, chg: 0.4, color: '#b9d82a', icon: 'invest' },
     { id: 'earn', name: 'Earn', desc: 'Fixed-APY vaults', venue: 'Pendle + partners', value: 6055.17, chg: 0.6, color: 'var(--accent1)', icon: 'earn' },
-    { id: 'cash', name: 'Cash', desc: 'Available to deploy', venue: 'USDC wallet', value: 6419.18, chg: 0, color: '#c9c9c1', icon: 'wallet' },
+    { id: 'cash', name: 'Cash', desc: 'Available to deploy', venue: 'USDC wallet', value: 6419.18, chg: 0, color: '#efffa1', icon: 'wallet' },
   ];
   const total = products.reduce((a, p) => a + p.value, 0);
   products.forEach(p => { p.pct = (p.value / total) * 100; });

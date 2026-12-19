@@ -268,3 +268,32 @@ html.nc-collapsed .nc-collapse svg { transform: rotate(180deg); }
 
 html.nc-collapsed .nc-side .nc-brand .nv-wordmark { width: 50px; }
 @media (max-width: 1023px) { .nc-side .nc-brand .nv-wordmark { width: 50px; } }
+
+/* ---------- Glow surface (Figma 2534:34148) ----------
+   Replaces the old dark ink banners: white → pale-lime gradient, thin border,
+   lime inner glow along the bottom. Variables keep older "on-ink" markup readable. */
+.nc-ink, .nc-banner {
+  --on-ink: #0b0b0a; --on-ink-muted: rgba(0, 0, 0, 0.62); --ink-raised: rgba(11, 11, 10, 0.06); --ink-line: rgba(11, 11, 10, 0.08);
+  background: linear-gradient(180deg, #ffffff 0%, #fcffed 100%);
+  color: #0b0b0a;
+  border: 1px solid rgba(11, 11, 10, 0.08);
+  border-radius: 28px;
+  box-shadow: inset 0 -6px 8px 0 #dcff34;
+}
+.nc-ink .muted, .nc-banner .muted { color: rgba(0, 0, 0, 0.62); }
+.nc-ink .nc-pill:not(.lime):not(.ok):not(.warn):not(.bad) { background: #1c1c1a !important; color: #fff !important; }
+.nc-ink .nc-qa { color: #616161; }
+.nc-ink .nc-qa i { background: #7c8e26; border-color: rgba(255, 255, 255, 0.12); color: #fff; }
+.nc-ink .nc-qa.primary i { background: #dcff34; color: #0b0b0a; }
+.nc-ink .nc-bar { background: #fff !important; height: 10px !important; gap: 2px; }
+.nc-ink .nc-bar > i { border: 0.5px solid #eeff9b; box-shadow: inset 0 0 4px 0 rgba(220, 255, 52, 0.7); }
+.nc-ink .nc-tf { background: rgba(11, 11, 10, 0.06); }
+.nc-ink .nc-tf button { color: rgba(0, 0, 0, 0.62); }
+.nc-banner::before { opacity: 0.35; }
+.nc-banner::after { display: none; }
+.nc-banner .x { background: rgba(11, 11, 10, 0.06); color: #0b0b0a; }
+/* Lime text was for dark cards; on the light glow surface use the readable lime-ink tone */
+.nc-ink [style*="color:var(--accent1)"], .nc-banner [style*="color:var(--accent1)"] { color: var(--accent-text) !important; }
+/* A card that is still explicitly dark inside a glow surface keeps light text */
+.nc-ink [style*="background:var(--ink)"] { --on-ink: #fff; --on-ink-muted: rgba(255, 255, 255, 0.62); color: #fff; }
+.nc-ink [style*="background:var(--ink)"] [style*="color:var(--accent1)"] { color: var(--accent1) !important; }
