@@ -267,7 +267,7 @@
   }
 
   /* ---------- Shell ---------- */
-  const brand = `<a class="nc-brand" href="#">${N.brandMark}<span>novra</span></a>`;
+  const brand = `<a class="nc-brand" href="#">${N.wordmark}</a>`;
   const NAV = [
     { id: 'dashboard', label: 'Home', icon: 'home' },
     { id: 'trade', label: 'Trade', icon: 'trade' },

@@ -32,6 +32,8 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
 /* ---------- Brand ---------- */
 .nc-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: var(--weight-medium); font-size: 19px; letter-spacing: -0.03em; }
 .nc-brand svg { width: 28px; height: 28px; }
+.nc-brand .nv-wordmark { width: 86px; height: auto; }
+.nc-side .nc-brand { min-height: 32px; }
 
 /* ---------- Shell: sidebar ---------- */
 .nc-app { min-height: 100svh; }
@@ -111,6 +113,7 @@ html.nc-collapsed .nc-collapse svg { transform: rotate(180deg); }
   .nc-mtop { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 20; height: 56px; padding: 0 16px; background: color-mix(in srgb, var(--bg-page) 92%, transparent); backdrop-filter: blur(12px); }
   .nc-mtop .nc-brand { font-size: 18px; }
   .nc-mtop .nc-brand svg { width: 26px; height: 26px; }
+  .nc-mtop .nc-brand .nv-wordmark { width: 76px; height: auto; }
   .nc-mtop .nc-icon-btn { width: 34px; height: 34px; background: transparent; border: 0; }
   .nc-mtop .nc-avatar { width: 30px; height: 30px; font-size: 11px; }
   .nc-mtitle { font-family: var(--font-display); font-size: 18px; font-weight: var(--weight-medium); letter-spacing: -0.02em; }
@@ -262,3 +265,6 @@ html.nc-collapsed .nc-collapse svg { transform: rotate(180deg); }
 .nc-scroll-x > * { scroll-snap-align: start; flex-shrink: 0; }
 
 @media (prefers-reduced-motion: reduce) { .nc-ticker .tk-track { animation: none; } }
+
+html.nc-collapsed .nc-side .nc-brand .nv-wordmark { width: 50px; }
+@media (max-width: 1023px) { .nc-side .nc-brand .nv-wordmark { width: 50px; } }

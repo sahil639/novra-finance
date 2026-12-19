@@ -7,7 +7,7 @@
       const u = N.auth.user();
       main.innerHTML = `<div class="page login-page">
         <div class="card pad-lg col gap-16 text-center">
-          <div class="row center accent">${N.brandMark}</div>
+          <div class="row center nv-wordmark-lg">${N.wordmark}</div>
           ${u ? `<h1 class="t-h2">You're logged in</h1><p class="t-body n2">Signed in as ${N.esc(u.name)} (${N.esc(u.handle)}).</p>
                  <a class="btn btn-primary btn-lg btn-full" href="${safeNext}">Continue</a><button class="btn btn-ghost btn-lg btn-full" data-out>Log out</button>`
               : `<h1 class="t-h2">Log in to Novra</h1><p class="t-body n2">This is a demo. One click logs you in with a sample account. No email or password needed.</p>

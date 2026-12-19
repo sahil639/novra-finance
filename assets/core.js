@@ -151,6 +151,8 @@
   function delta(v, cls) {
     return `<span class="delta ${v >= 0 ? 'up' : 'down'} ${cls || ''}">${deltaArrow(v)}${fmt.pct(v)}</span>`;
   }
+  // NOVRA wordmark (assets/brand/novra-wordmark.svg), inherits text colour
+  const wordmark = '<svg class="nv-wordmark" viewBox="0 0 779 137" fill="currentColor" fill-rule="evenodd" role="img" aria-label="Novra"><path d="M2.46332 2.66617L17.5855 2.66617C18.5435 2.66617 19.3874 3.05357 20.1173 3.82835L118.172 107.262L118.172 5.12725C118.172 3.48653 119.016 2.66617 120.704 2.66617L134.868 2.66617C136.51 2.66617 137.331 3.48653 137.331 5.12725L137.331 131.599C137.331 133.286 136.487 134.129 134.799 134.129H119.267C118.309 134.129 117.465 133.741 116.735 132.967L19.2277 30.4217L19.2277 131.599C19.2277 133.286 18.3838 134.129 16.6959 134.129H2.46332C0.821097 134.129 0 133.286 0 131.599L0 5.12725C0 3.48653 0.821097 2.66617 2.46332 2.66617Z"/><path d="M239.149 0C288.69 0 320.166 25.8413 320.166 68.4317C320.166 111.022 288.69 137 239.149 137C189.472 137 158.201 111.022 158.201 68.4317C158.201 25.8413 189.472 0 239.149 0ZM239.149 17.7745C201.173 17.7745 177.839 36.6427 177.839 68.4317C177.839 100.221 201.173 119.089 239.149 119.089C277.126 119.089 300.391 100.221 300.391 68.4317C300.391 36.6427 277.126 17.7745 239.149 17.7745Z"/><path d="M323.04 2.66617L339.188 2.66617C340.374 2.66617 341.264 3.25865 341.857 4.44362L395.777 114.03L449.696 4.44362C450.29 3.25865 451.179 2.66617 452.365 2.66617L468.445 2.66617C470.681 2.66617 471.319 3.66885 470.361 5.67417L407.82 132.283C407.227 133.514 406.314 134.129 405.083 134.129H386.402C385.216 134.129 384.327 133.514 383.734 132.283L321.124 5.67417C320.166 3.66885 320.805 2.66617 323.04 2.66617Z"/><path d="M488.768 2.66617L554.388 2.66617C589.423 2.66617 607.829 15.8603 607.829 42.9322C607.829 61.6637 597.565 74.1058 578.885 78.8229L617.956 130.3C619.53 132.488 618.641 134.129 616.109 134.129H598.934C598.021 134.129 597.246 133.719 596.607 132.898L558.289 81.7625H505.532V131.599C505.532 133.286 504.688 134.129 503 134.129H488.768C487.08 134.129 486.236 133.286 486.236 131.599V5.12725C486.236 3.48653 487.08 2.66617 488.768 2.66617ZM505.532 20.7824V63.6462L553.636 63.6462C579.09 63.6462 588.396 57.4252 588.396 42.6587C588.396 27.6188 579.09 20.7824 553.636 20.7824L505.532 20.7824Z"/><path d="M695.688 2.66617L711.153 2.66617C712.43 2.66617 713.365 3.28145 713.958 4.51199L778.552 131.052C779.556 133.103 778.872 134.129 776.5 134.129H760.967C759.735 134.129 758.8 133.514 758.161 132.283L742.697 102.34H663.87L648.474 132.283C647.836 133.514 646.901 134.129 645.669 134.129H630.136C627.81 134.129 627.148 133.103 628.152 131.052L692.951 4.51199C693.59 3.28145 694.502 2.66617 695.688 2.66617ZM673.108 84.2919H733.46L703.352 24.8842L673.108 84.2919Z"/></svg>';
   const brandMark = '<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent1)"/><path d="M9.5 23V9h2.6l7.4 9.6V9h2.6v14h-2.6l-7.4-9.6V23z" fill="var(--on-accent)"/></svg>';
 
   // Logo chip for an asset: colour comes from the --mark-* palette
@@ -193,7 +195,7 @@
       title: 'Log in',
       body: `<div class="col gap-16">
           <div class="col gap-8 text-center" style="padding: var(--space-16) 0 var(--space-8)">
-            <div class="row center accent">${brandMark}</div>
+            <div class="row center nv-wordmark-lg">${wordmark}</div>
             <div class="t-h3 mt-8">Welcome to Novra</div>
             <div class="t-small n2">This is a demo. One click logs you in with a sample account. No email or password needed.</div>
           </div>
@@ -236,7 +238,7 @@
   function renderShell(active, main) {
     const app = h('<div class="app"></div>');
     const side = h(`<aside class="sidebar" aria-label="Main">
-      <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
+      <a class="brand" href="${APP}/" aria-label="Novra home">${wordmark}</a>
       ${TABS.map(t => t.soon
         ? `<span class="side-item soon" aria-disabled="true">${icon(t.icon)}${t.label}<span class="badge">Soon</span></span>`
         : `<a class="side-item ${t.id === active ? 'active' : ''}" href="${t.href}" ${t.id === active ? 'aria-current="page"' : ''}>${icon(t.icon)}${t.label}</a>`).join('')}
@@ -244,7 +246,7 @@
     </aside>`);
     const col = h('<div class="app-main"></div>');
     const top = h(`<header class="topbar">
-      <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
+      <a class="brand" href="${APP}/" aria-label="Novra home">${wordmark}</a>
       <label class="search" data-search>${icon('search', 18)}<input type="search" placeholder="Search assets and markets" aria-label="Search" autocomplete="off"><span class="kbd">/</span></label>
       <div class="topbar-right">
         <button class="icon-btn nav-search-icon" data-open-search aria-label="Search">${icon('search', 22)}</button>
@@ -324,7 +326,7 @@
     const app = h('<div class="app v2-app"></div>');
     const side = h('<aside class="v2-side" aria-label="Main"></aside>');
     const col = h('<div class="app-main v2-main"></div>');
-    const mtop = h(`<header class="topbar v2-mtop"><a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a><div class="topbar-right"><button class="icon-btn" data-open-search aria-label="Search">${icon('search', 22)}</button><div data-macct></div></div></header>`);
+    const mtop = h(`<header class="topbar v2-mtop"><a class="brand" href="${APP}/" aria-label="Novra home">${wordmark}</a><div class="topbar-right"><button class="icon-btn" data-open-search aria-label="Search">${icon('search', 22)}</button><div data-macct></div></div></header>`);
     app.appendChild(side); app.appendChild(col); col.appendChild(mtop); col.appendChild(main);
     document.body.prepend(app);
 
@@ -340,7 +342,7 @@
       const watch = fav.map(sym => (D.allMarkets || []).find(m => m.sym === sym)).filter(Boolean).slice(0, 5);
       side.innerHTML = `
         <div class="v2-side-top">
-          <a class="brand" href="${APP}/" aria-label="Novra home">${brandMark}<span class="brand-word">novra</span></a>
+          <a class="brand" href="${APP}/" aria-label="Novra home">${wordmark}</a>
           <label class="search v2-search" data-search>${icon('search', 16)}<input type="search" placeholder="Search" aria-label="Search" autocomplete="off"><span class="kbd">/</span></label>
         </div>
         <nav class="v2-nav">${GROUPS.map(g => `
@@ -665,5 +667,5 @@
     renderTicker();
   }
 
-  window.Novra = { cardArt, iconNames: Object.keys(P), APP, VERSION, deltaCircle, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
+  window.Novra = { wordmark, cardArt, iconNames: Object.keys(P), APP, VERSION, deltaCircle, donut, totalBalance, perpValue, referralModal, store, auth, $, $$, h, esc, fmt, rng, series, icon, delta, logo, brandMark, modal, toast, loginModal, lineChart, candleChart, toCandles, sparkline, mount, cssVar, applyTheme, themePref };
 })();

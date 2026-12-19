@@ -6,7 +6,7 @@
 
   // Icons + brand placeholders
   document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, +(el.dataset.size || 20)); });
-  document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.brandMark + '<span class="brand-word">novra</span>'; });
+  document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.wordmark; });
 
   // Theme switch
   const seg = document.querySelector('[data-theme-seg]');

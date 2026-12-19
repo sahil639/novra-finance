@@ -12,7 +12,7 @@
   root.innerHTML = `
     <div class="auth-main">
       <header class="auth-top">
-        <a class="brand" href="${APP}/" aria-label="Novra home">${N.brandMark}<span class="brand-word">novra</span></a>
+        <a class="brand" href="${APP}/" aria-label="Novra home">${N.wordmark}</a>
         <span class="t-small n2">Already have an account? <a class="w-medium n1" href="${APP}/login" style="text-decoration: underline">Log in</a></span>
       </header>
       <div class="auth-center">

@@ -71,7 +71,7 @@
 (function () {
   const { PAGES, ONBOARDING, esc, N } = NC;
   document.documentElement.classList.remove('nc-embed');
-  document.getElementById('brand').innerHTML = N.brandMark + '<span>Concepts</span>';
+  document.getElementById('brand').innerHTML = N.wordmark + '<span>Concepts</span>';
   const q = new URLSearchParams(location.search);
   const pageId = q.get('page') || 'dashboard';
   const all = PAGES.concat([{ id: 'onboarding', name: 'Onboarding', variations: [{ id: 'a', name: 'Full flow', ref: ONBOARDING.ref, url: ONBOARDING.url, points: [

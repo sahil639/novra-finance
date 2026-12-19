@@ -41,7 +41,7 @@
 (function () {
   const { PAGES, esc, N, icon } = NC;
   document.documentElement.classList.remove('nc-embed');
-  document.getElementById('brand').innerHTML = N.brandMark + '<span>novra</span>';
+  document.getElementById('brand').innerHTML = N.wordmark;
   const card = (p, v) => `<div class="nc-card gx-var">
     <div class="row gap-12"><span class="gx-letter">${v.id.toUpperCase()}</span><div class="col grow"><b class="t-h5">${esc(v.name)}</b><span class="t-small n2">Reference: ${esc(v.ref)}</span></div></div>
     <ol>${v.points.map(x => `<li>${esc(x)}</li>`).join('')}</ol>

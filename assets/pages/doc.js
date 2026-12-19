@@ -1,6 +1,6 @@
 (function () {
   const N = window.Novra;
-  document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.brandMark + '<span class="brand-word">novra</span>'; });
+  document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.wordmark; });
   // Wrap tables so wide ones scroll inside their frame on small screens
   document.querySelectorAll('.prose table').forEach(t => { const w = document.createElement('div'); w.className = 'prose-table'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
   // Highlight the last section whose heading has scrolled past the top third

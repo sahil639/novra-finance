@@ -8,7 +8,7 @@
 
 
   document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, +(el.dataset.size || 20)); });
-  document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.brandMark + '<span class="brand-word">novra</span>'; });
+  document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = N.wordmark; });
 
   document.querySelector('[data-versions]').innerHTML = versions.map(v => `
     <article class="card hub-version">
