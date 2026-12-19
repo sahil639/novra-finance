@@ -92,6 +92,59 @@
   }
 </style>
 <link rel="stylesheet" href="/concepts/invest/skin.css">
+<style>
+  /* Invest C only: more breathing room, lighter surfaces (loaded after the shared skin) */
+  html.wg-root .nc-content { padding: 16px 48px 96px; }
+  html.wg-root .ia-seg { margin-bottom: 8px; }
+
+  /* Hero: aurora banner comes from skin.css; here only more room */
+  html.wg-root .ia-hero { gap: 24px; grid-template-columns: minmax(0, 1fr) 340px; }
+  html.wg-root .ia-promo { padding: 48px; }
+  html.wg-root .ia-promo h2 { font-size: 44px; line-height: 50px; max-width: 640px; }
+  html.wg-root .ia-stats { gap: 0; margin-top: 48px; }
+  html.wg-root .ia-stats > div { padding: 0 32px; border-left: 1px solid rgba(255,255,255,.18); }
+  html.wg-root .ia-stats > div:first-child { padding-left: 0; border-left: 0; }
+  html.wg-root .ia-stats b { margin-top: 6px; font-size: 26px; }
+
+  /* My investments */
+  html.wg-root .ia-mine { padding: 32px; gap: 20px; }
+
+  /* Filters and grid */
+  html.wg-root .ia-tools { margin: 64px 0 24px; gap: 16px; }
+  html.wg-root .nc-chips { gap: 8px; }
+  html.wg-root .ia-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+
+  /* Deal cards: more air, quieter details */
+  html.wg-root .ia-card { padding: 32px; gap: 24px; }
+  html.wg-root .ia-card .nc-kv { padding: 12px 0; }
+  html.wg-root .ia-card .ia-roi + .t-caption { margin-top: 4px; }
+  html.wg-root .ia-fund { height: 4px; }
+  html.wg-root .ia-fund i { background: var(--wg-green) !important; }
+  html.wg-root .ia-card .nc-btn.ink { background: #fff; color: var(--wg-ink); border: 1px solid var(--wg-line); box-shadow: none; }
+  html.wg-root .ia-card:hover .nc-btn.ink { background: var(--wg-ink); color: #fff; border-color: var(--wg-ink); }
+  html.wg-root .ia-grid + .t-caption, html.wg-root .ia-grid ~ .t-caption { margin-top: 40px; }
+
+  /* Drawer and My investments pages */
+  html.wg-root .ia-dbody { gap: 28px; padding: 32px; }
+  html.wg-root .ia-kpis { gap: 16px; }
+  html.wg-root .ia-kpi { padding: 20px; }
+  html.wg-root .ia-big, html.wg-root .ia-msum { gap: 24px; }
+
+  @media (max-width: 1180px) { html.wg-root .ia-hero { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 767px) {
+    html.wg-root .nc-content { padding: 8px 16px 64px; }
+    html.wg-root .ia-promo { padding: 28px 24px; }
+    html.wg-root .ia-promo h2 { font-size: 30px; line-height: 36px; }
+    html.wg-root .ia-stats { margin-top: 28px; row-gap: 20px; }
+    html.wg-root .ia-stats > div { padding: 0 20px; }
+    html.wg-root .ia-stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    html.wg-root .ia-mine { padding: 24px; }
+    html.wg-root .ia-tools { margin: 40px 0 20px; }
+    html.wg-root .ia-grid { gap: 20px; grid-template-columns: minmax(0, 1fr); }
+    html.wg-root .ia-card { padding: 24px; gap: 20px; }
+    html.wg-root .ia-dbody { padding: 20px 16px calc(28px + env(safe-area-inset-bottom)); }
+  }
+</style>
 </head>
 <body>
 <script src="/assets/data.js"></script>

@@ -32,17 +32,27 @@ html.wg-root .ib-deal { border-radius: 28px; }
 html.wg-root .ib-icard { border-radius: 24px; }
 html.wg-root .nc-grid, html.wg-root .ib-grid, html.wg-root .ia-grid { gap: 20px; }
 
-/* Banners become the reference's black card */
-html.wg-root .nc-ink, html.wg-root .nc-banner, html.wg-root .ia-promo {
+/* Dark cards stay black; the hero banners get a soft aurora (green + blue on deep teal) */
+html.wg-root .nc-ink {
   --on-ink: #fff; --on-ink-muted: #9a9a9a; --ink-raised: #0c0c0c; --ink-line: #222;
   background: #000 !important; color: #fff; border: 1px solid #000; box-shadow: var(--wg-ring); border-radius: 28px;
 }
+html.wg-root .nc-banner, html.wg-root .ia-promo {
+  --on-ink: #fff; --on-ink-muted: rgba(255,255,255,.72); --ink-raised: rgba(255,255,255,.08); --ink-line: rgba(255,255,255,.16);
+  background:
+    radial-gradient(60% 90% at 12% 0%, rgba(63, 209, 138, .75) 0%, rgba(63, 209, 138, 0) 60%),
+    radial-gradient(55% 80% at 88% 18%, rgba(46, 132, 255, .70) 0%, rgba(46, 132, 255, 0) 62%),
+    radial-gradient(70% 90% at 55% 110%, rgba(28, 189, 240, .55) 0%, rgba(28, 189, 240, 0) 60%),
+    linear-gradient(135deg, #062a2a 0%, #071f3a 55%, #08142a 100%) !important;
+  color: #fff; border: 1px solid rgba(255,255,255,.08); box-shadow: var(--wg-ring); border-radius: 28px;
+}
 html.wg-root .ia-promo::after, html.wg-root .nc-banner::before, html.wg-root .nc-banner::after { display: none; }
-html.wg-root .ia-promo h2 span, html.wg-root .ia-promo .nc-label, html.wg-root .nc-ink .muted, html.wg-root .nc-banner .muted, html.wg-root .ia-promo .n2 { color: #9a9a9a !important; }
-html.wg-root .ib-hero h2 em { color: var(--wg-cyan); }
-html.wg-root .ib-hstats > div { background: #0c0c0c; border: 1px solid #222; border-radius: 20px; backdrop-filter: none; }
-html.wg-root .nc-ink .nc-pill:not(.lime):not(.ok):not(.warn):not(.bad), html.wg-root .nc-banner .nc-pill:not(.lime):not(.ok):not(.warn):not(.bad) { background: #0e0e0e !important; color: #fff !important; border: 1px solid #262626; }
-html.wg-root .ia-promo .nc-pill.lime, html.wg-root .nc-banner .nc-pill.lime { background: #0e0e0e; color: #fff; border: 1px solid #262626; }
+html.wg-root .ia-promo h2 span, html.wg-root .ia-promo .nc-label, html.wg-root .nc-banner .muted, html.wg-root .ia-promo .n2, html.wg-root .nc-banner .n2, html.wg-root .nc-banner .nc-label { color: rgba(255,255,255,.72) !important; }
+html.wg-root .nc-ink .muted { color: #9a9a9a !important; }
+html.wg-root .ib-hero h2 em { color: #8ff0c0; }
+html.wg-root .ib-hstats > div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 20px; backdrop-filter: blur(8px); }
+html.wg-root .nc-ink .nc-pill:not(.lime):not(.ok):not(.warn):not(.bad) { background: #0e0e0e !important; color: #fff !important; border: 1px solid #262626; }
+html.wg-root .nc-banner .nc-pill:not(.ok):not(.warn):not(.bad), html.wg-root .ia-promo .nc-pill { background: rgba(255,255,255,.12) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.2); }
 
 /* Type: regular-weight titles, big light numbers */
 html.wg-root .nc-sec-head h2, html.wg-root .nc-h2, html.wg-root .t-h5, html.wg-root .t-h4, html.wg-root .ib-dp-head h1 { font-weight: 400; }
