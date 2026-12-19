@@ -26,14 +26,13 @@ _Last updated 2026-12-19._
 ### Done (Figma page "n", 2026-12-19)
 - Variables: `Novra / Primitives`, `Novra / Color` (Light), `Novra / Dimensions` (space/0–64, radius/*, size/*). 13 text styles, 4 effect styles, 2 grid styles.
 - Section "Design system" `2541:660`: foundations sheet + ~30 component sets (Button, Text field, Code cell, Checkbox, Amount field, Segmented control, Chip, Badge, Icon button, List item, Detail row, Callout, Status icon, Header, Step progress, Progress bar, Card (slot), Bottom sheet, Toast, Tab bar, Skeleton, Token logo, Sparkline, Price chart, Trending card, Annotation, 3 illustrations, 38 icons, brand logos). All auto layout bound to space/radius vars.
-- "Onboarding v2 – Mobile" (32 screens), "Onboarding v2 – Desktop" (41, visual panel + same card), "Onboarding v2 – Screen cards (components)" (card per screen, shared by mobile + desktop), "Deposit after onboarding – Mobile" (9), "Stocks – Mobile" (16). Yellow/blue/red Annotation notes under screens.
+- "Onboarding v2 – Mobile" (32 screens), "Onboarding v2 – Desktop" (41, visual panel + same card), "Onboarding v2 – Screen cards (components)" (card per screen, shared by mobile + desktop), "Deposit after onboarding – Mobile" (9), "Stocks – Mobile" (16), "Stocks – Desktop" (12: home, loading, empty, spot, perp + order book, closed, holdings, setup/review/rejected/withdraw dialogs, filled toast). Desktop-only components: Top nav, Token row (desktop), Table header / Tokens, Order book. Yellow/blue/red Annotation notes under screens.
 - Old v1 sections renamed "Archive v1 – …" and moved 36000 px down. Simulate buttons gone in v2.
 - 3 comments on page n resolved. Comment on page 1:3 ("make the fact this instruction will be set more apparent", node deleted) handled as the lime callout on 06 but left open.
 
 ### Next actions
 1. Client answers to the red notes.
-2. Stocks desktop layout (chart + order panel side by side) not built yet.
-3. Investment flow: wait for the user's go-ahead.
+2. Investment flow: wait for the user's go-ahead.
 
 ## Decisions
 - Logo = the NOVRA wordmark SVG the user supplied (not the old Novra mark).
