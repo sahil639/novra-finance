@@ -121,28 +121,124 @@
     });
   }
 
-  var stage = $('[data-stage]');
-  var slots = PEOPLE.map(function (p, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'slot tap';
-    b.setAttribute('aria-label', 'Show ' + p.name + '’s Novra home');
-    b.innerHTML = '<div class="phone"><div class="screen">' + homeScreen(p) + '</div></div>';
-    stage.appendChild(b);
-    return b;
-  });
-  var centre = 0;
-  function layout(first) {
-    slots.forEach(function (s, i) {
-      var pos = ((i - centre + 4) % 3) - 1; // -1, 0, 1
-      s.dataset.pos = pos;
-      s.setAttribute('aria-pressed', pos === 0 ? 'true' : 'false');
-      s.tabIndex = pos === 0 ? -1 : 0;
-    });
-    play(slots[centre]);
-    if (first) slots.forEach(function (s, i) { if (i !== centre) play(s); });
+  /* ---------------- hero: glass phone, a strip of screens behind it ---------------- */
+  var ARROW = '<svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>';
+  var scrib = function (d) { return '<svg class="scrib" viewBox="0 0 200 12" preserveAspectRatio="none"><path class="ink draw" pathLength="1" style="--d:' + (d || 0) + '" vector-effect="non-scaling-stroke" d="M2 7C40 3.5 95 3 198 5.5"/><path class="ink draw" pathLength="1" style="--d:' + ((d || 0) + 260) + '" vector-effect="non-scaling-stroke" d="M112 10.5C135 8.5 158 8.4 182 9.2"/></svg>'; };
+  var check = function (d) { return '<svg viewBox="0 0 28 28"><path class="ink draw" pathLength="1" style="--d:' + d + '" d="M5 15l6 7C14 14 18 8 26 2"/></svg>'; };
+  var DOODLE = {
+    pencil: '<svg class="s-doodle" viewBox="0 0 78 84"><g transform="rotate(32 40 42)"><rect x="32" y="6" width="16" height="56" rx="3" fill="#3d6df2" stroke="#1d2a55" stroke-width="2"/><path d="M38 18v40" stroke="#9fb6ff" stroke-width="2"/><rect x="32" y="6" width="16" height="10" rx="3" fill="#e8ecf8" stroke="#1d2a55" stroke-width="2"/><path d="M32 62l8 18 8-18z" fill="#f1e6cf" stroke="#1d2a55" stroke-width="2" stroke-linejoin="round"/><path d="M37.6 74.6 40 80l2.4-5.4z" fill="#1d2a55"/></g><path class="ink" d="M63 7l5-4M68 15l6-1M9 67l-6 2"/></svg>',
+    coins: '<svg class="s-doodle" viewBox="0 0 78 84"><g class="ink"><ellipse cx="34" cy="68" rx="20" ry="7" fill="#fff"/><path d="M14 68v-8M54 68v-8"/><ellipse cx="34" cy="60" rx="20" ry="7" fill="#fff"/><path d="M14 60v-8M54 60v-8"/><ellipse cx="34" cy="52" rx="20" ry="7" fill="#dfe7ff"/><path d="M28 52h12"/><path d="M62 14c2 6 5 9 11 10-6 1-9 4-11 10-2-6-5-9-11-10 6-1 9-4 11-10z" fill="#fff"/></g></svg>',
+    up: '<svg class="s-doodle" viewBox="0 0 78 84"><g class="ink"><path d="M8 72l18-20 12 10 26-36"/><path d="M50 24l15 1-1 15"/><path d="M8 78h62" stroke-dasharray="2 6"/></g></svg>',
+    pie: '<svg class="s-doodle" viewBox="0 0 78 84"><g class="ink"><circle cx="34" cy="50" r="24" fill="#fff"/><path d="M34 50V26M34 50l21 12"/><path d="M42 20a26 26 0 0 1 24 23l-21 2z" fill="#dfe7ff"/></g></svg>',
+    cal: '<svg class="s-doodle" viewBox="0 0 78 84"><g class="ink"><rect x="10" y="22" width="56" height="52" rx="8" fill="#fff"/><path d="M10 36h56M24 14v14M52 14v14"/><path d="M25 54l8 8 16-18"/></g></svg>'
+  };
+  var head = function (kick, title, sub, doodle) {
+    return '<div class="s-head"><div class="s-kick ai" style="--i:0">' + kick + '</div><h3 class="s-title ai" style="--i:1">' + title + scrib(0) + '</h3><div class="s-sub ai" style="--i:2">' + sub + '</div>' + DOODLE[doodle] + '</div>';
+  };
+  var tear = function (day, n, cls) { return '<div class="tear' + (cls ? ' ' + cls : '') + '"><small>' + day + '</small><b>' + n + '</b></div>'; };
+  var row = function (i, day, n, title, sub, act, blue) {
+    return '<div class="s-row ai" style="--i:' + i + '">' + tear(day, n) + '<div><h4>' + title + '</h4><p>' + sub + '</p><p class="' + (blue ? 'act' : '') + '" style="' + (blue ? '' : 'margin-top:9px') + '">' + act + '</p></div>' + ARROW + '</div>';
+  };
+
+  function priceChart() {
+    var pts = walk(5, 34, 1.15), w = 300, h = 150, min = 2900, max = 3200;
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
+    var y = function (v) { return 14 + (1 - (v - lo) / (hi - lo)) * 96; };
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + (i * w / (pts.length - 1)).toFixed(1) + ' ' + y(p).toFixed(1); }).join('');
+    var ex = w, ey = y(pts[pts.length - 1]);
+    return '<svg class="c" viewBox="0 0 300 150"><path d="M0 128H300" stroke="#2f5bea" stroke-width="1.6" stroke-dasharray="5 6"/>' +
+      '<text x="6" y="146" class="hand" style="font-family:Caveat,cursive;font-size:19px;fill:#2f5bea;font-weight:600">stop $2,950</text>' +
+      '<path class="draw" pathLength="1" style="--d:120" d="' + d + '" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse class="ink draw" pathLength="1" style="--d:700" cx="' + (ex - 6) + '" cy="' + ey + '" rx="16" ry="12" transform="rotate(-12 ' + (ex - 6) + ' ' + ey + ')"/>' +
+      '<path class="ink draw" pathLength="1" style="--d:900" d="M' + (ex - 30) + ' ' + (ey + 30) + 'c-8 6-20 10-34 8"/>' +
+      '<text x="' + (ex - 132) + '" y="' + (ey + 48) + '" style="font-family:Caveat,cursive;font-size:19px;fill:#2f5bea;font-weight:600">you’re here, +$41.20</text></svg>';
   }
-  slots.forEach(function (s, i) { s.addEventListener('click', function () { if (i !== centre) { centre = i; layout(); } }); });
-  layout(true);
+  function pie() {
+    var segs = [[.4, '#111'], [.3, '#5fb985'], [.18, '#a9a2ef'], [.12, '#e7c25a']], r = 78, c = 2 * Math.PI * r, off = 0;
+    var arcs = segs.map(function (sg, i) {
+      var a = '<circle cx="165" cy="126" r="' + r + '" fill="none" stroke="' + sg[1] + '" stroke-width="34" stroke-dasharray="' + (c * sg[0] - 3).toFixed(1) + ' ' + c.toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 165 126)"/>';
+      off += c * sg[0]; return a;
+    }).join('');
+    var t = function (x, y, a, s) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" style="font-family:Caveat,cursive;font-size:21px;fill:#2f5bea;font-weight:600">' + s + '</text>'; };
+    return '<div class="s-pie ai" style="--i:3"><svg viewBox="0 0 330 252">' + arcs +
+      '<circle cx="165" cy="126" r="58" fill="#f6f6f5"/>' +
+      '<text x="165" y="122" text-anchor="middle" style="font-size:13px;fill:#8a8a8a">Total</text><text x="165" y="142" text-anchor="middle" style="font-size:19px;font-weight:600;letter-spacing:-.04em;fill:#1b1b1b">$48,210</text>' +
+      t(318, 30, 'end', 'stocks 40%') + '<path class="ink draw" pathLength="1" style="--d:300" d="M276 38c-4 8-10 14-20 20"/>' +
+      t(30, 236, 'start', 'earn 30%') + '<path class="ink draw" pathLength="1" style="--d:420" d="M86 226c10-4 18-10 22-20"/>' +
+      t(6, 120, 'start', 'crypto 18%') + '<path class="ink draw" pathLength="1" style="--d:540" d="M40 128c10 4 20 6 32 4"/>' +
+      t(70, 24, 'start', 'gold 12% ✓') + '<path class="ink draw" pathLength="1" style="--d:660" d="M112 32c6 6 10 12 14 22"/>' +
+      '</svg></div>';
+  }
+
+  var SCREENS = [
+    { name: 'This week', html: function () {
+      return head('Main account · Maya', 'This week', '2 orders waiting · next fill Monday, 9:30', 'pencil') +
+        '<div class="s-pill ai" style="--i:3"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg>Oct 5 – Oct 9<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></div>' +
+        '<div class="s-list">' + row(4, 'Tue', '6', 'Bitcoin limit buy', '$250 if it drops below $90k', 'Waiting for price', true) +
+        row(5, 'Wed', '7', 'NVIDIA earnings', 'After close · alert on', 'Added to calendar') +
+        row(6, 'Fri', '9', 'S&amp;P 500 buy', '$100 · every Friday', 'Cash ready', true) + '</div>' +
+        '<div class="s-ready ai" style="--i:7"><h5>Ready to go <svg viewBox="0 0 26 26"><path class="ink" d="M13 2.5l3 6.6 7.2.8-5.4 4.9 1.5 7.1L13 18.3l-6.3 3.6 1.5-7.1-5.4-4.9 7.2-.8z"/></svg></h5>' +
+        '<div class="chk"><i>' + check(500) + '</i>Cash set aside for Friday</div><div class="chk"><i></i>Stop-loss on ETH-PERP</div></div>';
+    } },
+    { name: 'Home', home: true, html: function () { return homeScreen(PEOPLE[0]).replace('<div class="island"></div>', ''); } },
+    { name: 'Idle cash', html: function () {
+      return head('Cash · USDC on Base', 'Put it to work', '$2,000 has been sitting idle for 3 days', 'coins') +
+        '<div class="s-cards ai" style="--i:3"><div class="s-card"><small>Cash</small><b>$2,000</b><span>Idle · 0%</span></div>' +
+        '<svg viewBox="0 0 44 40" style="width:44px;height:40px;overflow:visible"><path class="ink draw" pathLength="1" style="--d:200" d="M4 26C12 8 30 6 38 18"/><path class="ink draw" pathLength="1" style="--d:500" d="M30 16l8 3 1-9"/></svg>' +
+        '<div class="s-card earn"><small>Earn</small><b>8.2%</b><span>APY · paid daily</span></div></div>' +
+        '<div class="s-cta ai" style="--i:4">Move $2,000 to Earn</div>' +
+        '<div class="s-ready ai" style="--i:5"><h5>What stays the same</h5>' +
+        '<div class="chk"><i>' + check(700) + '</i>Still available to trade</div><div class="chk"><i>' + check(900) + '</i>Withdraw anytime</div><div class="chk"><i>' + check(1100) + '</i>Your keys, your account</div></div>';
+    } },
+    { name: 'Open position', html: function () {
+      return head('ETH-PERP · Long 5x', 'Open position', 'Up $41.20 since you opened it', 'up') +
+        '<div class="s-box ai" style="--i:3">' + priceChart() + '</div>' +
+        '<div class="s-list" style="margin-top:18px"><div class="s-kv ai" style="--i:4"><em>Size</em><b>$1,000</b></div><div class="s-kv ai" style="--i:5"><em>Entry</em><b>$3,104.20</b></div><div class="s-kv ai" style="--i:6"><em>Liquidation</em><b>$2,712.00</b></div><div class="s-kv ai" style="--i:7"><em>Fee paid</em><b>$0.84</b></div></div>';
+    } },
+    { name: 'Your mix', html: function () {
+      return head('Portfolio', 'Your mix', 'Gold is back at your 12% target', 'pie') + pie() +
+        '<div class="s-legend ai" style="--i:4"><div><i style="background:#111"></i>Stocks<b>$19,284</b></div><div><i style="background:#5fb985"></i>Earn<b>$14,463</b></div></div>';
+    } },
+    { name: 'Every Friday', html: function () {
+      var days = [['Sep', 11, 'done'], ['Sep', 18, 'done'], ['Sep', 25, 'done'], ['Oct', 2, 'done'], ['Oct', 9, 'today'], ['Oct', 16, 'next'], ['Oct', 23, 'next'], ['Oct', 30, 'next']];
+      return head('Recurring · S&amp;P 500 index fund', 'Every Friday', '$100 goes in at market open', 'cal') +
+        '<div class="s-grid ai" style="--i:3">' + days.map(function (d, i) {
+          var extra = d[2] === 'done' ? '<svg class="tick" viewBox="0 0 28 28"><path class="ink draw" pathLength="1" style="--d:' + (300 + i * 140) + '" d="M5 15l6 7C14 14 18 8 26 2"/></svg>'
+            : d[2] === 'today' ? '<svg class="circ" viewBox="0 0 74 82" preserveAspectRatio="none"><path class="ink draw" pathLength="1" style="--d:950" d="M40 4C14 2 3 20 4 42s14 37 34 36 33-18 32-40S56 4 30 7"/></svg>' : '';
+          return '<div style="position:relative">' + tear(d[0], d[1], d[2] === 'next' ? 'next' : '') + extra + '</div>';
+        }).join('') + '</div>' +
+        '<div class="s-list" style="margin-top:26px"><div class="s-kv ai" style="--i:4"><em>Invested so far</em><b>$400</b></div><div class="s-kv ai" style="--i:5"><em>Next buy</em><b>Today, 9:30</b></div><div class="s-kv ai" style="--i:6"><em>Skips a week if cash is low</em><b>On</b></div></div>';
+    } }
+  ];
+
+  var gPaused = reduce.matches;
+  var stage = $('[data-stage]');
+  stage.insertAdjacentHTML('beforeend', '<button class="glass gctrl" type="button" data-gpause aria-label="Pause the screens"><svg viewBox="0 0 18 18" fill="currentColor" data-ico-pause><rect x="5" y="4" width="2.2" height="10" rx="1"/><rect x="10.8" y="4" width="2.2" height="10" rx="1"/></svg><svg viewBox="0 0 18 18" fill="currentColor" data-ico-play hidden><path d="M6 4.2v9.6a.8.8 0 0 0 1.2.7l7.6-4.8a.8.8 0 0 0 0-1.4L7.2 3.5A.8.8 0 0 0 6 4.2Z"/></svg></button>');
+  var heroDeck = new PhoneDeck(stage, {
+    label: 'Novra app screens. Drag the phone, or use the arrow keys, to see more.',
+    pw: 404, side: 232, autoplay: 4400,
+    canAutoplay: function () { return !gPaused; },
+    items: SCREENS.map(function (sc) { return { name: sc.name, html: sc.html() }; }),
+    onChange: function (i) { setLive(i); }
+  });
+  var gsEls = heroDeck.devs.map(function (d) { return d.querySelector('.gs'); });
+  $$('.home .stagger', stage).forEach(function (s) { s.classList.add('go'); });
+  function setLive(i) {
+    gsEls.forEach(function (el, k) {
+      if (k === i) { el.classList.remove('live'); void el.offsetWidth; el.classList.add('live'); if (SCREENS[k].home) play(el); }
+      else if (el.classList.contains('live')) setTimeout(function () { if (heroDeck.index !== k) el.classList.remove('live'); }, 800);
+    });
+  }
+  var gBtn = $('[data-gpause]', stage);
+  function setG(p) {
+    gPaused = p;
+    gBtn.setAttribute('aria-label', p ? 'Play the screens' : 'Pause the screens');
+    $('[data-ico-pause]', gBtn).hidden = p; $('[data-ico-play]', gBtn).hidden = !p;
+    heroDeck.touch();
+  }
+  gBtn.addEventListener('click', function () { setG(!gPaused); });
+  setG(gPaused);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(function () { heroDeck.go(0, 1); }, 500); });
 
   /* ---------------- hero headline: letters pop into icons ---------------- */
   (function titleFx() {
@@ -240,6 +336,10 @@
   })();
 
   /* ---------------- QR popover ---------------- */
+  $$('.glass').forEach(function (b) { LiquidGlass.surface(b, { bezel: 18, strength: 24 }); });
+  LiquidGlass.surface($('#qr-pop'), { bezel: 22, strength: 30 });
+  $$('.ctrl button').forEach(function (b) { LiquidGlass.surface(b, { bezel: 14, strength: 18 }); });
+
   (function qr() {
     var el = $('[data-qr-code]'), n = 25, seed = 7, cells = '';
     var finder = function (x, y) { return '<rect x="' + x + '" y="' + y + '" width="7" height="7" rx="1.6" fill="#111"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" rx="1" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" rx=".6" fill="#111"/>'; };
@@ -336,8 +436,8 @@
       card: function () { return '<div class="rc"><div class="rc-body" style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:16px">' + donut([[.4, '#111'], [.3, '#5fb985'], [.18, '#a9a2ef'], [.12, '#e7c25a']]) + '<div class="legend"><div><i style="background:#111"></i>Stocks<b>40%</b></div><div><i style="background:#5fb985"></i>Earn<b>30%</b></div><div><i style="background:#a9a2ef"></i>Crypto<b>18%</b></div><div><i style="background:#e7c25a"></i>Gold<b>12%</b></div></div></div></div>'; } }
   ];
 
-  var track = $('[data-track]'), rail = track.parentElement, chatEl = $('[data-chat]');
-  var COPIES = 3, chips = [];
+  var track = $('[data-track]'), rail = track.parentElement;
+  var COPIES = 3, chips = [], NC = CASES.length;
   for (var k = 0; k < COPIES; k++) CASES.forEach(function (c, i) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.dataset.i = i; b.setAttribute('role', 'tab');
@@ -345,35 +445,26 @@
     if (k !== 1) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
     track.appendChild(b); chips.push(b);
   });
-  var cur = 0, pos = CASES.length; // index into chips (middle copy)
-  function placeTrack(animate) {
-    var chip = chips[pos];
-    track.classList.toggle('anim', !!animate && !reduce.matches);
-    var x = rail.clientWidth / 2 - (chip.offsetLeft + chip.offsetWidth / 2);
-    track.style.transform = 'translateX(' + x + 'px)';
-    chips.forEach(function (c, i) {
-      var on = i === pos; c.classList.toggle('on', on); c.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
+  var cur = 0, onChip = -1;
+  var centreOf = function (k) { var c = chips[k]; return c.offsetLeft + c.offsetWidth / 2; };
+  /* the rail tracks the deck continuously, so dragging a phone drags the pills too */
+  function railFollow(p) {
+    var q = ((p % NC) + NC) % NC + NC, a = Math.floor(q), f = q - a, b = Math.min(a + 1, chips.length - 1);
+    var x = rail.clientWidth / 2 - (centreOf(a) * (1 - f) + centreOf(b) * f);
+    track.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+    var on = Math.round(q);
+    if (on !== onChip) {
+      var jump = onChip >= 0 && Math.abs(on - onChip) > 1;   // wrapped to the matching pill in another copy
+      if (jump) track.classList.add('snap');
+      chips.forEach(function (c, i) { c.classList.toggle('on', i === on); c.setAttribute('aria-selected', i === on ? 'true' : 'false'); });
+      if (jump) { void track.offsetWidth; requestAnimationFrame(function () { track.classList.remove('snap'); }); }
+      onChip = on;
+    }
   }
-  function select(i, fromChipPos) {
-    cur = (i + CASES.length) % CASES.length;
-    var N = CASES.length, d = ((cur - pos % N) + N) % N; if (d > N / 2) d -= N;
-    var target = fromChipPos != null ? fromChipPos : pos + d;
-    pos = target; placeTrack(true);
-    // after the slide, jump back into the middle copy without animating
-    clearTimeout(select.t);
-    select.t = setTimeout(function () {
-      var mid = CASES.length + cur;
-      if (pos !== mid) { pos = mid; placeTrack(false); }
-    }, reduce.matches ? 0 : 820);
-    setWord(CASES[cur].word);
-    run();
-  }
-  chips.forEach(function (c, i) { c.addEventListener('click', function () { var ci = +c.dataset.i; if (ci === cur && i === pos) { run(); return; } select(ci, i); }); });
+  chips.forEach(function (c) { c.addEventListener('click', function () { var ci = +c.dataset.i; if (ci === cur) { run(); return; } caseDeck.goTo(ci, 760); }); });
   track.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); select(cur + (e.key === 'ArrowRight' ? 1 : -1)); chips[CASES.length + cur].focus(); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); caseDeck.goTo(cur + (e.key === 'ArrowRight' ? 1 : -1), 680); chips[NC + ((cur + NC) % NC)].focus(); }
   });
-  addEventListener('resize', function () { placeTrack(false); });
 
   var word = $('[data-closing-word]');
   function setWord(w) {
@@ -383,19 +474,21 @@
   }
 
   function chatTop(c) {
-    return '<div class="island"></div><div class="chat"><div class="chat-top"><span class="rb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg></span>' +
+    return '<div class="chat"><div class="chat-top"><span class="rb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3 5 8l5 5"/></svg></span>' +
       '<span class="who"><img src="' + C(c.icon) + '" alt="">' + esc(c.title) + '</span>' +
       '<span class="rb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.5" cy="5.5" r="2.5"/><path d="M2 13.5c.6-2.4 2.3-3.6 4.5-3.6s3.9 1.2 4.5 3.6M12.5 5v4M10.5 7h4"/></svg></span></div>' +
-      '<div class="thread"><div class="thread-in"><div class="stamp">Today 9:41 AM</div></div></div></div>';
+      '<div class="pin"></div><div class="thread"><div class="thread-in"><div class="stamp">Today 9:41 AM</div></div></div></div>';
   }
+  function chipHTML(c) { return '<div class="msg-chip"><img src="' + C(c.icon) + '" alt="">' + esc(c.title) + '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div>'; }
   function msgHTML(m, isNew) {
     return m[0] === 'm'
       ? '<div class="msg me' + (isNew ? ' new' : '') + '"><div><div class="nm" style="text-align:right;margin-right:4px">You</div><span class="bub">' + esc(m[1]) + '</span></div></div>'
       : '<div class="msg' + (isNew ? ' new' : '') + '">' + dots + '<div><div class="nm">Novra</div><span class="bub">' + esc(m[1]) + '</span></div></div>';
   }
-  function staticChat(c) { // side phones: the finished state, no motion
-    var t = chatTop(c);
-    return t.replace('<div class="stamp">Today 9:41 AM</div>', '<div class="stamp">Today 9:41 AM</div>' + c.msgs.map(function (m) { return msgHTML(m).replace('class="msg', 'style="opacity:1;transform:none;animation:none" class="msg'); }).join('') + '<div style="margin-top:12px">' + c.card() + '</div>');
+  function staticChat(c) { // phones off centre: the finished state, no motion
+    return chatTop(c)
+      .replace('<div class="pin"></div>', '<div class="pin show still"><div class="pin-in">' + c.card() + '</div></div>')
+      .replace('<div class="stamp">Today 9:41 AM</div>', '<div class="stamp">Today 9:41 AM</div>' + c.msgs.map(function (m) { return msgHTML(m).replace('class="msg', 'style="opacity:1;transform:none;animation:none" class="msg'); }).join('') + chipHTML(c).replace('class="msg-chip"', 'class="msg-chip" style="animation:none"'));
   }
 
   var token = 0, paused = false, resumeFns = [], playing = false, visible = false;
@@ -408,10 +501,9 @@
   async function run() {
     var my = ++token, c = CASES[cur];
     playing = true;
+    var chatEl = caseDeck.screens[cur];
     chatEl.innerHTML = chatTop(c);
-    $('[data-side="l"]').innerHTML = staticChat(CASES[(cur + CASES.length - 1) % CASES.length]);
-    $('[data-side="r"]').innerHTML = staticChat(CASES[(cur + 1) % CASES.length]);
-    var inner = $('.thread-in', chatEl);
+    var inner = $('.thread-in', chatEl), pin = $('.pin', chatEl);
     try {
       await step(500, my);
       for (var i = 0; i < c.msgs.length; i++) {
@@ -429,13 +521,14 @@
         scrollThread(inner);
         await step(m[0] === 'm' ? 650 : 900, my);
       }
-      var card = document.createElement('div');
-      card.className = 'card-in'; card.innerHTML = c.card();
-      inner.appendChild(card); scrollThread(inner);
-      startTicks(card, my);
+      pin.innerHTML = '<div class="pin-in">' + c.card() + '</div>';
+      void pin.offsetWidth; pin.classList.add('show');
+      await step(350, my);
+      inner.insertAdjacentHTML('beforeend', chipHTML(c)); scrollThread(inner);
+      startTicks(pin, my);
       await step(5200, my);
       playing = false;
-      if (visible && !paused) select(cur + 1);
+      if (visible && !paused) caseDeck.next();
     } catch (e) { /* superseded by a newer run */ }
   }
   function startTicks(scope, my) {
@@ -453,22 +546,25 @@
     paused = p;
     pauseBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');
     $('[data-ico-pause]', pauseBtn).hidden = p; $('[data-ico-play]', pauseBtn).hidden = !p;
-    if (!p) { var f = resumeFns; resumeFns = []; f.forEach(function (fn) { fn(); }); if (!playing && visible) select(cur + 1); }
+    if (!p) { var f = resumeFns; resumeFns = []; f.forEach(function (fn) { fn(); }); if (!playing && visible) caseDeck.next(); }
   }
   pauseBtn.addEventListener('click', function () { setPaused(!paused); });
   $('[data-replay]').addEventListener('click', function () { if (paused) setPaused(false); run(); });
 
+  var caseDeck = new PhoneDeck($('.cstage'), {
+    label: 'Examples. Drag the phone, or use the arrow keys, to switch.',
+    pw: 404, side: 236,
+    items: CASES.map(function (c) { return { name: c.label, bare: true, html: staticChat(c) }; }),
+    onChange: function (i) { cur = i; setWord(CASES[i].word); run(); },
+    onMove: railFollow
+  });
+  addEventListener('resize', function () { railFollow(caseDeck.pos); });
   var started = false;
   new IntersectionObserver(function (es) {
     visible = es[0].isIntersecting;
-    if (visible && !started) { started = true; playing = true; requestAnimationFrame(function () { placeTrack(false); run(); }); }
-    else if (visible && !playing && !paused) select(cur + 1);
+    if (visible && !started) { started = true; playing = true; requestAnimationFrame(function () { railFollow(caseDeck.pos); caseDeck.go(0, 1); }); }
+    else if (visible && !playing && !paused) caseDeck.next();
   }, { threshold: .25 }).observe($('.cstage'));
-  // render a still state until it scrolls in
-  placeTrack(false);
-  chatEl.innerHTML = staticChat(CASES[0]);
-  $('[data-side="l"]').innerHTML = staticChat(CASES[CASES.length - 1]);
-  $('[data-side="r"]').innerHTML = staticChat(CASES[1]);
   // pause the demo while the tab is hidden
   document.addEventListener('visibilitychange', function () { if (document.hidden && !paused) { setPaused(true); setPaused.auto = true; } else if (!document.hidden && setPaused.auto) { setPaused.auto = false; setPaused(false); } });
   if (reduce.matches) setPaused(true);

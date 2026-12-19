@@ -1,0 +1,53 @@
+/* Liquid glass material. Labels stay ordinary, sharp content over the optical
+   surface; the layers (backdrop, optics, frost) sit behind them. */
+@property --lg-angle { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
+
+.liquid[data-liquid-glass] {
+  isolation: isolate;
+  background: transparent !important;
+  backdrop-filter: none !important;   /* the control itself must not be a backdrop root */
+  -webkit-backdrop-filter: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.liquid > .lg-material {
+  position: absolute; inset: 0; z-index: -1;
+  display: block; border-radius: inherit; overflow: hidden; pointer-events: none;
+}
+.lg-material > span { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.lg-backdrop { backdrop-filter: blur(1.5px) saturate(1.2); -webkit-backdrop-filter: blur(1.5px) saturate(1.2); }
+.lg-refract .lg-backdrop { display: none; } /* the optics layer blurs as it bends */
+.lg-optics { opacity: .92; transition: opacity .22s ease; }
+.liquid:hover > .lg-material > .lg-optics { opacity: 1; }
+.lg-frost {
+  --lg-o: .2;
+  background-color: rgb(255 255 255 / calc(var(--lg-o) * 2.75));
+  background-image: linear-gradient(-75deg, rgb(255 255 255 / calc(var(--lg-o) * .5)), rgb(255 255 255 / calc(var(--lg-o) * 1.5)), rgb(255 255 255 / calc(var(--lg-o) * .5)));
+  box-shadow: inset 0 1px 4px rgb(255 255 255 / .67), inset 0 -4px 4px rgb(255 255 255 / .6), inset 0 0 14px rgb(229 229 229 / .45);
+}
+.lg-refract .lg-frost { --lg-o: .16; }
+
+/* chrome hairline: dark at two opposite corners, turning on hover */
+.liquid::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  inset: -.5px; padding: 1px; border-radius: inherit; box-sizing: border-box;
+  background: conic-gradient(from var(--lg-angle) at 50% 50%, #0008, #0000 5% 40%, #0008 50%, #0000 60% 95%, #0008), linear-gradient(#ffffff80, #ffffff80);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  box-shadow: inset 0 0 0 .5px #ffffff59;
+  transition: --lg-angle .5s ease;
+}
+.liquid:hover::after { --lg-angle: -125deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid > .lg-material, .lg-optics, .liquid::after { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid > .lg-material > .lg-frost { background: #f9fbfc; }
+  .liquid .lg-backdrop, .liquid .lg-optics { display: none; }
+  .lg-ring { backdrop-filter: none !important; background: #f3f5f7 !important; }
+}
+@media (forced-colors: active) {
+  .liquid[data-liquid-glass] { border: 1px solid ButtonText !important; }
+  .liquid > .lg-material, .liquid::after { display: none; }
+}
