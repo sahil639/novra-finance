@@ -4,11 +4,11 @@ Static prototype, deployed by Vercel from `main` → https://novra-finance.verce
 Build: `python3 scripts/build.py` (needs `markdown`). Local preview: `python3 -m http.server 8000`.
 Commit/push only when asked. Never commit `.claude/`.
 
-Figma file: `KKyTxicXyVQLqrLrrGYg99`, page `1:3` ("W --> Performance marketing").
+Figma file: `KKyTxicXyVQLqrLrrGYg99`. **Source of truth is now page `2536:38182` ("n")**; page `1:3` is the older copy.
 
 ## Status
 
-_Last updated 2026-12-18._
+_Last updated 2026-12-19._
 
 ### Done (repo, live on `main`)
 - Hub cleanup (Landing Draft / Landing Animated / Generator cards removed); PDF product-UI update merged into the PRD.
@@ -23,13 +23,17 @@ _Last updated 2026-12-18._
 - **Real brand logos:** holder frame `2502:2654` with components MetaMask `2502:2664`, Rabby `2502:2671`, Coinbase `2502:2676`, WalletConnect `2502:2679`, USDC `2502:2685`, Arbitrum `2502:2693`, Base `2502:2696`, Ethereum `2502:2707`, Google `2502:2713`, Apple `2502:2716`. Swapped into: 22 wallet tiles, 6 Google + 4 Apple buttons, 12 USDC coins (with network badge), 4 route icons. SVGs came from Iconify (web3icons token-branded + logos sets).
 - **Desktop flow:** section `2498:2459` "Flow – Desktop" (same screens/order, 1440 wide, min-height 900, card 478 wide centred), arrows/labels/notes remapped to the wider grid. Explorations section `2495:5972` moved to x 36410.
 
-### In progress – exact stopping point
-The user approved removing the "Simulate…" demo buttons, then interrupted to ask whether Dynamic Island states are shown. Answer given: **no** – no iOS status bar / safe area exists (wordmark at 24 px would sit under the island), and Live Activities only apply to a native app. A 3-part proposal was put to the user and **is awaiting their yes/no**:
-1. iOS status bar + Dynamic Island cut-out + safe area (content starts ~59 px) on all 39 mobile frames.
-2. A "Dynamic Island" row (compact / expanded / Lock Screen, tagged "native app only") for A4 waiting for wallet, 15 review pending, A8 bridging, 17/18 deposit arriving, E10 bridge failed.
-3. Remove all "Simulate…" buttons (07, A4, others) from mobile + desktop sections.
+### Done (Figma page "n", 2026-12-19)
+- Variables: `Novra / Primitives`, `Novra / Color` (Light), `Novra / Dimensions` (space/0–64, radius/*, size/*). 13 text styles, 4 effect styles, 2 grid styles.
+- Section "Design system" `2541:660`: foundations sheet + ~30 component sets (Button, Text field, Code cell, Checkbox, Amount field, Segmented control, Chip, Badge, Icon button, List item, Detail row, Callout, Status icon, Header, Step progress, Progress bar, Card (slot), Bottom sheet, Toast, Tab bar, Skeleton, Token logo, Sparkline, Price chart, Trending card, Annotation, 3 illustrations, 38 icons, brand logos). All auto layout bound to space/radius vars.
+- "Onboarding v2 – Mobile" (32 screens), "Onboarding v2 – Desktop" (41, visual panel + same card), "Onboarding v2 – Screen cards (components)" (card per screen, shared by mobile + desktop), "Deposit after onboarding – Mobile" (9), "Stocks – Mobile" (16). Yellow/blue/red Annotation notes under screens.
+- Old v1 sections renamed "Archive v1 – …" and moved 36000 px down. Simulate buttons gone in v2.
+- 3 comments on page n resolved. Comment on page 1:3 ("make the fact this instruction will be set more apparent", node deleted) handled as the lime callout on 06 but left open.
 
-Nothing from that proposal has been built yet.
+### Next actions
+1. Client answers to the red notes.
+2. Stocks desktop layout (chart + order panel side by side) not built yet.
+3. Investment flow: wait for the user's go-ahead.
 
 ## Decisions
 - Logo = the NOVRA wordmark SVG the user supplied (not the old Novra mark).
@@ -40,16 +44,5 @@ Nothing from that proposal has been built yet.
 - Product is web-first (browser wallets + Privy); Dynamic Island / Live Activities are native-only and must be labelled as such if added. 05 (wallet creation) and 02 (region check) do not need one.
 
 ## Open / not yet verified
-- Awaiting user confirmation on the 3-part Dynamic Island / status bar / Simulate proposal.
-- A7: Base logo is clipped to a circle by its round frame; Base network badge renders square.
-- LI.FI still a generic globe icon.
-- Full list of screens containing "Simulate…" buttons not yet audited (known: 07, A4).
-- Desktop section only spot-checked (03, 09, 12, 17, A3, A7 + overview); not every frame screenshotted.
-- Uncommitted repo change: `concepts/onboarding/a/index.html` (adds `?shot` and `?mode=returning` params) – not pushed.
-
-### Next actions
-1. Get the user's answer on the 3-part proposal.
-2. Remove "Simulate…" buttons from both sections (search text nodes starting "Simulate"), re-check affected frames.
-3. If approved: add status bar + island + safe area to the 39 mobile frames (paddingTop ~59, keep 844 height), then screenshot-check.
-4. If approved: build Dynamic Island rows for A4, 15, A8, 17/18, E10 beside the mobile flow.
-5. Fix A7 Base clipping / square badge; decide what to do about the LI.FI icon; decide whether to commit the onboarding `?shot` change.
+- Dynamic Island / iOS status bar idea dropped for now: v2 is a mobile-web design (PRD: no native app).
+- Only spot-checked visually: ~25 of the v2 screens screenshotted; all passed the automated spacing-variable audit.
