@@ -138,6 +138,14 @@
         'Big deal cards with target return, term, minimum and a raise progress bar, like Yieldstreet\'s offerings.',
         'Deal page lays out terms, liquidation, distribution timeline and documents before the Invest button.',
         'My investments shows a pie by category and each deal\'s performance and next payout.'] },
+      { id: 'c', name: 'Widget overview', ref: 'Client widget board', url: '', shell: 'sidebar', points: [
+        'Invest A\'s content as a widget board: dotted page, white cards with hairline borders, huge light numbers, dashed dividers.',
+        'Payout schedule list, earning vs settling hatched bars, a black chart card and a yellow "Novra pick" note card.',
+        'All deals below as widget cards with funding bars; clicking a card opens the invest sheet.'] },
+      { id: 'd', name: 'Widget deal cards', ref: 'Client widget board', url: '', shell: 'sidebar', points: [
+        'Invest B\'s deal-first layout in the same widget style, with category chips and a sort menu.',
+        'A black featured-deal card and a yellow "Before you invest" note sit in the deal grid.',
+        'My investments moved into its own section under the deals: value chart, upcoming payouts, settling requests, goal.'] },
     ] },
     { id: 'earn', name: 'Earn', sub: 'Vaults paying a fixed APY', variations: [
       { id: 'a', name: 'Yield table', ref: 'Pendle', url: 'https://app.pendle.finance/', shell: 'sidebar', points: [

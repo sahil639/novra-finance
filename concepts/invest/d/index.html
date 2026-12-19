@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invest D · Widget deal cards · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<link rel="stylesheet" href="/concepts/invest/widgets.css">
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script src="/concepts/invest/common.js"></script>
+<script src="/concepts/invest/widgets.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Invest D: Invest B's content (deal cards first), laid out as the widget board.
+     "My investments" sits in its own section under the deals (meeting feedback). */
+  const { icon, esc, money, pct, fmt, deals } = NC;
+  const main = NC.shell({ page: 'invest', v: 'd', title: 'Invest', shell: 'sidebar', mobileTitle: 'Invest', wide: true });
+  const S = INV.mineStats();
+  const CATS = ['Fixed income', 'Mutual funds', 'Index funds', 'ETFs', 'Pre-IPO'];
+  const st = { filter: 'All', sort: 'roi' };
+  const MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function featured(d) {
+    const raisedByMonth = [1.6, 2.4, 3.1, 4.2, 5.6, 4.6]; // $M per month, sample
+    return `<section class="wg dark wg-deal" data-deal="${d.id}" tabindex="0" role="button" aria-label="${esc(d.name)}">
+      <div class="wg-head"><div class="col" style="min-width:0"><span class="wg-mute" style="font-size:14px">Featured deal</span><span class="wg-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</span></div><span class="wg-select dark">${esc(d.status)}</span></div>
+      <div class="wg-big mt-16" style="font-size:60px;line-height:64px">${esc(INV.retShort(d))}<small style="color:#33d17a">target</small></div>
+      ${WG.segBars(raisedByMonth, 6, ['$0', '$2M', '$4M', '$6M'], MONTHS.map(m => `<span class="wg-mute" style="font-size:13px">${m}</span>`), 4)}
+      <div class="wg-foot mt-16" style="color:#9a9a9a;font-size:14px"><span>${icon('clock', 16)}Closes Dec 24</span><span>${icon('userCheck', 16)}KYC</span><span class="grow"></span><span class="nc-btn lime sm">Invest from ${INV.fmtMin(d.min)}</span></div>
+    </section>`;
+  }
+
+  const note = `<section class="wg note">
+    <div class="wg-note-top"><b>Before you invest</b><div class="row gap-8"><span class="wg-round">${icon('info', 16)}</span><span class="wg-round">${WG.dots}</span></div></div>
+    <div class="wg-note-body">
+      <p>Every deal is a real-world asset. Your money can be locked for a while, so read the terms. Listen to the 3-minute guide:</p>
+      <div class="wg-player"><span class="pill"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></svg></span>${WG.wave(0.34, 5)}<span style="font-size:16px">3:12</span></span><span class="rate">1x</span></div>
+      <div class="wg-checks">
+        <div><span class="ck on">${icon('check', 14)}</span><span>All fees shown before you sign (Novra 0.25%)</span></div>
+        <div><span class="ck on">${icon('check', 14)}</span><span>Some deals need an ID check (KYC)</span></div>
+        <div><span class="ck"></span><span>Lock-ups: check when you can take money out</span></div>
+      </div>
+    </div>
+    <div class="wg-note-foot">Updated Dec 18, 2026</div>
+  </section>`;
+
+  function myInvestments() {
+    const next = [{ m: 'Jan', d: 15, id: 'atlas', amt: 58.2 }, { m: 'Feb', d: 15, id: 'cedar', amt: 64.53 }, { m: 'Apr', d: 22, id: 'harbor', amt: 3072.3 }];
+    const v = NC.series('inv-d-v', 24, S.value, 7.4, 2.2), c = NC.series('inv-d-c', 24, S.cost, 3.2, 1.2);
+    return `<div class="wg-head" style="margin:44px 0 16px"><div class="col"><span class="wg-kicker">${S.ms.length} deals · ${S.pending.length} settling</span><span class="wg-title" style="font-size:26px;line-height:32px">My investments</span></div><a class="wg-select" href="/concepts/invest/b/#mine">See all ${icon('chevronRight', 14)}</a></div>
+    <div class="wg-grid">
+      <section class="wg wg-span2">
+        <div class="wg-head"><span class="wg-title">Portfolio value</span><span class="wg-select">6 months ${icon('chevronDown', 14)}</span></div>
+        <div class="row gap-16 mt-16 wrap" style="align-items:baseline"><span class="wg-big">${money(S.value, { split: true })}</span><span style="font-size:15px;color:#0f8a4a">${money(S.gain, { sign: true })} (${pct(S.gainPct)})</span></div>
+        ${WG.lines(v, c, MONTHS, 3, [`${money(S.value)} value`, `${money(S.cost)} put in`])}
+      </section>
+      <div class="wg-col">
+        <section class="wg">
+          <div class="wg-head"><div class="col"><span class="wg-kicker">Your payouts</span><span class="wg-title">Coming up</span></div><span class="wg-round" style="border:0">${WG.dots}</span></div>
+          <div class="wg-inset">${next.map(p => { const d = INV.byId(p.id); return `<button class="wg-item" data-deal="${d.id}"><span class="wg-date"><span>${p.m}</span><b>${p.d}</b></span><span class="col grow" style="min-width:0;gap:8px"><span class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</span><span class="wg-tag" style="align-self:flex-start">${icon('gift', 14)}+${money(p.amt)}</span></span>${WG.mark(d, 36)}</button>`; }).join('')}</div>
+        </section>
+        ${S.pending.map(m => `<section class="wg tight"><div class="row gap-12">${WG.mark(m.d)}<div class="col grow" style="min-width:0"><span style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.d.name)}</span><span class="wg-mute" style="font-size:14px">${money(m.amount)} · request settling</span></div><span class="wg-tag orange">${icon('clock', 14)}~1 day</span></div></section>`).join('')}
+      </div>
+      <section class="wg wg-span3">
+        <div class="wg-head"><span class="wg-title">Progress towards your $20,000 goal</span><div class="wg-arrows"><span class="wg-round">${icon('chevronLeft', 16)}</span><span class="wg-round">${icon('chevronRight', 16)}</span></div></div>
+        <div class="wg-progress"><div class="track"><div class="fill" style="width:${Math.round(S.value / 200)}%"></div></div><b>${Math.round(S.value / 200)}%</b></div>
+      </section>
+    </div>`;
+  }
+
+  function render() {
+    const sorters = { roi: (a, b) => b.roi - a.roi, min: (a, b) => a.min - b.min, name: (a, b) => a.name.localeCompare(b.name) };
+    const list = deals.filter(d => st.filter === 'All' || d.cat === st.filter).sort((a, b) => INV.closed(a) - INV.closed(b) || sorters[st.sort](a, b));
+    const top = list.find(d => !INV.closed(d) && d.raised != null) || null;
+    const rest = list.filter(d => d !== top);
+    const cards = rest.map(WG.dealCard);
+    cards.splice(Math.min(2, cards.length), 0, note);
+    main.innerHTML = `
+    <div class="wg-head" style="margin-bottom:20px;flex-wrap:wrap">
+      <div class="wg-chips">${['All', ...CATS].map(c => `<button class="wg-chip-btn ${st.filter === c ? 'on' : ''}" data-filter="${c}">${c === 'All' ? `All deals · ${deals.length}` : esc(INV.CAT[c].label)}</button>`).join('')}</div>
+      <label class="wg-select" style="padding-right:8px">Sort<select data-sort style="border:0;background:none;font:inherit;color:inherit;outline:none">${[['roi', 'Highest return'], ['min', 'Lowest minimum'], ['name', 'Name']].map(([k, l]) => `<option value="${k}" ${st.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    </div>
+    <div class="wg-grid deals">${top ? `<div class="wg-span2" style="display:grid">${featured(top)}</div>` : ''}${cards.join('')}</div>
+    ${myInvestments()}
+    <p class="wg-mute mt-24" style="font-size:13px">Returns are targets or past averages, not promises. Novra charges 0.25% per investment, shown before you sign. Sample data.</p>`;
+  }
+
+  main.addEventListener('click', e => { const f = e.target.closest('[data-filter]'); if (f) { st.filter = f.dataset.filter; render(); } });
+  main.addEventListener('change', e => { if (e.target.matches('[data-sort]')) { st.sort = e.target.value; render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

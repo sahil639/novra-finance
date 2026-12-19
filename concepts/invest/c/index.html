@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invest C · Widget overview · Novra concepts</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<link rel="stylesheet" href="/concepts/invest/widgets.css">
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script src="/concepts/invest/common.js"></script>
+<script src="/concepts/invest/widgets.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Invest C: Invest A's content (overview + catalog) laid out as the widget board */
+  const { icon, esc, money, pct, fmt, deals } = NC;
+  const main = NC.shell({ page: 'invest', v: 'c', title: 'Invest', shell: 'sidebar', mobileTitle: 'Invest', wide: true });
+  const S = INV.mineStats();
+  const earning = S.ms.filter(m => m.status !== 'Pending').reduce((a, m) => a + m.value, 0);
+  const settling = S.pending.reduce((a, m) => a + m.value, 0);
+  const CATS = ['Fixed income', 'Mutual funds', 'Index funds', 'ETFs', 'Pre-IPO'];
+  const st = { cat: 0, range: 3, filter: 'All' };
+
+  // Sample: portfolio value vs money put in, by month
+  const MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const valueS = NC.series('inv-c-v', 24, S.value, 7.4, 2.2);
+  const costS = NC.series('inv-c-c', 24, S.cost, 3.2, 1.2);
+
+  const payouts = [
+    { m: 'Jan', d: 15, id: 'atlas', what: 'Quarterly payout', amt: 58.2 },
+    { m: 'Feb', d: 15, id: 'cedar', what: 'Semi-annual coupon', amt: 64.53 },
+    { m: 'Apr', d: 15, id: 'atlas', what: 'Quarterly payout', amt: 59.1 },
+    { m: 'Apr', d: 22, id: 'harbor', what: 'Principal + yield at maturity', amt: 3072.3 },
+  ];
+
+  function render() {
+    const cat = CATS[st.cat], inCat = deals.filter(d => d.cat === cat);
+    const open = deals.filter(d => !INV.closed(d));
+    const pick = INV.byId('cedar');
+    const counts = CATS.map(c => [142, 96, 214, 63, 38][CATS.indexOf(c)]);
+    const list = deals.filter(d => st.filter === 'All' || d.cat === st.filter).sort((a, b) => INV.closed(a) - INV.closed(b) || b.roi - a.roi);
+    main.innerHTML = `
+    <div class="wg-grid">
+      <div class="wg-col">
+        <section class="wg">
+          <div class="wg-head"><div class="col"><span class="wg-kicker">Your investments</span><span class="wg-title">Upcoming payouts</span></div><span class="wg-round" style="border:0">${WG.dots}</span></div>
+          <div class="wg-inset">${payouts.map(p => { const d = INV.byId(p.id); return `<button class="wg-item" data-deal="${d.id}"><span class="wg-date"><span>${p.m}</span><b>${p.d}</b></span>
+            <span class="col grow" style="min-width:0;gap:8px"><span class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.what)}</span><span class="wg-tag" style="align-self:flex-start">${icon('gift', 14)}+${money(p.amt)}</span></span>
+            ${WG.mark(d, 36)}</button>`; }).join('')}</div>
+        </section>
+        <section class="wg">
+          <div class="wg-head"><span class="wg-title">Portfolio value</span><span class="wg-select">6 months ${icon('chevronDown', 14)}</span></div>
+          <div class="wg-big mt-16">${money(S.value, { split: true })}</div>
+          ${WG.lines(valueS, costS, MONTHS, st.range, [`${money(S.value)} value`, `${money(S.cost)} put in`])}
+          ${WG.pager(3, 2)}
+        </section>
+      </div>
+
+      <div class="wg-col">
+        <section class="wg">
+          <div class="wg-head"><span class="wg-title">My investments</span><div class="wg-arrows"><span class="wg-round">${icon('chevronLeft', 16)}</span><span class="wg-round">${icon('chevronRight', 16)}</span></div></div>
+          <div class="row gap-12 mt-16" style="align-items:center">${icon('invest', 34)}<span class="wg-big" style="font-size:44px">${money(S.gain, { sign: true })}</span></div>
+          <div class="wg-mute" style="font-size:15px">${pct(S.gainPct)} on ${money(S.cost)} put in · ${S.ms.length} deals</div>
+          <hr class="wg-dash">
+          <div class="wg-split">
+            <div style="border-color:var(--wg-green);flex:${earning}"><span class="lbl">Earning</span><span class="val">${money(earning)}</span><span class="bar wg-hatch"></span></div>
+            <div style="border-color:var(--wg-orange);flex:${Math.max(settling, earning * 0.42)}"><span class="lbl">Settling</span><span class="val">${money(settling)}</span><span class="bar wg-orange"></span></div>
+          </div>
+        </section>
+        <section class="wg note">
+          <div class="wg-note-top"><b>Novra pick</b><div class="row gap-8"><span class="wg-round">${icon('star', 16)}</span><span class="wg-round">${WG.dots}</span></div></div>
+          <div class="wg-note-body">
+            <p><b style="font-weight:500">${esc(pick.name)}</b> pays ${esc(INV.retShort(pick))} to maturity from US city bonds. Good for steady income. Before you invest, check:</p>
+            <div class="wg-player"><span class="pill"><button class="play" data-deal="${pick.id}" aria-label="Invest in ${esc(pick.name)}">${icon('plus', 20)}</button>${WG.wave(pick.raised, 11)}<span style="font-size:16px;white-space:nowrap">${Math.round(pick.raised * 100)}%</span></span><span class="rate">${INV.fmtMin(pick.min).replace(',000', 'k')}</span></div>
+            <div class="wg-checks"><div><span class="ck on">${icon('check', 14)}</span><span>Coupons paid twice a year</span></div><div><span class="ck"></span><span>Sell any time on the secondary market, price can move</span></div></div>
+          </div>
+          <div class="wg-note-foot">Closes Jan 30, 2027</div>
+        </section>
+      </div>
+
+      <div class="wg-col">
+        <section class="wg dark">
+          <div class="wg-head"><span class="wg-title">New investors</span><span class="wg-select dark">Weekly ${icon('chevronDown', 14)}</span></div>
+          <div class="wg-big mt-16" style="font-size:60px;line-height:64px">${counts.reduce((a, b) => a + b, 0)}<small style="color:#33d17a">+48</small></div>
+          ${WG.segBars(counts, 240, ['0', '80', '160', '240'], CATS.map(c => `<span class="wg-ico" style="background:${WG.tone({ cat: c })}" title="${esc(INV.CAT[c].label)}">${icon(INV.CAT[c].icon, 16)}</span>`), 3)}
+          ${WG.pager(3, 1)}
+        </section>
+        <section class="wg">
+          <div class="wg-head"><span class="wg-title">Explore by category</span><div class="wg-arrows"><button class="wg-round" data-cat-step="-1" aria-label="Previous category">${icon('chevronLeft', 16)}</button><button class="wg-round" data-cat-step="1" aria-label="Next category">${icon('chevronRight', 16)}</button></div></div>
+          <div class="wg-parent"><span class="sq" style="background:${WG.tone({ cat })}">${icon(INV.CAT[cat].icon, 16)}</span><span class="grow" style="font-size:17px">${esc(INV.CAT[cat].label)}</span><span class="wg-mini"><i style="width:${Math.round(inCat.filter(d => !INV.closed(d)).length / inCat.length * 100)}%"></i></span><span style="font-size:15px;white-space:nowrap">${inCat.filter(d => !INV.closed(d)).length} open</span></div>
+          <div class="wg-tree">${inCat.map(d => { const own = S.ms.some(m => m.id === d.id); return `<button class="wg-leaf" data-deal="${d.id}"><span class="box ${own ? 'on' : ''}">${own ? icon('check', 13) : ''}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</span><span class="r">${esc(INV.retShort(d))}</span></button>`; }).join('')}</div>
+          <hr class="wg-dash">
+          <div class="wg-foot"><span>${icon('clock', 16)}Updated Dec 18</span><span>${icon('message', 16)}${inCat.length}</span><span class="wg-stack">${inCat.slice(0, 3).map(d => WG.mark(d, 34)).join('')}</span></div>
+        </section>
+      </div>
+
+      <section class="wg wg-span3">
+        <div class="wg-head"><span class="wg-title">Progress towards your $20,000 goal</span><div class="wg-arrows"><span class="wg-round">${icon('chevronLeft', 16)}</span><span class="wg-round">${icon('chevronRight', 16)}</span></div></div>
+        <div class="wg-progress"><div class="track"><div class="fill" style="width:${Math.round(S.value / 200)}%"></div></div><b>${Math.round(S.value / 200)}%</b></div>
+      </section>
+    </div>
+
+    <div class="wg-head" style="margin:40px 0 16px;flex-wrap:wrap"><div class="col"><span class="wg-kicker">${open.length} open · ${deals.length} total</span><span class="wg-title" style="font-size:26px;line-height:32px">All deals</span></div>
+      <div class="wg-chips">${['All', ...CATS].map(c => `<button class="wg-chip-btn ${st.filter === c ? 'on' : ''}" data-filter="${c}">${c === 'All' ? 'All' : esc(INV.CAT[c].label)}</button>`).join('')}</div></div>
+    <div class="wg-grid deals">${list.map(WG.dealCard).join('')}</div>
+    <p class="wg-mute mt-24" style="font-size:13px">Returns are targets or past averages, not promises. Novra charges 0.25% per investment, shown before you sign. Sample data.</p>`;
+  }
+
+  main.addEventListener('click', e => {
+    const s = e.target.closest('[data-cat-step]'); if (s) { st.cat = (st.cat + +s.dataset.catStep + CATS.length) % CATS.length; render(); return; }
+    const f = e.target.closest('[data-filter]'); if (f) { st.filter = f.dataset.filter; render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
