@@ -94,6 +94,7 @@
   .sk-back { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--neutral2); font-weight: var(--weight-medium); }
   .sk-back:hover { color: var(--neutral1); }
   .sk-th { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .sk-th > .nc-coin { width: 76px; height: 76px; }
   .sk-th h2 { font-family: var(--font-display); font-size: 30px; line-height: 36px; letter-spacing: -0.03em; font-weight: var(--weight-medium); }
   .sk-th h2 span { font-size: 18px; color: var(--neutral2); letter-spacing: -0.01em; margin-left: 6px; }
   .sk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
@@ -225,7 +226,7 @@
     .sk-tools .sk-sorts { width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; }
     .sk-find { flex: 1; } .sk-find input { width: 100%; }
     .sk-table-wrap { display: none; } .sk-mlist { display: block; }
-    .sk-th { gap: 12px; align-items: flex-start; } .sk-pstats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+    .sk-th { gap: 12px; align-items: flex-start; } .sk-th > .nc-coin { width: 56px; height: 56px; } .sk-pstats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
     .sk-th h2 { font-size: 22px; line-height: 28px; } .sk-th h2 span { font-size: 15px; display: block; margin: 0; }
     .sk-stat { padding: 12px 14px; } .sk-stat .sk-num { font-size: 20px; line-height: 26px; }
     .sk-chartc { padding: 14px 12px 10px; }
@@ -437,7 +438,7 @@
 
       <section class="mt-32">
         <div class="nc-sec-head"><div><h2>Trending</h2><div class="t-small n2">Most traded on Novra in the last 24 hours</div></div></div>
-        <div class="sk-trend">${trending.map(s => `<button class="nc-card sk-tcard" data-go="${s.sym}"><span class="row gap-10" style="width:100%">${logo(s)}<span class="col grow" style="min-width:0"><b class="t-label">${s.sym}</b><span class="t-caption n2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</span></span>${typeTag(s)}</span>${mini(s, 200, 40).replace('width:200px', 'width:100%')}<span class="row between" style="width:100%"><span class="sk-num" style="font-size:17px">${usd(s.price)}</span>${chg(s.chg)}</span></button>`).join('')}</div>
+        <div class="sk-trend">${trending.map(s => `<button class="nc-card sk-tcard" data-go="${s.sym}"><span class="row" style="gap:12px;width:100%">${logo(s)}<span class="col grow" style="min-width:0"><b class="t-label">${s.sym}</b><span class="t-caption n2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</span></span>${typeTag(s)}</span>${mini(s, 200, 40).replace('width:200px', 'width:100%')}<span class="row between" style="width:100%"><span class="sk-num" style="font-size:17px">${usd(s.price)}</span>${chg(s.chg)}</span></button>`).join('')}</div>
       </section>
 
       <section class="mt-32">
@@ -860,7 +861,7 @@
   }
   function mobileOrder(side) {
     ord.side = side;
-    sheet(`<div class="row between" style="margin-bottom:12px"><div class="row gap-10">${logo(cur(), 'sm')}<div class="nc-h2">${cur().sym} <span class="t-small n2">${usd(cur().price)}</span></div></div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div><div data-order="sheet"></div>`, (el, close) => {
+    sheet(`<div class="row between" style="margin-bottom:12px"><div class="row" style="gap:12px">${logo(cur(), 'sm')}<div class="nc-h2">${cur().sym} <span class="t-small n2">${usd(cur().price)}</span></div></div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div><div data-order="sheet"></div>`, (el, close) => {
       el.style.padding = '16px 12px'; renderOrder();
       const obs = new MutationObserver(() => { if (!document.body.contains(el)) { obs.disconnect(); renderOrder(); } });
       obs.observe(document.body, { childList: true });
