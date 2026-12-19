@@ -32,9 +32,15 @@ _Last updated 2026-12-19._
 - Old v1 sections renamed "Archive v1 – …" and moved 36000 px down. Simulate buttons gone in v2.
 - 3 comments on page n resolved. Comment on page 1:3 ("make the fact this instruction will be set more apparent", node deleted) handled as the lime callout on 06 but left open.
 
+- **Flow maps (C/D style)** at x 45000, one section each: Onboarding: Mobile `2588:14820` · Onboarding: Desktop `2589:17564` · Stocks: Mobile `2590:21765` · Stocks: Desktop `2590:22385` · Dashboard: Mobile `2591:24052` · Dashboard: Desktop `2591:24583` · Invest B: Mobile `2599:31772` · Invest B: Desktop `2599:32324`. Rows: main / choices / errors / edge (+ Deposit rows in Onboarding). Screens are clones of the source sections, still linked to Design system components; notes come from their Annotation instances.
+- Invest C/D flow maps `2577:14746`, `2577:14747` (screens captured from the web pages; annotations there are plain frames).
+- **Components – Flows** `2587:14796`: Flow/Arrow label, Note, End point, Row label, Screen tag, Legend, Title block (desktop flows use instances rescaled 2×). Geist, not Inter Tight.
+- **Components – Invest** `2593:28169`: Invest/Deal card (Status × Funding), Category tile, Stat tile, Holding card, Invest panel (9 states), Hero (Desktop/Mobile); built from Design system parts, colour variables, text styles.
+- Invest B source screens (B01–B14, component-built): Desktop `2595:28391`, Mobile `2597:30331`.
+
 ### Next actions
 1. Client answers to the red notes.
-2. Investment flow: wait for the user's go-ahead.
+2. Optional: swap the C/D flow annotations to Flow/* instances.
 
 ## Decisions
 - Logo = the NOVRA wordmark SVG the user supplied (not the old Novra mark).
