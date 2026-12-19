@@ -38,6 +38,16 @@
   .ia-mrow { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
   .ia-mrow + .ia-mrow { border-top: 1px solid var(--surface3); }
 
+  /* Deal cards */
+  .ia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .ia-card { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 24px; background: linear-gradient(180deg, #ffffff 0%, #fdfff4 100%); border: 1px solid var(--surface3); transition: transform var(--duration), box-shadow var(--duration); }
+  .ia-card:hover { transform: translateY(-3px); box-shadow: inset 0 -4px 8px 0 rgba(220,255,52,.55), var(--shadow-large); }
+  .ia-card.is-closed { opacity: .7; }
+  .ia-card .ia-roi { font-size: 32px; line-height: 36px; letter-spacing: -0.03em; }
+  .ia-card .nc-kv { padding: 7px 0; border-top: 1px solid var(--surface3); }
+  .ia-fund { height: 6px; border-radius: 999px; background: var(--surface2); overflow: hidden; }
+  .ia-fund i { display: block; height: 100%; border-radius: 999px; background: #7c8e26; }
+  .ia-sortsel { height: 38px; padding: 0 14px; border-radius: var(--radius-full); border: 1px solid var(--surface3); background: var(--surface1); font: inherit; font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral1); }
   /* Drawer */
   .ia-scrim { position: fixed; inset: 0; z-index: 1100; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--duration); }
   .ia-drawer { position: fixed; z-index: 1101; top: 0; right: 0; bottom: 0; width: min(920px, 100vw); background: var(--bg-page); box-shadow: var(--shadow-large); transform: translateX(100%); transition: transform 320ms var(--ease); display: flex; flex-direction: column; }
@@ -88,7 +98,7 @@
 <script src="/concepts/invest/common.js"></script>
 <script>
 (function () {
-  const { icon, esc, money, pct, cls, deals, dealCats } = NC;
+  const { icon, esc, fmt, money, pct, cls, deals, dealCats } = NC;
   const v = 'a';
   const main = NC.shell({ page: 'invest', v, title: 'Invest', shell: 'sidebar', mobileTitle: 'Invest' });
   const st = { cat: 'All', q: '', sort: 'roi', dir: -1, mineCat: 'All' };
@@ -115,6 +125,14 @@
         <td><div class="row gap-4">${INV.statusPill(d)}${INV.kycPill(d)}</div></td>
         <td class="r">${icon('chevronRight', 16)}</td></tr>`).join('') || `<tr><td colspan="8" class="n2" style="text-align:center;padding:40px">No deals match. <button class="nc-link" data-reset>Clear filters</button></td></tr>`}</tbody></table></div></div>`;
     const mlist = `<div class="nc-card ia-mlist">${rows.map(d => `<a class="ia-mrow" href="#deal/${d.id}">${INV.mark(d)}<span class="col grow" style="min-width:0"><b class="t-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</b><span class="t-caption n2">${esc(INV.cat(d).label)} · Min ${INV.fmtMin(d.min)}</span><span class="row gap-4 mt-4">${INV.statusPill(d)}${INV.kycPill(d)}</span></span><span class="col" style="align-items:flex-end"><span class="ia-roi">${esc(INV.retShort(d))}</span><span class="t-caption n3">${esc(INV.retLabel(d))}</span></span></a>`).join('')}</div>`;
+    const cards = rows.length ? `<div class="ia-grid">${rows.map(d => `<a class="ia-card ${INV.closed(d) ? 'is-closed' : ''}" href="#deal/${d.id}" aria-label="${esc(d.name)}">
+        <div class="row gap-12">${INV.mark(d)}<div class="col grow" style="min-width:0"><b class="t-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</b><span class="t-caption n2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.issuer)}</span></div></div>
+        <div class="row gap-4 wrap"><span class="nc-pill">${esc(INV.cat(d).label)}</span>${INV.statusPill(d)}${INV.kycPill(d)}</div>
+        <div><span class="ia-roi">${esc(INV.retShort(d))}</span><div class="t-caption n2">${esc(INV.retLabel(d))}</div></div>
+        <div><div class="nc-kv"><span>Min. ticket</span><span>${INV.fmtMin(d.min)}</span></div><div class="nc-kv"><span>Distributions</span><span>${esc(d.dist)}</span></div><div class="nc-kv"><span>Liquidity</span><span style="max-width:60%">${esc(d.liquidity)}</span></div></div>
+        ${d.raised != null ? `<div><div class="row between t-caption n2" style="margin-bottom:6px"><span>${Math.round(d.raised * 100)}% funded</span><span>${d.size ? fmt.compact(d.size) + ' round' : ''}</span></div><div class="ia-fund"><i style="width:${Math.round(d.raised * 100)}%"></i></div></div>` : ''}
+        <span class="nc-btn ${INV.closed(d) ? 'ghost' : 'ink'} full" style="margin-top:auto">${INV.closed(d) ? 'View deal' : 'Invest'}</span>
+      </a>`).join('')}</div>` : `<div class="nc-card pad n2" style="text-align:center;padding:40px">No deals match. <button class="nc-link" data-reset>Clear filters</button></div>`;
     const counts = c => c === 'All' ? deals.length : deals.filter(d => d.cat === c).length;
     return `
       <section class="ia-hero">
@@ -140,10 +158,11 @@
       <div class="ia-tools">
         <div class="nc-chips">${dealCats.map(c => `<button class="nc-chip ${st.cat === c ? 'active' : ''}" data-cat="${c}">${c === 'Fixed income' ? 'Fixed income & debt' : c} <span class="ia-chip-n">${counts(c)}</span></button>`).join('')}</div>
         <span class="grow hide-m"></span>
+        <select class="ia-sortsel" data-sortsel aria-label="Sort deals">${[['roi', -1, 'Highest return'], ['min', 1, 'Lowest minimum'], ['name', -1, 'Name A–Z']].map(([k, d, l]) => `<option value="${k}|${d}" ${st.sort === k && st.dir === d ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <label class="ia-find">${icon('search', 16)}<input data-q placeholder="Search deals" value="${esc(st.q)}" aria-label="Search deals"></label>
       </div>
       ${st.cat === 'Fixed income' ? `<p class="t-small n2" style="margin:-4px 0 12px">Bonds and T-bills, municipal bonds and private credit.</p>` : ''}
-      ${table}${mlist}
+      ${cards}
       <p class="t-caption n3 mt-16">Returns are targets or historical averages, not guarantees. Deals are offered by their issuers; Novra charges 0.25% on each investment, shown before you sign.</p>`;
   }
 
@@ -260,6 +279,7 @@
     const tf = t.closest('[data-tf]'); if (tf) { tf.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === tf)); return; }
     if (t.closest('a[href="#mine"]') && drawerEl) { closeDrawer(false); }
   });
+  main.addEventListener('change', e => { if (e.target.matches('[data-sortsel]')) { const [k, d] = e.target.value.split('|'); st.sort = k; st.dir = +d; rerender(); } });
   main.addEventListener('input', e => { if (e.target.matches('[data-q]')) { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = main.querySelector('[data-q]'); i.focus(); i.setSelectionRange(pos, pos); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
   addEventListener('hashchange', route);
