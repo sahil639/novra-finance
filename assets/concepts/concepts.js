@@ -122,6 +122,13 @@
         'Tabs switch between Products, Holdings and Activity in one list instead of separate cards.',
         'Top navigation and a narrow single column make desktop and mobile look like the same app.'] },
     ] },
+    { id: 'stocks', name: 'Stocks', sub: 'Tokenized US stocks on Ondo: market summary, discovery, token page and buy', variations: [
+      { id: 'a', name: 'Market + trade panel', ref: 'Dinari', url: 'https://app.dinari.com/', shell: 'sidebar', points: [
+        'Market summary: session badge, index cards, gainers / losers / most active',
+        'Discovery: trending, collections, latest listed, all tokens with Dinari-style sort pills',
+        'Token page: price / volume / cap cards, chart split at the previous close, Spot | Perp order panel',
+        'Full buy flow: first-use Ondo setup, fee breakdown, readable signing, status steps, withdraw'] },
+    ] },
     { id: 'invest', name: 'Invest', sub: 'Curated real-world-asset deals', variations: [
       { id: 'a', name: 'Market catalog', ref: 'Ondo Global Markets', url: 'https://app.ondo.finance/', shell: 'sidebar', points: [
         'Promo headline with three key stats, then category chips and a sortable table of every deal, like Ondo\'s asset list.',
@@ -273,7 +280,8 @@
   // Links stay inside the same concept variation letter so the client can click around one style
   function href(id, v) {
     const page = PAGES.find(p => p.id === id);
-    return page ? `/concepts/${id}/${v}/` : '#';
+    if (!page) return '#';
+    return `/concepts/${id}/${page.variations.some(x => x.id === v) ? v : page.variations[0].id}/`;
   }
   function tickerHtml() {
     const it = [['spx', 'S&P 500', '6,042.10', 0.54], ['btc', 'BTC', '97,412', 2.34], ['nvidia', 'NVDA', '142.18', 3.42], ['eth', 'ETH', '3,628', -1.12], ['gold', 'Gold', '2,641', 0.42], ['tesla', 'TSLA', '357.09', -2.18], ['sol', 'SOL', '212.37', 5.86], ['apple', 'AAPL', '243.01', 0.86]];
