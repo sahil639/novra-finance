@@ -47,6 +47,20 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
 .nc-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 .nc-me { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-12); }
 .nc-me:hover { background: var(--surface2-hovered); }
+/* Collapsible side menu: the button toggles html.nc-collapsed (saved in localStorage) */
+.nc-app.nc-side-app { transition: grid-template-columns 220ms var(--ease); }
+.nc-side-head { display: flex; align-items: center; justify-content: space-between; }
+.nc-side-head .nc-brand { padding-right: 0; }
+.nc-collapse { width: 32px; height: 32px; margin-bottom: 16px; border-radius: var(--radius-8); display: grid; place-items: center; color: var(--neutral3); flex-shrink: 0; }
+.nc-collapse:hover { background: var(--surface2-hovered); color: var(--neutral1); }
+.nc-collapse svg { transition: transform 220ms var(--ease); }
+html.nc-collapsed .nc-app.nc-side-app { grid-template-columns: 76px minmax(0, 1fr); }
+html.nc-collapsed .nc-side { padding: 20px 10px; align-items: center; }
+html.nc-collapsed .nc-side-head { flex-direction: column; gap: 4px; }
+html.nc-collapsed .nc-side .nc-brand span, html.nc-collapsed .nc-nav-item span, html.nc-collapsed .nc-nav-item .soon, html.nc-collapsed .nc-me .col { display: none; }
+html.nc-collapsed .nc-side .nc-brand { padding: 4px 0 8px; }
+html.nc-collapsed .nc-nav-item { width: 48px; justify-content: center; padding: 0; }
+html.nc-collapsed .nc-collapse svg { transform: rotate(180deg); }
 .nc-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--accent1); display: grid; place-items: center; font-size: 12px; font-weight: var(--weight-medium); flex-shrink: 0; }
 .nc-avatar.on { box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent1); }
 .nc-avatar.lg { width: 56px; height: 56px; font-size: 18px; }
@@ -81,6 +95,8 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
   .nc-side .nc-brand span, .nc-nav-item span, .nc-nav-item .soon, .nc-me .col { display: none; }
   .nc-side .nc-brand { padding: 4px 0 20px; }
   .nc-nav-item { width: 48px; justify-content: center; padding: 0; }
+  .nc-collapse { display: none; }
+  .nc-side-head { flex-direction: column; }
   .nc-top, .nc-content, .nc-head-in { padding-left: 20px; padding-right: 20px; }
   .nc-search { min-width: 0; }
   .nc-head-nav a { padding: 0 10px; }

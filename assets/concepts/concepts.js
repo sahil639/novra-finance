@@ -16,7 +16,7 @@
   if (window.self !== window.top || /[?&]embed\b/.test(location.search)) html.classList.add('nc-embed');
 
   /* ---------- Sample data ---------- */
-  const COINS = 'aave ada airbnb amd apple atom avax bnb btc cocacola coinbase doge dot eth gold google intel link ltc mastercard matic mcdonalds meta natgas ndx netflix nike nvidia oil palantir paypal robinhood samsung shopify silver sol sony spotify spx starbucks tesla toyota trx uber uni usdc usdt visa xlm xmr xrp'.split(' ');
+  const COINS = 'aave ada airbnb amd apple atom avax bnb btc cocacola coinbase doge dot eth gold google intel link ltc mastercard matic mcdonalds meta natgas ndx netflix nike nvidia oil palantir paypal robinhood samsung shopify silver sol sony spotify spx starbucks tesla toyota trx uber uni usdc usdt visa xlm xmr xrp microsoft amazon jpmorgan'.split(' ');
 
   const user = {
     name: 'Alex Morgan', first: 'Alex', initials: 'AM',
@@ -191,7 +191,7 @@
   /* ---------- Small helpers ---------- */
   function coin(id, size, sq) {
     const cls = `nc-coin ${size || ''} ${sq ? 'sq' : ''}`;
-    if (id && COINS.indexOf(id) > -1) return `<span class="${cls}"><img src="/assets/brand/coins/${id}.svg" alt=""></span>`;
+    if (id && COINS.indexOf(id) > -1) return `<span class="${cls}"><img src="/assets/brand/marks/${id}.svg" alt=""></span>`;
     const label = (id || '?').slice(0, 2).toUpperCase();
     return `<span class="${cls}" style="background: var(--ink); color: var(--accent1)">${esc(label)}</span>`;
   }
@@ -285,7 +285,7 @@
   }
   function tickerHtml() {
     const it = [['spx', 'S&P 500', '6,042.10', 0.54], ['btc', 'BTC', '97,412', 2.34], ['nvidia', 'NVDA', '142.18', 3.42], ['eth', 'ETH', '3,628', -1.12], ['gold', 'Gold', '2,641', 0.42], ['tesla', 'TSLA', '357.09', -2.18], ['sol', 'SOL', '212.37', 5.86], ['apple', 'AAPL', '243.01', 0.86]];
-    const one = it.map(([c, s, p, d]) => `<span class="tk"><img src="/assets/brand/coins/${c}.svg" alt=""><b>${s}</b>${p}<span class="${d >= 0 ? 'u' : 'd'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(2)}%</span></span>`).join('');
+    const one = it.map(([c, s, p, d]) => `<span class="tk"><img src="/assets/brand/marks/${c}.svg" alt=""><b>${s}</b>${p}<span class="${d >= 0 ? 'u' : 'd'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(2)}%</span></span>`).join('');
     return `<div class="nc-ticker" aria-label="Markets"><div class="tk-track"><span class="tk tk-live">● Markets +0.86%</span>${one}<span class="tk tk-live">● Markets +0.86%</span>${one}</div></div>`;
   }
 
@@ -294,7 +294,7 @@
   function shell(o) {
     const v = o.v || 'a';
     const kind = o.shell || 'sidebar';
-    const navHtml = cls => NAV.map(n => `<a class="${cls} ${n.id === o.page ? 'active' : ''}" href="${href(n.id, v)}">${icon(n.icon, 20)}<span>${n.label}</span></a>`).join('');
+    const navHtml = cls => NAV.map(n => `<a class="${cls} ${n.id === o.page ? 'active' : ''}" href="${href(n.id, v)}" title="${n.label}">${icon(n.icon, 20)}<span>${n.label}</span></a>`).join('');
     const actions = o.actions !== undefined ? o.actions : `<button class="nc-btn lime sm" data-deposit>${icon('plus', 16)}Deposit</button>`;
     const me = `<a class="nc-avatar ${o.page === 'profile' ? 'on' : ''}" href="${href('profile', v)}" aria-label="Profile">${user.initials}</a>`;
     const bell = `<button class="nc-icon-btn" aria-label="Notifications">${icon('bell', 18)}<span class="dot"></span></button>`;
@@ -310,7 +310,7 @@
         <main class="nc-content ${o.wide ? 'wide' : ''}" id="nc-content"></main>${tabbar}</div>`;
     } else {
       frame = `<div class="nc-app nc-side-app">
-        <aside class="nc-side">${brand}${navHtml('nc-nav-item')}
+        <aside class="nc-side"><div class="nc-side-head">${brand}<button class="nc-collapse" data-collapse aria-label="Collapse menu" title="Collapse menu">${icon('chevronLeft', 18)}</button></div>${navHtml('nc-nav-item')}
           <div class="nc-nav-sep"></div>
           <a class="nc-nav-item" href="#">${icon('spend', 20)}<span>Spend</span><em class="soon">Soon</em></a>
           <div class="nc-side-foot">
@@ -326,6 +326,12 @@
         </div>${tabbar}</div>`;
     }
     document.body.insertAdjacentHTML('afterbegin', frame);
+    // Collapsible side menu, remembered across pages
+    try { if (localStorage.getItem('nc.side.collapsed') === '1') html.classList.add('nc-collapsed'); } catch (e) { }
+    const cb = document.querySelector('[data-collapse]');
+    const sync = () => { const c = html.classList.contains('nc-collapsed'); if (cb) { cb.setAttribute('aria-label', c ? 'Expand menu' : 'Collapse menu'); cb.title = c ? 'Expand menu' : 'Collapse menu'; cb.setAttribute('aria-expanded', String(!c)); } };
+    sync();
+    if (cb) cb.addEventListener('click', () => { html.classList.toggle('nc-collapsed'); try { localStorage.setItem('nc.side.collapsed', html.classList.contains('nc-collapsed') ? '1' : '0'); } catch (e) { } sync(); });
     const meta = PAGES.find(p => p.id === o.page);
     const vm = meta && meta.variations.find(x => x.id === v);
     if (vm) document.body.insertAdjacentHTML('beforeend', `<div class="nc-tag">${meta.name} · ${v.toUpperCase()} · ref. ${esc(vm.ref)}<a href="/concepts/view/?page=${meta.id}&v=${v}">Compare</a><button class="x" aria-label="Hide label" onclick="this.parentNode.remove()">${icon('close', 14)}</button></div>`);
