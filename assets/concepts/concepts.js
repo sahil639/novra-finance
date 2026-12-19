@@ -138,10 +138,6 @@
         'Big deal cards with target return, term, minimum and a raise progress bar, like Yieldstreet\'s offerings.',
         'Deal page lays out terms, liquidation, distribution timeline and documents before the Invest button.',
         'My investments shows a pie by category and each deal\'s performance and next payout.'] },
-      { id: 'c', name: 'Collections', ref: 'Robinhood', url: 'https://robinhood.com/', shell: 'topnav', points: [
-        'Editorial collections ("Earn 4–5% on T-bills", "Pre-IPO access") as horizontal rails, like Robinhood lists.',
-        'Simple list rows with one key number each; details live one tap deeper.',
-        'A sticky invest box on desktop and a bottom sheet on mobile keep the buy action always in reach.'] },
     ] },
     { id: 'earn', name: 'Earn', sub: 'Vaults paying a fixed APY', variations: [
       { id: 'a', name: 'Yield table', ref: 'Pendle', url: 'https://app.pendle.finance/', shell: 'sidebar', points: [
