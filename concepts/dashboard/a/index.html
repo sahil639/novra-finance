@@ -96,10 +96,6 @@
         <div class="da-legend mt-12">${legend}</div>
         <div class="da-qa mt-24">${qa.map(([ic, l, k, attr]) => `<button class="nc-qa ${k}" ${attr}><i>${icon(ic, 22)}</i>${l}</button>`).join('')}</div>
       </section>
-      <section>
-        <div class="nc-sec-head"><h2>Your products</h2><a class="nc-link" href="${href('portfolio', v)}">Portfolio ${icon('chevronRight', 14)}</a></div>
-        <div class="nc-grid nc-g4 da-prods">${prodCards}</div>
-      </section>
       <section class="nc-card" style="padding-bottom:8px">
         <div class="nc-sec-head" style="padding:18px 20px 0;margin:0"><h2>Recent activity</h2><a class="nc-link" href="#">See all ${icon('chevronRight', 14)}</a></div>
         <div class="nc-chips" style="padding:12px 20px 0">${['All', 'Deposits & withdrawals', 'Trades', 'Investments', 'Earn'].map((c, i) => `<button class="nc-chip ${i ? '' : 'active'}" data-filter>${c}</button>`).join('')}</div>
