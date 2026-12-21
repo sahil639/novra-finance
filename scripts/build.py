@@ -6,6 +6,7 @@ two fonts, the same stylesheet and the same runtime.
 """
 from pathlib import Path
 from html import escape
+import re
 
 import markdown  # pip install markdown (only needed to build the PRD page)
 
@@ -88,6 +89,22 @@ for version in ("v1", "v2"):
 
 page("index.html", "Novra · All versions", "Every version of the Novra prototype, plus its design system.", "/",
      (ROOT / "src/hub.html").read_text(), CORE + ["/assets/pages/hub.js"])
+# Archive: older drafts that still work but are no longer current
+page("archive/index.html", "Archive · Novra", "Older Novra drafts and explorations.", "/archive",
+     (ROOT / "src/archive.html").read_text(), CORE + ["/assets/pages/hub.js"])
+
+# V3 = the chosen concept for each page, copied to /v3/<page> so it works as one product
+V3 = [("", "dashboard/a", "Home"), ("stocks", "stocks/a", "Stocks"), ("invest", "invest/b", "Invest"),
+      ("earn", "earn/b", "Earn"), ("portfolio", "portfolio/a", "Portfolio"), ("profile", "profile/b", "Profile")]
+for slug, src, name in V3:
+    html = (ROOT / "concepts" / src / "index.html").read_text()
+    for s2, src2, _ in V3:
+        html = html.replace(f"/concepts/{src2}/", f"/v3/{s2}" if s2 else "/v3/")
+    html = re.sub(r"<title>.*?</title>", f"<title>{name} · Novra V3</title>", html, count=1)
+    out = ROOT / "v3" / slug / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html)
+    print("wrote", out.relative_to(ROOT))
 # PRD page: src/prd.md rendered with a table of contents
 md = markdown.Markdown(extensions=["tables", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2"}})
 prd_html = md.convert((ROOT / "src/prd.md").read_text())

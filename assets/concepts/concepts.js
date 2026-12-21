@@ -271,7 +271,7 @@
   }
 
   /* ---------- Shell ---------- */
-  const brand = `<a class="nc-brand" href="#">${N.wordmark}</a>`;
+  const brand = `<a class="nc-brand" href="${/^\/v3(\/|$)/.test(location.pathname) ? '/v3/' : '#'}">${N.wordmark}</a>`;
   const NAV = [
     { id: 'dashboard', label: 'Home', icon: 'home' },
     { id: 'trade', label: 'Trade', icon: 'trade' },
@@ -282,7 +282,11 @@
   ];
   const TABBAR = ['dashboard', 'trade', 'invest', 'earn', 'portfolio'];
   // Links stay inside the same concept variation letter so the client can click around one style
+  // V3 = the chosen concept per page, served under /v3/. Inside V3 every link stays in V3.
+  const V3 = { dashboard: '/v3/', trade: '/v3/stocks', stocks: '/v3/stocks', invest: '/v3/invest', earn: '/v3/earn', portfolio: '/v3/portfolio', profile: '/v3/profile' };
+  const inV3 = /^\/v3(\/|$)/.test(location.pathname);
   function href(id, v) {
+    if (inV3) return V3[id] || '#';
     const page = PAGES.find(p => p.id === id);
     if (!page) return '#';
     return `/concepts/${id}/${page.variations.some(x => x.id === v) ? v : page.variations[0].id}/`;
@@ -338,7 +342,7 @@
     if (cb) cb.addEventListener('click', () => { html.classList.toggle('nc-collapsed'); try { localStorage.setItem('nc.side.collapsed', html.classList.contains('nc-collapsed') ? '1' : '0'); } catch (e) { } sync(); });
     const meta = PAGES.find(p => p.id === o.page);
     const vm = meta && meta.variations.find(x => x.id === v);
-    if (vm) document.body.insertAdjacentHTML('beforeend', `<div class="nc-tag">${meta.name} · ${v.toUpperCase()} · ref. ${esc(vm.ref)}<a href="/concepts/view/?page=${meta.id}&v=${v}">Compare</a><button class="x" aria-label="Hide label" onclick="this.parentNode.remove()">${icon('close', 14)}</button></div>`);
+    if (vm && !inV3) document.body.insertAdjacentHTML('beforeend', `<div class="nc-tag">${meta.name} · ${v.toUpperCase()} · ref. ${esc(vm.ref)}<a href="/concepts/view/?page=${meta.id}&v=${v}">Compare</a><button class="x" aria-label="Hide label" onclick="this.parentNode.remove()">${icon('close', 14)}</button></div>`);
     document.addEventListener('click', e => {
       const d = e.target.closest('[data-deposit]');
       if (d) { e.preventDefault(); depositSheet(); }
@@ -357,5 +361,5 @@
       </div>`);
   }
 
-  window.NC = { N, icon, fmt, esc, user, products, balance, holdings, activity, ACT_ICON, deals, dealCats, myInvestments, vaults, earnPositions, pnlSeries, PAGES, ONBOARDING, coin, mark, money, pct, cls, area, spark, bars, donut, allocBar, sheet, toast, shell, href, tickerHtml, brand, depositSheet, series: S };
+  window.NC = { inV3, N, icon, fmt, esc, user, products, balance, holdings, activity, ACT_ICON, deals, dealCats, myInvestments, vaults, earnPositions, pnlSeries, PAGES, ONBOARDING, coin, mark, money, pct, cls, area, spark, bars, donut, allocBar, sheet, toast, shell, href, tickerHtml, brand, depositSheet, series: S };
 })();

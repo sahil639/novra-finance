@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio · Novra V3</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .pa { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+  .pa-main, .pa-rail { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .pa-rail { position: sticky; top: 80px; gap: 16px; }
+  .pa-head .nc-big { font-size: 56px; line-height: 60px; }
+  .pa-chart { position: relative; height: 280px; margin-top: 16px; touch-action: pan-y; cursor: crosshair; }
+  .pa-chart svg { display: block; width: 100%; }
+  .pa-chart .scrub { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--neutral3); pointer-events: none; display: none; }
+  .pa-chart .dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ink); border: 3px solid var(--accent1); pointer-events: none; display: none; }
+  .pa-chart.on .scrub, .pa-chart.on .dot { display: block; }
+  .pa-tfrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--surface3); padding-bottom: 12px; }
+  .pa-tf { display: flex; gap: 4px; }
+  .pa-tf button { height: 32px; padding: 0 14px; border-radius: var(--radius-full); font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral2); }
+  .pa-tf button:hover { color: var(--neutral1); }
+  .pa-tf button.active { background: var(--ink); color: var(--accent1); }
+  .pa-group { margin-top: 18px; }
+  .pa-group-h { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 12px; color: var(--neutral3); font-weight: var(--weight-medium); letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--surface3); }
+  .pa-group-h b { margin-left: auto; color: var(--neutral2); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
+  .pa-h { display: grid; grid-template-columns: minmax(0, 1fr) 96px 120px; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--surface3); }
+  .pa-h:hover { background: linear-gradient(90deg, transparent, var(--surface1-hovered), transparent); }
+  .pa-cash { padding: 22px; border-radius: 24px; }
+  .pa-cash .nc-big { font-size: 34px; line-height: 38px; }
+  .pa-alloc-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; }
+  .pa-alloc-row .bar { flex: 1; height: 6px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+  .pa-alloc-row .bar i { display: block; height: 100%; border-radius: 99px; }
+  .pa-alloc-row .nm { width: 108px; flex-shrink: 0; }
+  .pa-alloc-row b { width: 44px; text-align: right; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+  .pa-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 99px; background: var(--surface2); }
+  .pa-seg button { height: 26px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: var(--weight-medium); color: var(--neutral2); }
+  .pa-seg button.active { background: var(--surface1); color: var(--neutral1); box-shadow: var(--shadow-short); }
+  .pa-pend { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; }
+  .pa-pend + .pa-pend { border-top: 1px solid var(--surface3); }
+  .pa-pend .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--warning-secondary); color: var(--warning); flex-shrink: 0; }
+  .pa-hist { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--surface3); }
+  .pa-hist .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); flex-shrink: 0; }
+  .pa-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .pa-filters .nc-chips { max-width: 100%; }
+  .pa-filters select { height: 34px; border-radius: 99px; border: 1px solid var(--surface3); background: var(--surface1); padding: 0 12px; font: inherit; font-size: 13px; }
+  @media (max-width: 1180px) { .pa { grid-template-columns: minmax(0, 1fr); } .pa-rail { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .pa-rail > :first-child { grid-column: 1 / -1; } }
+  @media (max-width: 767px) {
+    .pa { gap: 24px; } .pa-main { gap: 24px; }
+    .pa-rail { display: flex; }
+    .pa-head .nc-big { font-size: 40px; line-height: 44px; }
+    .pa-chart { height: 200px; margin: 12px -16px 0; }
+    .pa-tfrow { flex-direction: column; align-items: stretch; }
+    .pa-tf { justify-content: space-between; }
+    .pa-tf button { padding: 0 10px; }
+    .pa-h { grid-template-columns: minmax(0, 1fr) auto; }
+    .pa-h .sp { display: none; }
+    .pa-filters { width: 100%; }
+    .pa-filters .nc-chips { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  const { icon, user, products, balance, pnlSeries, activity, ACT_ICON, coin, mark, money, pct, cls, area, spark, esc, href, toast, series } = NC;
+  const v = 'a';
+  const main = NC.shell({ page: 'portfolio', v, title: 'Portfolio', shell: 'sidebar', mobileTitle: 'Portfolio' });
+
+  /* Positions across venues. Values per product add up to the product totals in NC.products. */
+  const P = [
+    { c: 'btc', name: 'Bitcoin', sym: 'BTC', product: 'Trade', venue: 'Hyperliquid', size: '0.0912 BTC', value: 8884.02, pnl: 612.40, cls: 'Crypto' },
+    { c: 'eth', name: 'Ethereum', sym: 'ETH', product: 'Trade', venue: 'Hyperliquid', size: '1.42 ETH', value: 5152.33, pnl: -88.20, cls: 'Crypto' },
+    { c: 'sol', name: 'SOL-PERP', sym: 'Short · 3x', product: 'Trade', venue: 'Hyperliquid', size: '20 SOL', value: 450.00, pnl: 140.60, cls: 'Crypto', perp: 'Liq. $281.20' },
+    { c: 'gold', name: 'XAU-PERP', sym: 'Long · 5x', product: 'Trade', venue: 'Trade.xyz', size: '0.4 oz', value: 334.05, pnl: 69.92, cls: 'Commodities', perp: 'Liq. $2,140.80' },
+    { c: 'nvidia', name: 'NVIDIA', sym: 'NVDAon', product: 'Stocks', venue: 'Ondo', size: '24 shares', value: 3412.32, pnl: 402.10, cls: 'Stocks & ETFs' },
+    { c: 'apple', name: 'Apple', sym: 'AAPLon', product: 'Stocks', venue: 'Ondo', size: '14 shares', value: 3402.14, pnl: 95.30, cls: 'Stocks & ETFs' },
+    { c: 'tesla', name: 'Tesla', sym: 'TSLAon', product: 'Stocks', venue: 'Ondo', size: '6 shares', value: 2142.54, pnl: -61.80, cls: 'Stocks & ETFs' },
+    { c: 'spx', name: 'S&P 500 ETF', sym: 'SPYon', product: 'Stocks', venue: 'Ondo', size: '1.1336 shares', value: 683.75, pnl: 12.40, cls: 'Stocks & ETFs' },
+    { m: 'TM', name: 'Total US Market Index Fund', sym: 'Index fund', product: 'Invest', venue: 'Atlas', size: '$5,000 in', value: 5412.30, pnl: 412.30, cls: 'Funds' },
+    { m: 'HT', name: 'Harbor 6-Month Treasury Note', sym: 'mTBILL', product: 'Invest', venue: 'Midas', size: '$3,000 in', value: 3000.00, pnl: 0, cls: 'Fixed income', pending: true },
+    { m: 'CM', name: 'Cedar Municipal Bond Ladder', sym: 'Bonds', product: 'Invest', venue: 'Northfield', size: '$2,800 in', value: 2867.82, pnl: 67.82, cls: 'Fixed income' },
+    { c: 'usdc', name: 'Stable USDC Vault', sym: '7.00% fixed', product: 'Earn', venue: 'Novra × Midas', size: '$4,000 in', value: 4062.18, pnl: 62.18, cls: 'Stable yield' },
+    { c: 'usdc', name: 'Delta-Neutral Yield', sym: '9.10% APY', product: 'Earn', venue: 'Novra Strategies', size: '$1,958.47 in', value: 1992.99, pnl: 34.52, cls: 'Stable yield' },
+  ];
+  const CLASSES = [
+    ['Crypto', 'var(--ink)'], ['Stocks & ETFs', '#7a9a00'], ['Fixed income', '#b9d82a'], ['Funds', '#5a7300'], ['Stable yield', 'var(--accent1)'], ['Commodities', '#e0c35a'], ['Cash', '#c9c9c1'],
+  ].map(([name, color]) => ({ name, color, value: name === 'Cash' ? products[4].value : P.filter(p => p.cls === name).reduce((a, p) => a + p.value, 0) }));
+  CLASSES.forEach(c => { c.pct = c.value / balance.total * 100; });
+  CLASSES.sort((a, b) => b.value - a.value);
+
+  const markOf = p => p.c ? coin(p.c) : mark(p.m, 'ink');
+  let n = 0;
+  const holdRow = p => `<a class="pa-h" href="#" data-pos>
+      <span class="row gap-12" style="min-width:0">${markOf(p)}<span class="col" style="min-width:0"><b class="t-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</b><span class="t-caption n2">${esc(p.sym)} · ${esc(p.size)}${p.perp ? ' · ' + p.perp : ''}</span></span></span>
+      <span class="sp">${p.pending ? '<span class="nc-pill warn">Pending</span>' : spark(series(40 + (n++), 24, 100, p.pnl / p.value * 100, 1.2), 96, 30)}</span>
+      <span class="col" style="align-items:flex-end"><b class="t-label num">${money(p.value)}</b><span class="t-caption ${cls(p.pnl)}">${p.pnl ? money(p.pnl, { sign: true }) + ' · ' + pct(p.pnl / (p.value - p.pnl) * 100) : '—'}</span></span></a>`;
+  const groups = ['Trade', 'Stocks', 'Invest', 'Earn'].map(g => {
+    const rows = P.filter(p => p.product === g), sub = products.find(x => x.name === g);
+    return `<div class="pa-group"><div class="pa-group-h">${icon(sub.icon, 14)}${g} <span style="text-transform:none;letter-spacing:0">· ${esc(sub.venue)}</span><b>${money(sub.value)}</b></div>${rows.map(holdRow).join('')}</div>`;
+  }).join('') + `<div class="pa-group"><div class="pa-group-h">${icon('wallet', 14)}Cash <span style="text-transform:none;letter-spacing:0">· USDC wallet</span><b>${money(products[4].value)}</b></div>
+    ${holdRow({ c: 'usdc', name: 'USDC on Arbitrum', sym: 'Ready to deploy', product: 'Cash', size: '5,219.18 USDC', value: 5219.18, pnl: 0 })}
+    ${holdRow({ c: 'usdc', name: 'USDC bridging', sym: 'Base → Arbitrum', product: 'Cash', size: '1,200.00 USDC', value: 1200, pnl: 0, pending: true })}</div>`;
+
+  const histRow = a => `<div class="pa-hist" data-p="${esc(a.product)}"><span class="ic">${a.coin ? coin(a.coin, 'sm') : icon(ACT_ICON[a.kind] || 'activity', 16)}</span>
+      <span class="col grow" style="min-width:0"><span class="row gap-8"><b class="t-label">${esc(a.title)}</b>${a.status === 'pending' ? '<span class="nc-pill warn">Pending</span>' : a.status === 'failed' ? '<span class="nc-pill bad">Failed</span>' : ''}</span><span class="t-small n2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a.sub)}</span></span>
+      <span class="col" style="align-items:flex-end"><b class="t-label num ${a.amount > 0 ? 'up' : ''}">${a.amount ? money(a.amount, { sign: true }) : '—'}</b><span class="t-caption n3">${esc(a.when)}</span></span></div>`;
+
+  main.innerHTML = `<div class="pa">
+    <div class="pa-main">
+      <section class="pa-head">
+        <div class="t-small n2">Total balance</div>
+        <div class="nc-big" data-val>${money(balance.total, { split: true })}</div>
+        <div class="t-small mt-4" data-chg></div>
+        <div class="pa-chart" data-chart><div data-svg></div><span class="scrub" data-scrub></span><span class="dot" data-dot></span></div>
+        <div class="pa-tfrow"><div class="pa-tf" role="tablist" aria-label="Time range">${Object.keys(pnlSeries).map(k => `<button class="${k === '1M' ? 'active' : ''}" data-tf="${k}" role="tab">${k}</button>`).join('')}</div>
+          <span class="t-small n2">All-time PnL <b class="up">${money(balance.pnl, { sign: true })} (${pct(balance.pnlPct)})</b></span></div>
+      </section>
+      <section class="pa-rail pa-order-m" style="display:none;position:static"></section>
+      <section>
+        <div class="nc-sec-head"><h2>Holdings</h2><span class="t-small n2">${P.length + 2} positions across 5 venues</span></div>
+        ${groups}
+      </section>
+      <section>
+        <div class="nc-sec-head wrap"><h2>History</h2>
+          <div class="pa-filters"><div class="nc-chips">${['All', 'Trade', 'Stocks', 'Invest', 'Earn', 'Wallet'].map((c, i) => `<button class="nc-chip ${i ? '' : 'active'}" data-hf="${c}">${c}</button>`).join('')}</div>
+          <select aria-label="Date range" data-range><option>Last 30 days</option><option>Last 7 days</option><option>This year</option><option>All time</option></select>
+          <button class="nc-btn ghost sm" data-csv>${icon('arrowDown', 14)}Export CSV</button></div></div>
+        <div data-hist>${activity.map(histRow).join('')}</div>
+      </section>
+    </div>
+    <aside class="pa-rail" data-rail>
+      <section class="nc-card nc-ink pa-cash">
+        <div class="row between"><span class="t-small muted">Available to deploy</span><span class="nc-pill lime">USDC</span></div>
+        <div class="nc-big mt-8">${money(balance.available, { split: true })}</div>
+        <div class="t-small muted mt-4">${pct(balance.available / balance.total * 100, 1).slice(1)} of your balance is idle. 1,200 USDC is still bridging.</div>
+        <div class="row gap-8 mt-16"><button class="nc-btn lime grow" data-deposit>${icon('plus', 16)}Deposit</button><a class="nc-btn grow" style="background:var(--ink-raised);color:var(--on-ink)" href="${href('earn', v)}">Earn 7% on it</a></div>
+      </section>
+      <section class="nc-card pad">
+        <div class="nc-sec-head"><h2>Allocation</h2><div class="pa-seg" role="tablist"><button class="active" data-al="prod">Product</button><button data-al="class">Asset class</button></div></div>
+        <div data-alloc></div>
+      </section>
+      <section class="nc-card pad">
+        <div class="nc-sec-head"><h2>Pending</h2><span class="nc-pill warn">3</span></div>
+        <div class="pa-pend"><span class="ic">${icon('invest', 16)}</span><span class="col grow"><b class="t-label-sm">Invest request · $3,000</b><span class="t-caption n2">Harbor 6-Month Treasury Note · expected Dec 17</span></span></div>
+        <div class="pa-pend"><span class="ic">${icon('globe', 16)}</span><span class="col grow"><b class="t-label-sm">Bridge · 1,200 USDC</b><span class="t-caption n2">Base → Arbitrum via LI.FI · about 2 min</span><div class="nc-bar mt-8" style="height:4px"><i style="width:72%;background:var(--ink)"></i></div></span></div>
+        <div class="pa-pend"><span class="ic" style="background:var(--accent2-solid);color:var(--accent-text)">${icon('clock', 16)}</span><span class="col grow"><b class="t-label-sm">Vault matures in 61 days</b><span class="t-caption n2">Stable USDC Vault · $4,069.04 at maturity</span></span></div>
+      </section>
+    </aside>
+  </div>`;
+
+  // Mobile: show cash + allocation + pending right after the chart
+  const mq = matchMedia('(max-width: 767px)');
+  const rail = main.querySelector('[data-rail]'), slot = main.querySelector('.pa-order-m');
+  function place() { if (mq.matches) { slot.style.display = 'flex'; slot.append(...rail.children); rail.style.display = 'none'; } else { rail.append(...slot.children); rail.style.display = ''; slot.style.display = 'none'; } }
+  mq.addEventListener('change', place); place();
+
+  /* Chart with scrub */
+  let tf = '1M';
+  const chartEl = main.querySelector('[data-chart]');
+  const valEl = main.querySelector('[data-val]'), chgEl = main.querySelector('[data-chg]');
+  const H = () => chartEl.clientHeight;
+  const label = { '1D': 'today', '1W': 'past week', '1M': 'past month', '1Y': 'past year', 'All': 'all time' };
+  function setChange(d, i) {
+    const first = d[0], cur = d[i === undefined ? d.length - 1 : i], ch = cur - first;
+    valEl.innerHTML = money(cur, { split: true });
+    chgEl.innerHTML = `<span class="${cls(ch)}">${ch >= 0 ? '▲' : '▼'} ${money(Math.abs(ch))} (${pct(ch / first * 100)})</span> <span class="n2">${i === undefined ? label[tf] : 'at this point'}</span>`;
+  }
+  function draw() {
+    const d = pnlSeries[tf];
+    chartEl.querySelector('[data-svg]').innerHTML = area(d, { color: '#0b0b0a', fill: '#dcff34', fillOpacity: 0.55, height: H(), label: 'Balance over ' + label[tf], dot: false });
+    setChange(d);
+  }
+  chartEl.addEventListener('pointermove', e => {
+    const d = pnlSeries[tf], r = chartEl.getBoundingClientRect(), n = d.length;
+    const i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1))));
+    const min = Math.min(...d), max = Math.max(...d), pad = (max - min) * 0.1 || 1, h = H();
+    const x = i / (n - 1) * r.width, y = h - 4 - ((d[i] - min + pad) / (max - min + 2 * pad)) * (h - 8);
+    chartEl.classList.add('on');
+    main.querySelector('[data-scrub]').style.left = x + 'px';
+    const dot = main.querySelector('[data-dot]'); dot.style.left = x + 'px'; dot.style.top = y + 'px';
+    setChange(d, i);
+  });
+  chartEl.addEventListener('pointerleave', () => { chartEl.classList.remove('on'); setChange(pnlSeries[tf]); });
+  addEventListener('resize', draw);
+  draw();
+
+  /* Allocation */
+  const prodParts = products;
+  function alloc(kind) {
+    const parts = kind === 'prod' ? prodParts : CLASSES;
+    main.querySelector('[data-alloc]').innerHTML = parts.map(p => `<div class="pa-alloc-row"><span class="nm">${esc(p.name)}</span><span class="bar"><i style="width:${p.pct}%;background:${p.color}"></i></span><b>${p.pct.toFixed(1)}%</b></div>`).join('')
+      + `<div class="t-caption n3 mt-8">${kind === 'prod' ? 'Trade, Stocks, Invest, Earn and idle cash' : 'Perps counted at margin + unrealised PnL'}</div>`;
+  }
+  alloc('prod');
+
+  /* History CSV */
+  function csv() {
+    const rows = [['Date', 'Type', 'Detail', 'Product', 'Amount (USD)', 'Status']].concat(activity.map(a => [a.when, a.title, a.sub, a.product, a.amount.toFixed(2), a.status]));
+    const blob = new Blob([rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'novra-history.csv'; a.click();
+    toast('History exported as CSV');
+  }
+
+  main.addEventListener('click', e => {
+    const t = e.target.closest('[data-tf]');
+    if (t) { tf = t.dataset.tf; main.querySelectorAll('[data-tf]').forEach(b => b.classList.toggle('active', b === t)); draw(); }
+    const al = e.target.closest('[data-al]');
+    if (al) { main.querySelectorAll('[data-al]').forEach(b => b.classList.toggle('active', b === al)); alloc(al.dataset.al); }
+    const hf = e.target.closest('[data-hf]');
+    if (hf) { main.querySelectorAll('[data-hf]').forEach(b => b.classList.toggle('active', b === hf)); main.querySelectorAll('[data-hist] .pa-hist').forEach(r => { r.style.display = hf.dataset.hf === 'All' || r.dataset.p === hf.dataset.hf ? '' : 'none'; }); }
+    if (e.target.closest('[data-csv]')) csv();
+    if (e.target.closest('[data-pos]')) { e.preventDefault(); toast('Opens the position detail'); }
+  });
+})();
+</script>
+</body>
+</html>

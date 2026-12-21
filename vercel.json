@@ -13,16 +13,6 @@
       "permanent": false
     },
     {
-      "source": "/v3",
-      "destination": "/v1/",
-      "permanent": false
-    },
-    {
-      "source": "/v3/:path*",
-      "destination": "/v1/:path*",
-      "permanent": false
-    },
-    {
       "source": "/trade",
       "destination": "/v1/trade",
       "permanent": false

@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stocks · Novra V3</title>
+<link rel="icon" href="/novra/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&family=Inter:wght@400..600&display=swap">
+<link rel="stylesheet" href="/assets/novra.css">
+<link rel="stylesheet" href="/assets/concepts/concepts.css">
+<style>
+  .sk-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: 24px; align-items: start; }
+  .sk-side { position: sticky; top: 16px; }
+  .sk-num { font-family: var(--font-display); font-weight: var(--weight-medium); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .sk-sym { font-weight: var(--weight-medium); }
+  .sk-sess { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: var(--weight-medium); line-height: 1.1; }
+  .sk-sess i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .sk-sess.open { background: var(--success-secondary); color: var(--success); }
+  .sk-sess.open i { box-shadow: 0 0 0 3px rgba(46,116,23,.16); animation: sk-pulse 2s infinite; }
+  .sk-sess.closed { background: var(--surface2); color: var(--neutral2); }
+  .sk-sess.pre { background: var(--warning-secondary); color: var(--warning); }
+  .sk-sess small { font-weight: var(--weight-regular, 400); opacity: .8; font-size: 12px; }
+  @keyframes sk-pulse { 50% { box-shadow: 0 0 0 6px rgba(46,116,23,0); } }
+
+  /* Hero + market summary */
+  .sk-hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; }
+  .sk-promo { padding: 28px; border-radius: 28px; position: relative; overflow: hidden; isolation: isolate; }
+  .sk-promo::after { content: ""; position: absolute; z-index: -1; right: -90px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(220,255,52,.45), transparent 62%); }
+  .sk-promo h2 { font-family: var(--font-display); font-size: 32px; line-height: 36px; letter-spacing: -0.035em; font-weight: var(--weight-medium); max-width: 560px; margin-top: 18px; }
+  .sk-promo h2 span { color: var(--on-ink-muted); }
+  .sk-promo p { max-width: 520px; margin-top: 10px; }
+  .sk-promo .nc-pill { background: var(--ink-raised); color: var(--on-ink); }
+  .sk-pstats { display: flex; gap: 28px; margin-top: 22px; flex-wrap: wrap; }
+  .sk-pstats b { display: block; font-family: var(--font-display); font-size: 20px; letter-spacing: -0.02em; font-weight: var(--weight-medium); }
+  .sk-mine { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .sk-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sk-idxc { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .sk-idxc .nc-spark { width: 100%; margin-top: 8px; }
+  .sk-movers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sk-movers > div { padding: 14px 18px 8px; }
+  .sk-movers > div + div { border-left: 1px solid var(--surface3); }
+  .sk-mrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; width: 100%; text-align: left; }
+  .sk-mrow:hover .sk-sym { text-decoration: underline; }
+  .sk-mtabs { display: none; }
+
+  /* Discovery */
+  .sk-trend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sk-tcard { padding: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; transition: transform var(--duration), box-shadow var(--duration); }
+  .sk-tcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-large); }
+  .sk-colls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .sk-coll { padding: 16px; border-radius: 20px; text-align: left; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--surface3); background: var(--surface1); transition: border-color var(--duration); }
+  .sk-coll:hover, .sk-coll.active { border-color: var(--neutral1); }
+  .sk-coll.active { box-shadow: 0 0 0 3px var(--accent2); }
+  .sk-new { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  .sk-new .nc-row { padding: 12px 0; }
+  .sk-new .nc-row + .nc-row { border-top: 0; }
+  .sk-new > a { border-top: 1px solid var(--surface3); }
+
+  /* All tokens */
+  .sk-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sk-find { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: var(--radius-full); background: var(--surface1); border: 1px solid var(--surface3); color: var(--neutral3); }
+  .sk-find input { border: 0; outline: none; background: none; font: inherit; font-size: 13px; width: 170px; color: var(--neutral1); }
+  .sk-sel { height: 34px; padding: 0 30px 0 14px; border-radius: var(--radius-full); border: 1px solid var(--surface3); background: var(--surface1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M18 9s-4.4 6-6 6-6-6-6-6' fill='none' stroke='%236b6b66' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; font: inherit; font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral1); }
+  .sk-sorts .nc-chip { border: 0; background: var(--surface2); }
+  .sk-sorts .nc-chip.active { background: var(--ink); color: var(--on-ink); }
+  .sk-star { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--neutral3); }
+  .sk-star:hover { background: var(--surface2); color: var(--neutral1); }
+  .sk-star.on { color: #e0a800; }
+  .sk-star.on svg path { fill: currentColor; }
+  .sk-table td { padding-top: 12px; padding-bottom: 12px; }
+  .sk-table tbody tr { cursor: pointer; }
+  .sk-name { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+  .sk-name .sk-avail span { font-size: 10px; padding: 1px 6px; }
+  .sk-name .t-caption { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .sk-tag { font-size: 10px; font-weight: var(--weight-medium); letter-spacing: .02em; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--surface3); color: var(--neutral2); text-transform: uppercase; }
+  .sk-avail { display: inline-flex; gap: 4px; }
+  .sk-avail span { font-size: 11px; font-weight: var(--weight-medium); padding: 2px 7px; border-radius: 6px; background: var(--surface2); color: var(--neutral2); }
+  .sk-avail span.off { background: none; color: var(--neutral3); text-decoration: line-through; }
+  .sk-mlist { display: none; }
+  .sk-lrow { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .sk-lrow + .sk-lrow { border-top: 1px solid var(--surface3); }
+  .sk-skel { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--surface2), var(--surface3-solid), var(--surface2)); background-size: 200% 100%; animation: sk-shim 1.2s infinite linear; }
+  @keyframes sk-shim { to { background-position: -200% 0; } }
+  .sk-state { padding: 40px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .sk-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 18px; }
+  .sk-banner.warn { background: var(--warning-secondary); color: var(--warning); }
+  .sk-banner.info { background: var(--surface2); color: var(--neutral2); }
+  .sk-banner.bad { background: var(--critical-secondary); color: var(--critical); }
+  .sk-banner b { color: inherit; }
+
+  /* Token page */
+  .sk-back { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--neutral2); font-weight: var(--weight-medium); }
+  .sk-back:hover { color: var(--neutral1); }
+  .sk-th { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .sk-th > .nc-coin { width: 76px; height: 76px; }
+  .sk-th h2 { font-family: var(--font-display); font-size: 30px; line-height: 36px; letter-spacing: -0.03em; font-weight: var(--weight-medium); }
+  .sk-th h2 span { font-size: 18px; color: var(--neutral2); letter-spacing: -0.01em; margin-left: 6px; }
+  .sk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .sk-stat { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .sk-stat .sk-num { font-size: 28px; line-height: 34px; }
+  .sk-stat .foot { margin-top: auto; padding-top: 6px; font-size: 11px; color: var(--neutral3); text-align: right; }
+  .sk-chartc { padding: 18px 18px 12px; margin-top: 12px; }
+  .sk-chart { position: relative; height: 300px; margin-top: 12px; margin-right: 64px; cursor: crosshair; }
+  .sk-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .sk-ctag { position: absolute; right: -64px; transform: translateY(-50%); font-size: 11px; font-weight: var(--weight-medium); padding: 2px 6px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sk-ctag.last { background: var(--success); color: #fff; }
+  .sk-ctag.last.neg { background: var(--critical); }
+  .sk-ctag.base { background: var(--surface2); color: var(--neutral2); }
+  .sk-ctag em { font-style: normal; opacity: .75; margin-right: 4px; }
+  .sk-axis { display: flex; justify-content: space-between; margin: 8px 64px 0 0; font-size: 11px; color: var(--neutral3); }
+  .sk-hv { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--neutral3); pointer-events: none; display: none; }
+  .sk-hd { position: absolute; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--surface1); background: var(--neutral1); transform: translate(-50%, -50%); pointer-events: none; display: none; box-shadow: var(--shadow-short); }
+  .sk-ht { position: absolute; top: -6px; transform: translate(-50%, -100%); padding: 4px 8px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font-size: 11px; white-space: nowrap; pointer-events: none; display: none; font-variant-numeric: tabular-nums; }
+  .sk-chart:hover .sk-hv, .sk-chart:hover .sk-hd, .sk-chart:hover .sk-ht { display: block; }
+  .sk-ttabs { margin-top: 24px; }
+  .sk-pane { margin-top: 16px; }
+  .sk-bal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sk-kgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+  .sk-kgrid .nc-kv { border-bottom: 1px solid var(--surface3); padding: 10px 0; }
+  .sk-book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .sk-brow { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 4px 12px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .sk-brow > i { position: absolute; top: 1px; bottom: 1px; right: 0; border-radius: 4px; z-index: 0; }
+  .sk-brow > span { position: relative; z-index: 1; }
+  .sk-brow > span + span { text-align: right; }
+  .sk-brow.h { color: var(--neutral3); font-size: 11px; }
+  .sk-spread { display: flex; justify-content: space-between; padding: 8px 12px; margin: 4px 0; background: var(--surface2); border-radius: 8px; font-size: 12px; }
+
+  /* Order panel */
+  .sk-order { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .sk-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: var(--radius-full); background: var(--surface2); }
+  .sk-mode button { height: 34px; border-radius: var(--radius-full); font-weight: var(--weight-medium); font-size: 13px; color: var(--neutral2); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .sk-mode button.active { background: var(--surface1); color: var(--neutral1); box-shadow: var(--shadow-short); }
+  .sk-mode button[disabled] { opacity: .45; cursor: not-allowed; }
+  .sk-sides { display: flex; gap: 6px; }
+  .sk-sides button { height: 34px; padding: 0 14px; border-radius: var(--radius-full); font-weight: var(--weight-medium); font-size: 14px; color: var(--neutral2); }
+  .sk-sides button.active { background: var(--surface2); color: var(--neutral1); }
+  .sk-sides button.active.buy { background: var(--success-secondary); color: var(--success); }
+  .sk-sides button.active.sell { background: var(--critical-secondary); color: var(--critical); }
+  .sk-otype { display: flex; gap: 14px; margin-left: auto; }
+  .sk-otype button { font-size: 13px; font-weight: var(--weight-medium); color: var(--neutral3); padding: 6px 0; border-bottom: 2px solid transparent; }
+  .sk-otype button.active { color: var(--neutral1); border-bottom-color: var(--neutral1); }
+  .sk-otype button[disabled] { opacity: .45; cursor: not-allowed; }
+  .sk-box { padding: 12px 14px; border-radius: 16px; background: var(--surface2); border: 1px solid transparent; display: flex; flex-direction: column; gap: 6px; }
+  .sk-box:focus-within { background: var(--surface1); border-color: var(--neutral1); box-shadow: 0 0 0 3px var(--accent2); }
+  .sk-box.ro { background: var(--surface1); border-color: var(--surface3); }
+  .sk-box input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; outline: none; font-family: var(--font-display); font-size: 28px; line-height: 34px; letter-spacing: -0.02em; color: var(--neutral1); font-variant-numeric: tabular-nums; }
+  .sk-box input.sm { font-size: 18px; line-height: 24px; }
+  .sk-box .big { font-family: var(--font-display); font-size: 28px; line-height: 34px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .sk-asset { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 4px; border-radius: var(--radius-full); background: var(--surface1); border: 1px solid var(--surface3); font-weight: var(--weight-medium); font-size: 13px; flex-shrink: 0; }
+  .sk-box .sk-asset { background: var(--surface1); }
+  .sk-unit { font-size: 11px; font-weight: var(--weight-medium); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--surface3); color: var(--neutral2); background: var(--surface1); }
+  .sk-unit:hover { color: var(--neutral1); }
+  .sk-flip { align-self: center; width: 32px; height: 32px; margin: -18px 0; z-index: 1; border-radius: 10px; border: 3px solid var(--surface1); background: var(--surface2); display: grid; place-items: center; color: var(--neutral2); }
+  .sk-fees { border-top: 1px dashed var(--surface3-solid); padding-top: 8px; }
+  .sk-fees .nc-kv { padding: 3px 0; font-size: 12px; }
+  .sk-fees .nc-kv.tot { border-top: 1px solid var(--surface3); margin-top: 4px; padding-top: 7px; font-size: 13px; }
+  .sk-err { font-size: 12px; color: var(--critical); display: flex; gap: 6px; align-items: flex-start; }
+  .sk-fine { font-size: 11px; line-height: 15px; color: var(--neutral3); }
+  .sk-lev { display: flex; flex-direction: column; gap: 6px; }
+  .sk-lev input[type=range] { width: 100%; accent-color: var(--ink); }
+  .sk-levticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--neutral3); }
+  .sk-tpsl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sk-tpsl .sk-box { padding: 8px 12px; border-radius: 12px; }
+  .sk-pick { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 14px; border: 1px solid var(--surface3); width: 100%; text-align: left; }
+  .sk-pick:hover { background: var(--surface2); }
+  .sk-acct { padding: 14px 16px; margin-top: 12px; }
+
+  /* Sheets */
+  .sk-sign { padding: 14px; border-radius: 16px; background: var(--accent2-solid); border: 1px solid rgba(90,115,0,.18); font-size: 13px; line-height: 19px; }
+  .sk-sign b { font-weight: var(--weight-medium); }
+  .sk-steps { display: flex; flex-direction: column; gap: 0; margin-top: 16px; }
+  .sk-step { display: flex; gap: 12px; position: relative; padding-bottom: 18px; }
+  .sk-step:last-child { padding-bottom: 0; }
+  .sk-step::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 2px; background: var(--surface3); }
+  .sk-step:last-child::before { display: none; }
+  .sk-step .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--surface2); color: var(--neutral3); font-size: 12px; font-weight: var(--weight-medium); }
+  .sk-step.done .dot { background: var(--ink); color: var(--accent1); }
+  .sk-step.now .dot { background: var(--accent1); color: var(--on-accent); }
+  .sk-step.now .dot::after { content: ""; position: absolute; left: -3px; top: -3px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--neutral1); border-right-color: transparent; animation: sk-spin .9s linear infinite; box-sizing: border-box; }
+  .sk-step.fail .dot { background: var(--critical); color: #fff; }
+  @keyframes sk-spin { to { transform: rotate(360deg); } }
+  .sk-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 19px; padding: 12px; border-radius: 14px; background: var(--surface2); cursor: pointer; }
+  .sk-check input { margin-top: 3px; accent-color: var(--ink); width: 16px; height: 16px; flex-shrink: 0; }
+  .sk-net { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sk-net button { padding: 10px 12px; border-radius: 14px; border: 1px solid var(--surface3); text-align: left; display: flex; flex-direction: column; gap: 2px; }
+  .sk-net button.active { border-color: var(--neutral1); box-shadow: 0 0 0 3px var(--accent2); }
+  .sk-plist { max-height: 52vh; overflow: auto; margin: 8px -8px 0; }
+  .sk-plist button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 8px; border-radius: 12px; text-align: left; }
+  .sk-plist button:hover { background: var(--surface2); }
+  .sk-progress { height: 4px; border-radius: 4px; background: var(--surface2); overflow: hidden; margin-top: 14px; }
+  .sk-progress i { display: block; height: 100%; background: var(--ink); border-radius: 4px; transition: width var(--duration); }
+
+  .nc-sheet .sk-order { border: 0; padding: 0; background: none; }
+  /* Mobile trade bar */
+  .sk-mbar { display: none; }
+
+  @media (max-width: 1180px) {
+    .sk-wrap { grid-template-columns: minmax(0, 1fr); }
+    .sk-side { display: none; }
+    .sk-hero { grid-template-columns: minmax(0, 1fr); }
+    .sk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sk-mbar.on { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--surface1) 94%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--surface3); }
+    .sk-mbar .nc-btn { flex: 1; }
+    .sk-tokenpage { padding-bottom: 80px; }
+  }
+  @media (max-width: 767px) {
+    .sk-promo { padding: 20px; border-radius: 24px; }
+    .sk-promo h2 { font-size: 26px; line-height: 30px; margin-top: 14px; }
+    .sk-pstats { gap: 18px; margin-top: 16px; } .sk-pstats b { font-size: 17px; }
+    .sk-idx, .sk-trend { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; scroll-snap-type: x mandatory; }
+    .sk-idx::-webkit-scrollbar, .sk-trend::-webkit-scrollbar { display: none; }
+    .sk-idx > *, .sk-trend > * { flex: 0 0 158px; scroll-snap-align: start; }
+    .sk-trend > * { flex-basis: 200px; }
+    .sk-movers { grid-template-columns: minmax(0, 1fr); }
+    .sk-movers > div { display: none; padding-top: 4px; }
+    .sk-movers > div.m-on { display: block; }
+    .sk-movers > div + div { border-left: 0; }
+    .sk-movers > div > .nc-label { display: none; }
+    .sk-mtabs { display: flex; padding: 12px 18px 0; }
+    .sk-mtabs .nc-tf { width: 100%; } .sk-mtabs .nc-tf button { flex: 1; }
+    .sk-colls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .sk-coll { padding: 12px; border-radius: 16px; }
+    .sk-new { grid-template-columns: minmax(0, 1fr); }
+    .sk-tools .sk-sorts { width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; }
+    .sk-find { flex: 1; } .sk-find input { width: 100%; }
+    .sk-table-wrap { display: none; } .sk-mlist { display: block; }
+    .sk-th { gap: 12px; align-items: flex-start; } .sk-th > .nc-coin { width: 56px; height: 56px; } .sk-pstats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+    .sk-th h2 { font-size: 22px; line-height: 28px; } .sk-th h2 span { font-size: 15px; display: block; margin: 0; }
+    .sk-stat { padding: 12px 14px; } .sk-stat .sk-num { font-size: 20px; line-height: 26px; }
+    .sk-chartc { padding: 14px 12px 10px; }
+    .sk-chart { height: 220px; margin-right: 56px; } .sk-ctag { right: -56px; } .sk-axis { margin-right: 56px; }
+    .sk-bal, .sk-book { grid-template-columns: minmax(0, 1fr); }
+    .sk-kgrid { grid-template-columns: minmax(0, 1fr); }
+    .sk-mbar.on { bottom: calc(66px + env(safe-area-inset-bottom)); padding: 10px 16px; border-top: 1px solid var(--surface3); }
+    .sk-tokenpage { padding-bottom: 72px; }
+    .sk-ttabs { overflow-x: auto; scrollbar-width: none; }
+  }
+</style>
+</head>
+<body>
+<script src="/assets/data.js"></script>
+<script src="/assets/core.js"></script>
+<script src="/assets/concepts/concepts.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { icon, esc, fmt, coin, money, pct, cls, spark, sheet, toast, user, N } = NC;
+  const Q = new URLSearchParams(location.search);
+
+  /* ---------------- Catalog (sample data) ---------------- */
+  const LOGO = { MSFT: 'microsoft', AMZN: 'amazon', JPM: 'jpmorgan', NVDA: 'nvidia', AAPL: 'apple', TSLA: 'tesla', GOOGL: 'google', META: 'meta', COIN: 'coinbase', SPY: 'spx', QQQ: 'ndx', GLD: 'gold', AMD: 'amd', PLTR: 'palantir', NFLX: 'netflix', HOOD: 'robinhood', UBER: 'uber', V: 'visa', SPOT: 'spotify', KO: 'cocacola', SHOP: 'shopify', US500: 'spx', US100: 'ndx', MA: 'mastercard', INTC: 'intel' };
+  const FULL = { NVDA: 'NVIDIA Corporation', AAPL: 'Apple Inc.', MSFT: 'Microsoft Corporation', TSLA: 'Tesla, Inc.', AMZN: 'Amazon.com, Inc.', GOOGL: 'Alphabet Inc. Class A', META: 'Meta Platforms, Inc.', JPM: 'JPMorgan Chase & Co.', COIN: 'Coinbase Global, Inc.' };
+  const EXTRA = [
+    { sym: 'AMD', name: 'Advanced Micro Devices', type: 'Stock', sector: 'Technology', price: 128.4, chg: 4.21, cap: 2.08e11, vol: 6.2e9 },
+    { sym: 'PLTR', name: 'Palantir Technologies', type: 'Stock', sector: 'Technology', price: 79.85, chg: 8.34, cap: 1.82e11, vol: 9.1e9, listed: 'Dec 16, 2026' },
+    { sym: 'NFLX', name: 'Netflix', type: 'Stock', sector: 'Communication', price: 912.3, chg: -1.04, cap: 3.9e11, vol: 3.2e9 },
+    { sym: 'HOOD', name: 'Robinhood Markets', type: 'Stock', sector: 'Financials', price: 41.27, chg: 5.66, cap: 3.6e10, vol: 2.4e9, listed: 'Dec 11, 2026' },
+    { sym: 'UBER', name: 'Uber Technologies', type: 'Stock', sector: 'Consumer', price: 64.18, chg: -0.88, cap: 1.35e11, vol: 1.9e9 },
+    { sym: 'V', name: 'Visa', type: 'Stock', sector: 'Financials', price: 316.42, chg: 0.22, cap: 6.1e11, vol: 1.4e9 },
+    { sym: 'SPOT', name: 'Spotify Technology', type: 'Stock', sector: 'Communication', price: 486.1, chg: 2.75, cap: 9.7e10, vol: 1.1e9, listed: 'Dec 2, 2026' },
+    { sym: 'KO', name: 'Coca-Cola', type: 'Stock', sector: 'Consumer', price: 62.35, chg: -0.14, cap: 2.68e11, vol: 9e8 },
+    { sym: 'SHOP', name: 'Shopify', type: 'Stock', sector: 'Technology', price: 112.66, chg: 3.12, cap: 1.45e11, vol: 1.6e9, listed: 'Dec 9, 2026' },
+    { sym: 'MA', name: 'Mastercard', type: 'Stock', sector: 'Financials', price: 527.9, chg: 0.41, cap: 4.9e11, vol: 1.2e9, listed: 'Nov 27, 2026' },
+    { sym: 'US500', name: 'US 500 Index', type: 'Index', sector: 'Index', price: 6042.1, chg: 0.54, cap: null, vol: 3.4e9, spot: false },
+    { sym: 'US100', name: 'US Tech 100 Index', type: 'Index', sector: 'Index', price: 21488.32, chg: 0.98, cap: null, vol: 2.1e9, spot: false },
+  ];
+  const DESC = {
+    NVDA: 'NVIDIA designs graphics processors and the data-centre chips, networking and software that power most AI training and inference today.',
+    AAPL: 'Apple makes the iPhone, Mac, iPad and wearables, and runs services such as the App Store, iCloud and Apple Pay.',
+    TSLA: 'Tesla builds electric vehicles, battery storage and solar products, and develops self-driving software.',
+    SPY: 'Tracks the S&P 500 index: 500 of the largest US companies, weighted by market value.',
+    QQQ: 'Tracks the Nasdaq-100: the 100 largest non-financial companies listed on Nasdaq.',
+    GLD: 'Holds physical gold bullion in vaults; each share follows the gold spot price, less fund expenses.',
+    US500: 'A perpetual contract that follows the S&P 500 index level. Perp only: there is no token to hold or withdraw.',
+    US100: 'A perpetual contract that follows the Nasdaq-100 index level. Perp only: there is no token to hold or withdraw.',
+  };
+  const POP = { NVDA: 98, TSLA: 92, AAPL: 90, SPY: 88, PLTR: 86, COIN: 80, META: 78, QQQ: 76, AMZN: 74, MSFT: 72, HOOD: 70, AMD: 68, GOOGL: 66, NFLX: 60, US500: 58, GLD: 55 };
+  const STOCKS = NovraData.stocks.map(s => Object.assign({}, s)).concat(EXTRA).map((s, i) => {
+    const h = [...s.sym].reduce((a, c) => a + c.charCodeAt(0), 0);
+    return Object.assign(s, {
+      full: FULL[s.sym] || s.name, token: s.sym + 'on', spot: s.spot !== false, perp: true,
+      maxLev: s.type === 'Stock' ? 5 : 10, listed: s.listed || null, pop: POP[s.sym] || 30 + (h % 25),
+      prev: s.price / (1 + s.chg / 100), risk: s.type === 'Index' || s.type === 'ETF' ? 'Medium' : (s.chg > 4 || ['TSLA', 'PLTR', 'COIN', 'HOOD'].includes(s.sym) ? 'High' : 'Medium'),
+      pe: s.type === 'Stock' ? 14 + (h % 60) : null, div: ['KO', 'JPM', 'V', 'MA', 'AAPL', 'MSFT', 'SPY'].includes(s.sym) ? ((h % 30) / 10 + 0.4) : null,
+      funding: 0.0035 + (h % 5) / 1000,
+      desc: DESC[s.sym] || `${FULL[s.sym] || s.name} is a US-listed ${s.type === 'ETF' ? 'exchange-traded fund' : s.sector.toLowerCase() + ' company'}. Each ${s.sym}on token is backed 1:1 by a share held by Ondo Global Markets' custodian.`,
+    });
+  });
+  const by = sym => STOCKS.find(s => s.sym === sym);
+  const logo = (s, size) => LOGO[s.sym] ? coin(LOGO[s.sym], size) : `<span class="nc-coin ${size || ''}" style="background:var(--ink);color:var(--accent1)">${esc(s.sym.slice(0, 2))}</span>`;
+  const shares = n => { const a = Math.abs(n); return a >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : a >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(0); };
+  const qty = n => n.toLocaleString('en-US', { maximumFractionDigits: n < 1 ? 6 : 4 });
+  const usd = n => fmt.usd(n);
+
+  const INDICES = [
+    { name: 'S&P 500', code: 'SPX', v: 6042.1, chg: 0.54 },
+    { name: 'Nasdaq 100', code: 'NDX', v: 21488.32, chg: 0.98 },
+    { name: 'Dow Jones', code: 'DJI', v: 43914.12, chg: -0.12 },
+    { name: 'VIX', code: 'VIX', v: 14.62, chg: -3.1 },
+  ];
+  const COLLS = [
+    { id: 'ai', name: 'AI & chips', syms: ['NVDA', 'AMD', 'PLTR', 'MSFT', 'GOOGL', 'META'] },
+    { id: 'mag7', name: 'Magnificent 7', syms: ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'NVDA', 'TSLA'] },
+    { id: 'crypto', name: 'Crypto economy', syms: ['COIN', 'HOOD', 'V', 'MA'] },
+    { id: 'etf', name: 'Index & gold ETFs', syms: ['SPY', 'QQQ', 'GLD', 'US500', 'US100'] },
+  ];
+
+  /* Session (G8, S1, S4). ?session=closed|pre|holiday to see the other modes */
+  const SESS = {
+    open: { k: 'open', label: 'Market open', sub: 'Regular · closes in 3h 12m', closed: false },
+    pre: { k: 'pre', label: 'Pre-market', sub: 'Opens in 42m · limit orders only', closed: true },
+    closed: { k: 'closed', label: 'Market closed', sub: 'Opens Mon 9:30 AM ET · in 1d 14h', closed: true },
+    holiday: { k: 'closed', label: 'Holiday', sub: 'Christmas Day · opens Dec 28', closed: true },
+  }[Q.get('session')] || null;
+  const SESSION = SESS || { k: 'open', label: 'Market open', sub: 'Regular · closes in 3h 12m', closed: false };
+  const sessPill = (small) => `<span class="sk-sess ${SESSION.k}"><i></i><span>${SESSION.label}${small ? '' : ` <small>· ${SESSION.sub}</small>`}</span></span>`;
+  const DSTATE = Q.get('state'); // loading | empty | error | stale | degraded (G6)
+
+  /* ---------------- Account (sample) ---------------- */
+  const FRESH = Q.has('new');
+  const acct = {
+    setup: !FRESH, usdc: FRESH ? 0 : 3250.4,
+    tokens: FRESH ? {} : { NVDA: 24, AAPL: 14, TSLA: 6, SPY: 2.5 },
+    cost: { NVDA: 118.4, AAPL: 221.9, TSLA: 368.2, SPY: 571.3 },
+    orders: FRESH ? [] : [
+      { id: 1, sym: 'AAPL', mode: 'Spot', side: 'Buy', type: 'Limit', price: 238.0, usd: 500, placed: 'Dec 18, 14:02' },
+      { id: 2, sym: 'NVDA', mode: 'Perp', side: 'Long', type: 'Limit', price: 136.5, usd: 2000, lev: 3, placed: 'Dec 18, 10:41' },
+    ],
+    positions: FRESH ? [] : [{ sym: 'TSLA', side: 'Long', size: 1800, entry: 349.2, lev: 3 }, { sym: 'US500', side: 'Short', size: 2500, entry: 6071.4, lev: 5 }],
+  };
+  let follows;
+  try { follows = new Set(JSON.parse(localStorage.getItem('nc.stocks.follow') || 'null') || ['NVDA', 'PLTR', 'SPY']); } catch (e) { follows = new Set(['NVDA', 'PLTR', 'SPY']); }
+  const saveFollows = () => { try { localStorage.setItem('nc.stocks.follow', JSON.stringify([...follows])); } catch (e) { } };
+
+  /* Fees (G3): venue fee at the user's rate, Novra fee shown separately, network cost */
+  const FEE = { spotVenue: 0.001, spotNovra: 0.0015, perpVenue: 0.00035, perpNovra: 0.0002, gas: 0.38, maxPos: 1e6 };
+
+  /* ---------------- State ---------------- */
+  const st = { sort: 'volume', type: 'All', sector: 'All', coll: null, q: '', followed: false, range: '1D', tab: 'balance', mover: 'up', loading: DSTATE !== 'empty' && DSTATE !== 'error', sym: 'NVDA' };
+  const ord = { mode: 'spot', side: 'buy', type: SESSION.closed ? 'limit' : 'market', unit: 'usd', amount: '', limit: '', lev: 2, tpsl: false, tp: '', sl: '' };
+
+  const main = NC.shell({ page: 'stocks', v: 'a', title: 'Stocks', shell: 'sidebar', mobileTitle: 'Stocks', wide: true });
+  const mbar = document.createElement('div'); mbar.className = 'sk-mbar'; document.body.appendChild(mbar);
+
+  /* ---------------- Charts ---------------- */
+  const RANGES = { '1D': [78, 1.4], '1W': [70, 1.6], '1M': [66, 1.8], '1Y': [80, 2.2], 'ALL': [90, 2.6] };
+  function rangePct(s, r) {
+    if (r === '1D') return s.chg;
+    const h = [...s.sym].reduce((a, c) => a + c.charCodeAt(0), 0);
+    const m = { '1W': 2.2, '1M': 6, '1Y': 34, 'ALL': 120 }[r];
+    return +(((h % 17) - 5) / 10 * m + m * 0.35 + (s.chg > 0 ? 1 : -1)).toFixed(2);
+  }
+  function seriesFor(s, r) { const [n, vol] = RANGES[r]; return N.series(s.sym + r, n, s.price, rangePct(s, r), vol); }
+  function timeLabel(r, i, n) {
+    if (r === '1D') { const m = 9 * 60 + 30 + Math.round(i * 390 / (n - 1)); const h = Math.floor(m / 60), mm = m % 60; return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; }
+    const days = { '1W': 4, '1M': 30, '1Y': 365, 'ALL': 365 * 5 }[r];
+    const d = new Date(2026, 11, 18); d.setDate(d.getDate() - Math.round((n - 1 - i) * days / (n - 1)));
+    return d.toLocaleDateString('en-US', r === '1Y' || r === 'ALL' ? { month: 'short', year: 'numeric' } : { weekday: r === '1W' ? 'short' : undefined, month: 'short', day: 'numeric' });
+  }
+  // Line split at the reference (prev close / period start): green above, red below, like Dinari
+  function splitLine(data, W, H, opt) {
+    const o = opt || {}, base = data[0], n = data.length;
+    const lo = Math.min(base, ...data), hi = Math.max(base, ...data), pad = (hi - lo) * (o.pad || 0.12) || 1;
+    const y = v => H - ((v - lo + pad) / (hi - lo + 2 * pad)) * H, x = i => (i / (n - 1)) * W;
+    let d = ''; data.forEach((v, i) => { d += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+    const yb = y(base), id = 'k' + Math.random().toString(36).slice(2, 8);
+    const sw = o.sw || 2;
+    return {
+      y, yb, svg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id="${id}u"><rect x="0" y="-20" width="${W}" height="${yb + 20}"/></clipPath>
+          <clipPath id="${id}d"><rect x="0" y="${yb}" width="${W}" height="${H - yb + 20}"/></clipPath>
+          <linearGradient id="${id}gu" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${yb}"><stop offset="0" stop-color="var(--success)" stop-opacity=".22"/><stop offset="1" stop-color="var(--success)" stop-opacity="0"/></linearGradient>
+          <linearGradient id="${id}gd" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="0" y2="${yb}"><stop offset="0" stop-color="var(--critical)" stop-opacity=".22"/><stop offset="1" stop-color="var(--critical)" stop-opacity="0"/></linearGradient>
+        </defs>
+        ${o.fill ? `<path d="${d} L${W} ${yb} L0 ${yb} Z" fill="url(#${id}gu)" clip-path="url(#${id}u)"/><path d="${d} L${W} ${yb} L0 ${yb} Z" fill="url(#${id}gd)" clip-path="url(#${id}d)"/>` : ''}
+        <line x1="0" x2="${W}" y1="${yb}" y2="${yb}" stroke="var(--neutral3)" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+        <path d="${d}" fill="none" stroke="var(--success)" stroke-width="${sw}" stroke-linejoin="round" vector-effect="non-scaling-stroke" clip-path="url(#${id}u)"/>
+        <path d="${d}" fill="none" stroke="var(--critical)" stroke-width="${sw}" stroke-linejoin="round" vector-effect="non-scaling-stroke" clip-path="url(#${id}d)"/>
+      </svg>`
+    };
+  }
+  const mini = (s, w, h) => `<span style="display:block;position:relative;width:${w || 104}px;height:${h || 32}px">${splitLine(N.series(s.sym + '1D', 40, s.price, s.chg, 1.4), 100, 32, { sw: 1.6, fill: true }).svg.replace('<svg', '<svg style="position:absolute;inset:0;width:100%;height:100%"')}</span>`;
+
+  /* ---------------- Small pieces ---------------- */
+  const chg = (n, extra) => `<span class="${cls(n)}" style="font-weight:var(--weight-medium)">${pct(n)}${extra || ''}</span>`;
+  const star = s => `<button class="sk-star ${follows.has(s.sym) ? 'on' : ''}" data-follow="${s.sym}" aria-label="${follows.has(s.sym) ? 'Unfollow' : 'Follow'} ${s.sym}" aria-pressed="${follows.has(s.sym)}">${icon('star', 16)}</button>`;
+  const typeTag = s => s.type === 'Stock' ? '' : `<span class="sk-tag">${s.type}</span>`;
+  const avail = s => `<span class="sk-avail"><span class="${s.spot ? '' : 'off'}">Spot</span><span>Perp ${s.maxLev}×</span></span>`;
+  const riskPill = s => `<span class="nc-pill ${s.risk === 'High' ? 'warn' : ''}">${icon('alert', 12)} ${s.risk} risk</span>`;
+  const go = sym => { location.hash = sym ? '#/' + sym : '#/'; };
+
+  /* ================= MARKET (summary + discovery + list) ================= */
+  function viewMarket() {
+    const mine = Object.entries(acct.tokens).reduce((a, [k, q]) => a + q * by(k).price, 0);
+    const mineChg = Object.entries(acct.tokens).reduce((a, [k, q]) => a + q * (by(k).price - by(k).prev), 0);
+    const up = STOCKS.filter(s => s.type !== 'Index').sort((a, b) => b.chg - a.chg).slice(0, 4);
+    const down = STOCKS.filter(s => s.type !== 'Index').sort((a, b) => a.chg - b.chg).slice(0, 4);
+    const active = STOCKS.slice().sort((a, b) => b.vol - a.vol).slice(0, 4);
+    const trending = STOCKS.slice().sort((a, b) => b.vol * (1 + Math.abs(b.chg)) - a.vol * (1 + Math.abs(a.chg))).slice(0, 4);
+    const latest = STOCKS.filter(s => s.listed).sort((a, b) => new Date(b.listed) - new Date(a.listed));
+    const moverCol = (k, title, list, val) => `<div class="${st.mover === k ? 'm-on' : ''}"><div class="nc-label">${title}</div>${list.map(s => `<button class="sk-mrow" data-go="${s.sym}">${logo(s, 'sm')}<span class="col grow" style="min-width:0"><span class="sk-sym t-small">${s.sym}</span></span><span class="col" style="align-items:flex-end"><span class="t-small num">${usd(s.price)}</span><span class="t-caption">${val(s)}</span></span></button>`).join('')}</div>`;
+    return `<div class="sk-wrap"><div class="col" style="min-width:0">
+      ${DSTATE === 'degraded' ? `<div class="sk-banner warn mb-12" style="margin-bottom:12px">${icon('alert', 16)}<span><b>Ondo prices are delayed.</b> Quotes may be up to 2 minutes old. Orders still go through at the live price; Trade, Invest and Earn are unaffected.</span></div>` : ''}
+      <section class="sk-hero">
+        <div class="sk-promo nc-ink">
+          <div class="row gap-8 wrap">${sessPill()}<span class="nc-pill">${icon('shield', 12)} Ondo Global Markets</span></div>
+          <h2>US stocks and ETFs, <span>as tokens you own.</span></h2>
+          <p class="muted t-body">Buy from $1 with USDC. Every token is backed 1:1 by the real share, keeps dividends, and can be withdrawn to your wallet.</p>
+          <div class="sk-pstats"><div><b>$1</b><span class="t-caption muted">Minimum order</span></div><div><b>0.25%</b><span class="t-caption muted">All-in spot fee</span></div><div><b>24/7</b><span class="t-caption muted">Perps, weekends too</span></div></div>
+        </div>
+        <div class="nc-card sk-mine">
+          ${acct.setup ? `<div class="row between"><span class="nc-label">Your stocks</span><a class="nc-link t-caption" href="/v3/portfolio">Portfolio</a></div>
+            <div class="sk-num" style="font-size:32px;line-height:38px">${money(mine, { split: true })}</div>
+            <div class="t-small">${chg(mineChg / (mine - mineChg) * 100)} <span class="n2">${money(mineChg, { sign: true })} today</span></div>
+            <div class="nc-kv" style="border-top:1px solid var(--surface3);margin-top:6px;padding-top:12px"><span>Ondo cash</span><span>${usd(acct.usdc)} USDC</span></div>
+            <div class="nc-kv"><span>Open orders</span><span>${acct.orders.length}</span></div>
+            <div class="nc-kv"><span>Perp positions</span><span>${acct.positions.length}</span></div>
+            <div class="row gap-8 mt-8"><button class="nc-btn ink sm grow" data-act="fund">${icon('plus', 14)}Add USDC</button><button class="nc-btn ghost sm grow" data-act="withdraw-usdc">Withdraw</button></div>`
+            : `<span class="nc-label">Get started</span><b class="t-h4">Set up Stocks in 4 steps</b><p class="t-small n2">Sign in to Ondo, accept its terms and the equity disclosure, then add USDC. About 2 minutes, once.</p>
+            <div class="col gap-6 mt-4">${['Sign in to Ondo', 'Accept Ondo terms', 'Equity disclosure', 'Add USDC'].map((t, i) => `<div class="row gap-8 t-small"><span class="nc-coin sm" style="background:var(--surface2);color:var(--neutral2);font-size:11px">${i + 1}</span>${t}</div>`).join('')}</div>
+            <button class="nc-btn lime mt-8" data-act="setup">Set up Stocks</button>`}
+        </div>
+      </section>
+
+      <section class="mt-24">
+        <div class="nc-sec-head"><h2>Market summary</h2><span class="t-caption n3">${DSTATE === 'stale' ? `<span class="nc-pill warn">${icon('clock', 12)} Data 3 min old · reconnecting</span>` : 'Updated 12:08:55 PM ET'}</span></div>
+        <div class="sk-idx">${INDICES.map(x => `<div class="nc-card sk-idxc"><span class="t-caption n2">${x.name}</span><span class="sk-num" style="font-size:20px;line-height:26px">${x.v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span class="t-small">${chg(x.chg)}</span>${spark(N.series(x.code, 32, x.v, x.chg, 1.4), 160, 30)}</div>`).join('')}</div>
+        <div class="nc-card sk-movers mt-12">
+          <div class="sk-mtabs" style="grid-column:1/-1"><div class="nc-tf">${[['up', 'Gainers'], ['down', 'Losers'], ['active', 'Most active']].map(([k, l]) => `<button class="${st.mover === k ? 'active' : ''}" data-mover="${k}">${l}</button>`).join('')}</div></div>
+          ${moverCol('up', 'Top gainers', up, s => chg(s.chg))}
+          ${moverCol('down', 'Top losers', down, s => chg(s.chg))}
+          ${moverCol('active', 'Most active', active, s => `<span class="n2">${shares(s.vol / s.price)} sh</span>`)}
+        </div>
+      </section>
+
+      <section class="mt-32">
+        <div class="nc-sec-head"><div><h2>Trending</h2><div class="t-small n2">Most traded on Novra in the last 24 hours</div></div></div>
+        <div class="sk-trend">${trending.map(s => `<button class="nc-card sk-tcard" data-go="${s.sym}"><span class="row" style="gap:12px;width:100%">${logo(s)}<span class="col grow" style="min-width:0"><b class="t-label">${s.sym}</b><span class="t-caption n2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</span></span>${typeTag(s)}</span>${mini(s, 200, 40).replace('width:200px', 'width:100%')}<span class="row between" style="width:100%"><span class="sk-num" style="font-size:17px">${usd(s.price)}</span>${chg(s.chg)}</span></button>`).join('')}</div>
+      </section>
+
+      <section class="mt-32">
+        <div class="nc-sec-head"><div><h2>Collections</h2><div class="t-small n2">Themes picked by Novra. Not investment advice.</div></div></div>
+        <div class="sk-colls">${COLLS.map(c => { const ss = c.syms.map(by); const avg = ss.reduce((a, s) => a + s.chg, 0) / ss.length; return `<button class="sk-coll ${st.coll === c.id ? 'active' : ''}" data-coll="${c.id}"><span class="nc-stack">${ss.slice(0, 4).map(s => logo(s, 'sm')).join('')}</span><span class="col"><b class="t-label">${c.name}</b><span class="t-caption n2">${ss.length} tokens · ${chg(avg)} today</span></span></button>`; }).join('')}</div>
+      </section>
+
+      <section class="mt-32">
+        <div class="nc-sec-head"><div><h2>Latest listed</h2><div class="t-small n2">New on Ondo Global Markets</div></div></div>
+        <div class="nc-card" style="padding:0 20px"><div class="sk-new">${latest.map(s => `<a class="nc-row" href="#/${s.sym}" style="${''}">${logo(s)}<span class="col grow" style="min-width:0"><b class="t-label">${s.sym} <span class="nc-pill lime" style="height:18px;font-size:10px;margin-left:4px">New</span></b><span class="t-caption n2">${esc(s.name)} · listed ${s.listed}</span></span><span class="col" style="align-items:flex-end"><span class="t-label num">${usd(s.price)}</span><span class="t-caption">${chg(s.chg)}</span></span></a>`).join('')}</div></div>
+      </section>
+
+      <section class="mt-32" id="all">
+        <div class="nc-sec-head"><div><h2>All tokens</h2><div class="t-small n2">${STOCKS.length} markets · prices live from Ondo</div></div></div>
+        <div class="sk-tools"><div class="nc-chips sk-sorts">${[['volume', 'Volume'], ['popular', 'Popular'], ['up', 'Trending up'], ['down', 'Trending down'], ['new', 'Recently listed']].map(([k, l]) => `<button class="nc-chip ${st.sort === k ? 'active' : ''}" data-sort="${k}">${l}</button>`).join('')}</div></div>
+        <div class="sk-tools">
+          <div class="nc-tf">${['All', 'Stocks', 'ETFs', 'Indices'].map(t => `<button class="${st.type === t ? 'active' : ''}" data-type="${t}">${t}</button>`).join('')}</div>
+          <select class="sk-sel" data-sector aria-label="Sector">${['All', ...new Set(STOCKS.map(s => s.sector))].map(x => `<option value="${x}" ${st.sector === x ? 'selected' : ''}>${x === 'All' ? 'All sectors' : x}</option>`).join('')}</select>
+          <button class="nc-chip ${st.followed ? 'active' : ''}" data-followed>${icon('star', 14)} Following · ${follows.size}</button>
+          ${st.coll ? `<button class="nc-chip active" data-coll="${st.coll}">${esc(COLLS.find(c => c.id === st.coll).name)} ${icon('close', 12)}</button>` : ''}
+          <span class="grow"></span>
+          <label class="sk-find">${icon('search', 16)}<input data-q placeholder="Search ticker or name" value="${esc(st.q)}" aria-label="Search tokens"></label>
+        </div>
+        <div id="sk-list">${listHtml()}</div>
+        <p class="sk-fine mt-12">Lists like Trending and Popular are ranked automatically by volume, price change and follows. They are not recommendations. Prices are the last trade of the underlying share; outside US market hours they may differ from the next open.</p>
+      </section>
+    </div>
+    <aside class="sk-side"><div data-order></div>${acctCard()}</aside></div>`;
+  }
+
+  function rows() {
+    const q = st.q.trim().toLowerCase();
+    const coll = st.coll && COLLS.find(c => c.id === st.coll);
+    let r = STOCKS.filter(s => (st.type === 'All' || (st.type === 'Stocks' && s.type === 'Stock') || (st.type === 'ETFs' && s.type === 'ETF') || (st.type === 'Indices' && s.type === 'Index'))
+      && (st.sector === 'All' || s.sector === st.sector) && (!st.followed || follows.has(s.sym)) && (!coll || coll.syms.includes(s.sym))
+      && (!q || (s.sym + ' ' + s.name + ' ' + s.full).toLowerCase().includes(q)));
+    if (st.sort === 'new') r = r.filter(s => s.listed);
+    const f = { volume: (a, b) => b.vol - a.vol, popular: (a, b) => b.pop - a.pop, up: (a, b) => b.chg - a.chg, down: (a, b) => a.chg - b.chg, new: (a, b) => new Date(b.listed) - new Date(a.listed) }[st.sort];
+    return r.sort(f);
+  }
+  function listHtml() {
+    if (DSTATE === 'error') return `<div class="nc-card sk-state">${icon('alert', 24)}<b class="t-h5">Couldn't load prices from Ondo</b><span class="t-small n2">Your tokens are safe. The rest of Novra still works.</span><button class="nc-btn ghost sm mt-8" data-retry>Retry</button></div>`;
+    if (st.loading) return `<div class="nc-card" style="padding:8px 0">${Array.from({ length: 6 }, () => `<div class="sk-lrow"><span class="nc-coin" style="background:var(--surface2)"></span><span class="col grow gap-6"><i class="sk-skel" style="width:90px"></i><i class="sk-skel" style="width:160px;height:10px"></i></span><i class="sk-skel" style="width:120px;height:24px"></i><i class="sk-skel" style="width:70px"></i></div>`).join('')}</div>`;
+    const r = DSTATE === 'empty' ? [] : rows();
+    if (!r.length) return `<div class="nc-card sk-state">${icon('search', 24)}<b class="t-h5">${st.followed && !follows.size ? 'You aren\'t following any tokens yet' : 'No tokens match'}</b><span class="t-small n2">${st.followed ? 'Tap the star on any token to follow it.' : 'Try another name, or clear the filters.'}</span><button class="nc-btn ghost sm mt-8" data-reset>Clear filters</button></div>`;
+    return `<div class="nc-card sk-table-wrap" style="overflow:hidden"><div class="table-scroll"><table class="nc-table sk-table">
+      <thead><tr><th style="width:44px"></th><th>Name</th><th class="r">Last price <span class="n3">(USD)</span></th><th class="r">Volume <span class="n3">(shares)</span></th><th class="r">Change</th><th>Today</th></tr></thead>
+      <tbody>${r.map(s => `<tr data-go="${s.sym}">
+        <td style="padding-right:0">${star(s)}</td>
+        <td><div class="sk-name">${logo(s)}<div class="col" style="min-width:0"><span class="row gap-6"><b class="t-label">${s.sym}</b>${typeTag(s)}${s.listed ? '<span class="nc-pill lime" style="height:18px;font-size:10px">New</span>' : ''}</span><span class="t-caption n2">${esc(s.full)}</span><span class="mt-4">${avail(s)}</span></div></div></td>
+        <td class="r num t-label">${usd(s.price)}</td>
+        <td class="r num n2">${shares(s.vol / s.price)}</td>
+        <td class="r">${chg(s.chg)}</td>
+        <td>${mini(s, 88)}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="nc-card sk-mlist">${r.map(s => `<div class="sk-lrow" data-go="${s.sym}" role="link" tabindex="0">${logo(s)}<span class="col grow" style="min-width:0"><span class="row gap-6"><b class="t-label">${s.sym}</b>${typeTag(s)}</span><span class="t-caption n2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</span></span>${mini(s, 64, 28)}<span class="col" style="align-items:flex-end;min-width:76px"><span class="t-label num">${usd(s.price)}</span><span class="t-caption">${chg(s.chg)}</span></span></div>`).join('')}</div>`;
+  }
+
+  /* ================= TOKEN PAGE ================= */
+  function viewToken(s) {
+    const held = acct.tokens[s.sym] || 0;
+    const r = st.range, data = seriesFor(s, r), rp = rangePct(s, r);
+    return `<div class="sk-wrap sk-tokenpage"><div class="col" style="min-width:0">
+      <a class="sk-back" href="#/">${icon('chevronLeft', 16)} Market</a>
+      ${SESSION.closed ? `<div class="sk-banner info" style="margin-top:12px">${icon('clock', 16)}<span><b>${SESSION.label}.</b> ${SESSION.sub}. Spot accepts limit orders only, filled when the market opens. Perps keep trading on Novra's weekend price.</span></div>` : ''}
+      <header class="sk-th">${logo(s, 'lg')}<div class="col grow" style="min-width:0"><h2>${esc(s.full)}<span>${s.sym}</span></h2>
+        <div class="row gap-6 wrap mt-4">${sessPill(true)}<span class="nc-pill">${s.spot ? s.token + ' token' : 'Perp only'}</span><span class="nc-pill">${s.type} · ${s.sector}</span>${riskPill(s)}</div></div>
+        <div class="row gap-6">${star(s)}<button class="nc-icon-btn hide-m" aria-label="Share" data-share>${icon('send', 18)}</button></div></header>
+      <div class="sk-stats">
+        <div class="nc-card sk-stat"><span class="t-small n2">Last price</span><span class="row gap-8" style="align-items:baseline;flex-wrap:wrap"><span class="sk-num">${usd(s.price)}</span>${chg(s.chg)}</span><span class="foot">from prev close ${usd(s.prev)}</span></div>
+        <div class="nc-card sk-stat"><span class="t-small n2">Today's volume</span><span class="sk-num">${shares(s.vol / s.price)}</span><span class="foot">shares · ${fmt.compact(s.vol)}</span></div>
+        <div class="nc-card sk-stat"><span class="t-small n2">${s.cap ? 'Market cap' : 'Perp open interest'}</span><span class="sk-num">${s.cap ? fmt.compact(s.cap).replace('$', '') + ' USD' : fmt.compact(s.vol * 0.4)}</span><span class="foot">as of Dec 18, 2026</span></div>
+        <div class="nc-card sk-stat"><span class="t-small n2">Your ${s.spot ? s.token : 'position'}</span>${held ? `<span class="sk-num">${usd(held * s.price)}</span><span class="foot">${qty(held)} ${s.token} · ${chg((s.price / acct.cost[s.sym] - 1) * 100)}</span>` : `<span class="sk-num n3">$0.00</span><span class="foot">${s.spot ? 'Buy from $1' : 'Open a perp position'}</span>`}</div>
+      </div>
+      <div class="t-caption n3 mt-8" style="text-align:right">${DSTATE === 'stale' ? '<span class="down">Price 3 min old · reconnecting to Ondo</span>' : 'Updated Dec 18, 2026, 12:08:55 PM ET'}</div>
+      <div class="nc-card sk-chartc">
+        <div class="row between wrap gap-8"><span class="t-small n2">Change: ${chg(rp)} <span class="n3">${r}</span></span><div class="nc-tf">${Object.keys(RANGES).map(k => `<button class="${k === r ? 'active' : ''}" data-range="${k}">${k}</button>`).join('')}</div></div>
+        ${chartHtml(s, data, r)}
+        <div class="sk-axis">${[0, 0.25, 0.5, 0.75, 1].map(t => `<span>${timeLabel(r, Math.round(t * (data.length - 1)), data.length)}</span>`).join('')}</div>
+        <div class="t-caption n3 mt-8" style="text-align:right">Past performance does not guarantee future results.</div>
+      </div>
+      <div class="nc-tabs sk-ttabs">${[['balance', 'Balance'], ['info', 'Info'], ['book', 'Book & trades'], ['orders', `Orders${acct.orders.filter(o => o.sym === s.sym).length ? ' · ' + acct.orders.filter(o => o.sym === s.sym).length : ''}`]].map(([k, l]) => `<button class="${st.tab === k ? 'active' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>
+      <div class="sk-pane">${paneHtml(s)}</div>
+    </div>
+    <aside class="sk-side"><div data-order></div>${acctCard()}</aside></div>`;
+  }
+
+  function chartHtml(s, data, r) {
+    const ch = splitLine(data, 800, 300, { fill: true });
+    const last = data[data.length - 1], base = data[0];
+    const top = v => (ch.y(v) / 300 * 100).toFixed(2) + '%';
+    return `<div class="sk-chart" data-chart="${s.sym}">${ch.svg}
+      <span class="sk-ctag base" style="top:${top(base)}"><em>${r === '1D' ? 'prev' : 'start'}</em>${base.toFixed(2)}</span>
+      <span class="sk-ctag last ${last < base ? 'neg' : ''}" style="top:${top(last)}"><em>last</em>${last.toFixed(2)}</span>
+      <i class="sk-hv"></i><i class="sk-hd"></i><span class="sk-ht"></span></div>`;
+  }
+  function bindChart() {
+    const el = main.querySelector('[data-chart]'); if (!el) return;
+    const s = by(el.dataset.chart), r = st.range, data = seriesFor(s, r);
+    const ch = splitLine(data, 800, 300, { fill: true });
+    const hv = el.querySelector('.sk-hv'), hd = el.querySelector('.sk-hd'), ht = el.querySelector('.sk-ht');
+    el.addEventListener('mousemove', e => {
+      const b = el.getBoundingClientRect(); const t = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width));
+      const i = Math.round(t * (data.length - 1)), x = (i / (data.length - 1)) * 100, v = data[i];
+      hv.style.left = x + '%'; hd.style.left = x + '%'; hd.style.top = (ch.y(v) / 300 * 100) + '%'; ht.style.left = Math.max(8, Math.min(92, x)) + '%';
+      hd.style.background = v >= data[0] ? 'var(--success)' : 'var(--critical)';
+      ht.innerHTML = `<b>${usd(v)}</b> · ${pct((v / data[0] - 1) * 100)} · ${timeLabel(r, i, data.length)}`;
+    });
+  }
+
+  function paneHtml(s) {
+    const held = acct.tokens[s.sym] || 0;
+    const pos = acct.positions.filter(p => p.sym === s.sym);
+    if (st.tab === 'info') {
+      const kv = [['Open', usd(s.prev * 1.002)], ['Previous close', usd(s.prev)], ['Day range', `${usd(s.price * 0.982)} – ${usd(s.price * 1.006)}`], ['52-week range', `${usd(s.price * 0.61)} – ${usd(s.price * 1.12)}`], ['P/E ratio', s.pe ? s.pe.toFixed(1) : '—'], ['Dividend yield', s.div ? s.div.toFixed(2) + '%' : '—'], ['Avg. volume (30d)', shares(s.vol / s.price * 0.92) + ' sh'], ['Perp max leverage', s.maxLev + '× (Novra cap)'], ['Funding rate', s.funding.toFixed(4) + '% / 1h']];
+      return `<div class="nc-card pad"><h3 class="t-h5">About ${s.sym}</h3><p class="t-body n2 mt-8" style="max-width:720px">${esc(s.desc)}</p>
+        <div class="sk-kgrid mt-16">${kv.map(([k, v]) => `<div class="nc-kv"><span>${k}</span><span>${v}</span></div>`).join('')}</div></div>
+        <div class="nc-card pad mt-12"><h3 class="t-h5">Token details</h3><div class="sk-kgrid mt-8" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        ${[['Token', s.spot ? s.token : '— (perp only)'], ['Issuer', 'Ondo Global Markets'], ['Underlying', `${s.sym} · ${s.type === 'Index' ? 'index level' : (s.sym === 'SPY' || s.sym === 'GLD' ? 'NYSE Arca' : 'Nasdaq / NYSE')}`], ['Backing', s.spot ? '1:1 by shares held with a US broker-dealer' : 'Cash-settled perpetual'], ['Network', s.spot ? 'Ethereum' : 'Ondo Perps'], ['Contract', s.spot ? `<button class="nc-link" data-copy>0x2F4a…${(s.sym + '91a').slice(-4)} ${icon('copy', 12)}</button>` : '—'], ['Dividends', s.spot ? 'Reinvested as more tokens' : 'Adjusted in funding'], ['Proof of reserves', '<a class="nc-link" href="#" onclick="return false">Daily attestation ↗</a>']].map(([k, v]) => `<div class="nc-kv"><span>${k}</span><span>${v}</span></div>`).join('')}</div></div>`;
+    }
+    if (st.tab === 'book') {
+      const tick = s.price > 1000 ? 0.5 : 0.01; let seed = s.price * 100;
+      const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      const asks = Array.from({ length: 8 }, (_, i) => [s.price + tick * (i + 1) * 3, Math.round(40 + rnd() * 900)]).reverse();
+      const bids = Array.from({ length: 8 }, (_, i) => [s.price - tick * (i + 1) * 3, Math.round(40 + rnd() * 900)]);
+      const cum = a => { let c = 0; return a.map(([p, z]) => [p, z, c += z]); };
+      const A = cum(asks.slice().reverse()).reverse(), B = cum(bids), mx = Math.max(A[0][2], B[B.length - 1][2]);
+      const row = (p, z, c, col) => `<div class="sk-brow"><i style="width:${(c / mx * 100).toFixed(1)}%;background:${col}"></i><span class="${col.includes('critical') ? 'down' : 'up'}">${p.toFixed(2)}</span><span>${z}</span><span class="n2">${c.toLocaleString()}</span></div>`;
+      const trades = Array.from({ length: 12 }, (_, i) => { const up = rnd() > 0.45; return [s.price + (up ? 1 : -1) * tick * Math.round(rnd() * 6), Math.round(1 + rnd() * 120), up, `12:0${8 - Math.floor(i / 3)}:${String(55 - i * 4).padStart(2, '0')}`]; });
+      return `<div class="sk-book"><div class="nc-card" style="padding:12px 0"><div class="row between" style="padding:0 12px 8px"><b class="t-label">Order book</b><span class="t-caption n3">Perp · ${s.sym}-PERP</span></div>
+        <div class="sk-brow h"><span>Price (USD)</span><span>Size</span><span>Total</span></div>
+        ${A.map(([p, z, c]) => row(p, z, c, 'var(--critical-secondary)')).join('')}
+        <div class="sk-spread"><b class="num">${usd(s.price)}</b><span class="n2">Spread ${(tick * 6).toFixed(2)} · ${((tick * 6) / s.price * 100).toFixed(3)}%</span></div>
+        ${B.map(([p, z, c]) => row(p, z, c, 'var(--success-secondary)')).join('')}</div>
+        <div class="nc-card" style="padding:12px 0"><div class="row between" style="padding:0 12px 8px"><b class="t-label">Recent trades</b><span class="t-caption n3">Spot + perp</span></div>
+        <div class="sk-brow h"><span>Price</span><span>Size</span><span>Time</span></div>
+        ${trades.map(([p, z, u, t]) => `<div class="sk-brow"><span class="${u ? 'up' : 'down'}">${p.toFixed(2)}</span><span>${z}</span><span class="n2">${t}</span></div>`).join('')}</div></div>`;
+    }
+    if (st.tab === 'orders') {
+      const os = acct.orders.filter(o => o.sym === s.sym);
+      if (!os.length) return `<div class="nc-card sk-state">${icon('book', 24)}<b class="t-h5">No open orders for ${s.sym}</b><span class="t-small n2">Limit orders you place show here until they fill or you cancel them.</span></div>`;
+      return `<div class="nc-card" style="overflow:hidden"><div class="table-scroll"><table class="nc-table"><thead><tr><th>Order</th><th class="r">Limit price</th><th class="r">Amount</th><th>Placed</th><th></th></tr></thead><tbody>
+        ${os.map(o => `<tr><td><span class="${o.side === 'Buy' || o.side === 'Long' ? 'up' : 'down'}" style="font-weight:var(--weight-medium)">${o.side}</span> · ${o.mode} ${o.type}${o.lev ? ' · ' + o.lev + '×' : ''}</td><td class="r num">${usd(o.price)}</td><td class="r num">${usd(o.usd)}</td><td class="n2">${o.placed}</td><td class="r" style="white-space:nowrap"><button class="nc-btn ghost sm" data-modify="${o.id}">Modify</button> <button class="nc-btn ghost sm" data-cancel="${o.id}">Cancel</button></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+    }
+    // balance
+    const posHtml = pos.length ? `<div class="nc-card pad mt-12"><div class="row between"><b class="t-h5">Perp position</b><span class="t-caption n3">Ondo Perps</span></div>
+      ${pos.map(p => { const pnl = (p.side === 'Long' ? 1 : -1) * (s.price / p.entry - 1) * p.size; return `<div class="sk-kgrid mt-8">${[['Side', `<span class="${p.side === 'Long' ? 'up' : 'down'}">${p.side} ${p.lev}×</span>`], ['Size', usd(p.size)], ['Entry', usd(p.entry)], ['Mark', usd(s.price)], ['Unrealized PnL', `<span class="${cls(pnl)}">${money(pnl, { sign: true })}</span>`], ['Est. liquidation', usd(p.side === 'Long' ? p.entry * (1 - 1 / p.lev + 0.005) : p.entry * (1 + 1 / p.lev - 0.005))]].map(([k, v]) => `<div class="nc-kv"><span>${k}</span><span>${v}</span></div>`).join('')}</div><div class="row gap-8 mt-12"><button class="nc-btn ghost sm" data-act="tpsl">Add TP / SL</button><button class="nc-btn ghost sm" data-close-pos="${s.sym}">Close position</button></div>`; }).join('')}</div>` : '';
+    if (!acct.setup) return `<div class="nc-card sk-state">${icon('wallet', 24)}<b class="t-h5">Set up Stocks to see your balance</b><span class="t-small n2">One-time: sign in to Ondo, accept terms, add USDC.</span><button class="nc-btn lime sm mt-8" data-act="setup">Set up Stocks</button></div>`;
+    return `<div class="sk-bal">
+      <div class="nc-card pad"><div class="row between"><span class="nc-label">${s.spot ? s.token + ' balance' : 'Token balance'}</span>${s.spot ? `<span class="t-caption n3">Ethereum</span>` : ''}</div>
+        ${s.spot ? `<div class="sk-num mt-8" style="font-size:26px">${usd(held * s.price)}</div><div class="t-small n2">${qty(held)} ${s.token}${held ? ` · avg. cost ${usd(acct.cost[s.sym])}` : ''}</div>
+        <div class="row gap-8 mt-16 wrap"><button class="nc-btn ink sm" data-act="buy">Buy</button><button class="nc-btn ghost sm" data-act="sell" ${held ? '' : 'disabled'}>Sell</button><button class="nc-btn ghost sm" data-act="withdraw" ${held ? '' : 'disabled'}>${icon('arrowUpRight', 14)}Withdraw to wallet</button></div>`
+        : `<p class="t-small n2 mt-8">Indices trade as perps only. There's no token to hold or withdraw.</p>`}</div>
+      <div class="nc-card pad"><div class="row between"><span class="nc-label">Ondo cash</span><span class="t-caption n3">Ethereum · Arbitrum</span></div>
+        <div class="sk-num mt-8" style="font-size:26px">${usd(acct.usdc)}</div><div class="t-small n2">USDC available to trade</div>
+        <div class="row gap-8 mt-16"><button class="nc-btn ghost sm" data-act="fund">${icon('plus', 14)}Add USDC</button><button class="nc-btn ghost sm" data-act="withdraw-usdc">Move to wallet</button></div></div>
+    </div>${posHtml}`;
+  }
+
+  function acctCard() {
+    if (!acct.setup) return '';
+    return `<div class="nc-card sk-acct"><div class="nc-kv"><span>Ondo cash</span><span>${usd(acct.usdc)} USDC</span></div><div class="nc-kv"><span>Signed in to Ondo as</span><span>${user.walletShort}</span></div></div>`;
+  }
+
+  /* ================= ORDER PANEL ================= */
+  function cur() { return by(st.sym) || STOCKS[0]; }
+  function calc() {
+    const s = cur(), v = parseFloat(ord.amount) || 0;
+    const px = ord.type !== 'market' && +ord.limit > 0 ? +ord.limit : s.price;
+    const usdAmt = ord.unit === 'usd' ? v : v * px, q = ord.unit === 'usd' ? (px ? v / px : 0) : v;
+    const c = { s, px, usd: usdAmt, qty: q, v, err: '' };
+    if (ord.mode === 'spot') {
+      if (ord.side === 'buy') {
+        c.venue = q * FEE.spotVenue; c.novra = q * FEE.spotNovra; c.receive = q - c.venue - c.novra; c.gas = FEE.gas; c.total = usdAmt + FEE.gas;
+        if (v && usdAmt < 1) c.err = 'Minimum order is $1.00.';
+        else if (acct.setup && c.total > acct.usdc) c.err = `Not enough USDC on Ondo. You have ${usd(acct.usdc)}.`;
+      } else {
+        const held = acct.tokens[s.sym] || 0;
+        c.venue = usdAmt * FEE.spotVenue; c.novra = usdAmt * FEE.spotNovra; c.gas = FEE.gas; c.receive = usdAmt - c.venue - c.novra - FEE.gas;
+        if (q > held + 1e-9) c.err = `You hold ${qty(held)} ${s.token}.`;
+        else if (v && usdAmt < 1) c.err = 'Minimum order is $1.00.';
+      }
+    } else {
+      c.margin = usdAmt / ord.lev; c.venue = usdAmt * FEE.perpVenue; c.novra = usdAmt * FEE.perpNovra; c.gas = 0; c.total = c.margin + c.venue + c.novra;
+      c.liq = ord.side === 'buy' ? px * (1 - 1 / ord.lev + 0.005) : px * (1 + 1 / ord.lev - 0.005);
+      if (usdAmt > FEE.maxPos) c.err = `Max position for ${s.sym}-PERP is $1,000,000. Lower the size.`;
+      else if (acct.setup && c.total > acct.usdc) c.err = `Margin needed ${usd(c.total)}. You have ${usd(acct.usdc)} on Ondo.`;
+      else if (v && usdAmt < 10) c.err = 'Minimum perp size is $10.00.';
+    }
+    if (ord.type !== 'market' && !(+ord.limit > 0) && v) c.err = c.err || `Enter a ${ord.type} price.`;
+    return c;
+  }
+  function calcHtml() {
+    const c = calc(), s = c.s, spot = ord.mode === 'spot', buy = ord.side === 'buy';
+    const fees = spot
+      ? (buy ? `<div class="nc-kv"><span>Ondo fee · 0.10%</span><span>${qty(c.venue)} ${s.token}</span></div><div class="nc-kv"><span>Novra fee · 0.15%</span><span>${qty(c.novra)} ${s.token}</span></div><div class="nc-kv"><span>Network cost</span><span>~${usd(c.gas)}</span></div><div class="nc-kv tot"><span>Total cost</span><span>${usd(c.total)}</span></div><div class="t-caption n3 mt-4">Fee taken from tokens received.</div>`
+        : `<div class="nc-kv"><span>Ondo fee · 0.10%</span><span>${usd(c.venue)}</span></div><div class="nc-kv"><span>Novra fee · 0.15%</span><span>${usd(c.novra)}</span></div><div class="nc-kv"><span>Network cost</span><span>~${usd(c.gas)}</span></div><div class="nc-kv tot"><span>You receive</span><span>${usd(Math.max(0, c.receive))}</span></div><div class="t-caption n3 mt-4">Fee taken from USDC proceeds.</div>`)
+      : `<div class="nc-kv"><span>Margin required</span><span>${usd(c.margin)}</span></div><div class="nc-kv"><span>Est. liquidation price</span><span>${c.v ? usd(c.liq) : '—'}</span></div><div class="nc-kv"><span>Funding rate</span><span>${s.funding.toFixed(4)}% / 1h</span></div><div class="nc-kv"><span>Ondo fee · 0.035%</span><span>${usd(c.venue)}</span></div><div class="nc-kv"><span>Novra fee · 0.02%</span><span>${usd(c.novra)}</span></div><div class="nc-kv"><span>Network cost</span><span>$0.00 · no gas</span></div><div class="nc-kv tot"><span>Total from balance</span><span>${usd(c.total)}</span></div><div class="t-caption n3 mt-4">Max position $1,000,000 per market.</div>`;
+    const label = !acct.setup ? 'Set up Stocks to trade' : spot ? `Review ${buy ? 'buy' : 'sell'}` : `Review ${buy ? 'long' : 'short'}`;
+    const dis = acct.setup && (!c.v || c.err);
+    return `${c.err ? `<div class="sk-err">${icon('alert', 14)}<span>${esc(c.err)}${c.err.startsWith('Not enough') || c.err.startsWith('Margin needed') ? ' <button class="nc-link" data-act="fund">Add USDC</button>' : ''}</span></div>` : ''}
+      <div class="sk-fees">${fees}</div>
+      <button class="nc-btn ${!acct.setup ? 'lime' : 'ink'} lg full" data-act="${acct.setup ? 'review' : 'setup'}" ${dis ? 'disabled' : ''}>${label}</button>`;
+  }
+  function receiveHtml() {
+    const c = calc(), s = c.s;
+    if (ord.mode === 'perp') return '';
+    const buy = ord.side === 'buy';
+    return `<div class="sk-box ro"><span class="t-caption n2">You receive</span><div class="row gap-8"><span class="big grow" style="${c.v ? '' : 'color:var(--neutral3)'}">${c.v ? (buy ? qty(Math.max(0, c.receive)) : usd(Math.max(0, c.receive)).slice(1)) : '0'}</span><span class="sk-asset">${buy ? logo(s, 'sm') + s.token : coin('usdc', 'sm') + 'USDC'}</span></div><span class="t-caption n3">${c.v ? (buy ? `≈ ${usd(c.receive * c.px)} · after fee` : `after fees and network cost`) : `1 ${s.token} = ${usd(c.px)}`}</span></div>`;
+  }
+  function orderHtml(inMarket) {
+    const s = cur();
+    if (ord.mode === 'spot' && !s.spot) ord.mode = 'perp';
+    const spot = ord.mode === 'spot', buy = ord.side === 'buy';
+    if (SESSION.closed && spot && ord.type === 'market') ord.type = 'limit';
+    if (spot && ord.type === 'stop') ord.type = 'limit';
+    const types = spot ? ['market', 'limit'] : ['market', 'limit', 'stop'];
+    const held = acct.tokens[s.sym] || 0;
+    const unitLbl = ord.unit === 'usd' ? 'USD' : (spot ? 'Shares' : 'Units');
+    const payAsset = (spot && !buy) || ord.unit !== 'usd' ? `<span class="sk-asset">${logo(s, 'sm')}${spot ? s.token : s.sym}</span>` : `<span class="sk-asset">${coin('usdc', 'sm')}USDC</span>`;
+    const c = calc();
+    const levCap = s.maxLev;
+    return `<div class="nc-card sk-order">
+      ${inMarket ? `<button class="sk-pick" data-act="pick">${logo(s)}<span class="col grow" style="min-width:0"><b class="t-label">${s.sym} <span class="n2" style="font-weight:400">${esc(s.name)}</span></b><span class="t-caption">${usd(s.price)} ${chg(s.chg)}</span></span>${icon('chevronDown', 16)}</button>` : ''}
+      <div class="sk-mode"><button class="${spot ? 'active' : ''}" data-mode="spot" ${s.spot ? '' : 'disabled title="Spot not available for indices"'}>Spot</button><button class="${!spot ? 'active' : ''}" data-mode="perp">Perp <span class="nc-pill" style="height:18px;font-size:10px">${levCap}×</span></button></div>
+      <div class="row"><div class="sk-sides"><button class="${buy ? 'active buy' : ''}" data-side="buy">${spot ? 'Buy' : 'Long'}</button><button class="${!buy ? 'active sell' : ''}" data-side="sell">${spot ? 'Sell' : 'Short'}</button></div>
+        <div class="sk-otype">${types.map(t => `<button class="${ord.type === t ? 'active' : ''}" data-otype="${t}" ${spot && t === 'market' && SESSION.closed ? 'disabled title="Market closed: limit only"' : ''}>${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
+      ${SESSION.closed ? `<div class="sk-banner ${spot ? 'warn' : 'info'}" style="padding:8px 12px;font-size:12px">${icon('clock', 14)}<span>${spot ? `<b>${SESSION.label}.</b> Limit orders only; they fill when the market opens.` : `<b>Weekend pricing.</b> Outside US hours the perp follows Novra's index of 24/7 venues and may gap at the open.`}</span></div>` : ''}
+      ${ord.type !== 'market' ? `<div class="sk-box"><span class="row between t-caption n2"><span>${ord.type === 'stop' ? 'Trigger price' : 'Limit price'}</span><button class="nc-link t-caption" data-act="mid">Use last ${usd(s.price)}</button></span><div class="row gap-8"><input class="sm" inputmode="decimal" data-f="limit" placeholder="${s.price.toFixed(2)}" value="${esc(ord.limit)}" aria-label="Limit price"><span class="t-small n2">USD</span></div></div>` : ''}
+      <div class="sk-box"><span class="row between t-caption n2"><span>${spot ? (buy ? 'You pay' : 'You sell') : 'Size'}</span><span>${spot && !buy ? `Held: ${qty(held)} ${s.token}` : `Available: ${usd(acct.usdc)}`}</span></span>
+        <div class="row gap-8"><input inputmode="decimal" data-f="amount" placeholder="0" value="${esc(ord.amount)}" aria-label="Amount">${payAsset}</div>
+        <span class="row between"><span class="t-caption n3" data-conv>${c.v ? (ord.unit === 'usd' ? `≈ ${qty(c.qty)} ${spot ? s.token : s.sym}` : `≈ ${usd(c.usd)}`) : `${unitLbl === 'USD' ? 'In USD' : 'In ' + unitLbl.toLowerCase()}`}</span><span class="row gap-4"><button class="sk-unit" data-act="unit">${ord.unit === 'usd' ? (spot ? 'Shares' : 'Units') : 'USD'}</button>${spot ? `<button class="sk-unit" data-act="max">MAX</button>` : ''}${!spot ? [25, 50, 100].map(p => `<button class="sk-unit" data-pctsize="${p}">${p}%</button>`).join('') : ''}</span></span></div>
+      ${spot ? `<span class="sk-flip" aria-hidden="true">${icon('arrowDown', 16)}</span>` : ''}
+      <div data-recv>${receiveHtml()}</div>
+      ${!spot ? `<div class="sk-lev"><span class="row between t-small"><span class="n2">Leverage</span><b data-levv>${ord.lev}×</b></span><input type="range" min="1" max="${levCap}" step="1" value="${Math.min(ord.lev, levCap)}" data-f="lev" aria-label="Leverage"><span class="sk-levticks">${Array.from({ length: levCap }, (_, i) => `<span>${i + 1}×</span>`).filter((_, i, a) => a.length <= 5 || i % 3 === 0 || i === a.length - 1).join('')}</span><span class="t-caption n3">Capped at ${levCap}× for ${s.type === 'Stock' ? 'single stocks' : s.type === 'ETF' ? 'ETFs' : 'indices'} (Ondo allows up to ${levCap * 2}×).</span></div>
+        <label class="row between t-small" style="cursor:pointer"><span>Take profit / Stop loss</span><button class="nc-switch" role="switch" aria-checked="${ord.tpsl}" data-act="tpsl-toggle" aria-label="Take profit and stop loss"></button></label>
+        ${ord.tpsl ? `<div class="sk-tpsl"><div class="sk-box"><span class="t-caption n2">TP price</span><input class="sm" inputmode="decimal" data-f="tp" placeholder="${(s.price * (buy ? 1.1 : 0.9)).toFixed(2)}" value="${esc(ord.tp)}"></div><div class="sk-box"><span class="t-caption n2">SL price</span><input class="sm" inputmode="decimal" data-f="sl" placeholder="${(s.price * (buy ? 0.95 : 1.05)).toFixed(2)}" value="${esc(ord.sl)}"></div></div>` : ''}` : ''}
+      <div data-calc class="col gap-12">${calcHtml()}</div>
+      <p class="sk-fine">${spot ? 'Estimate uses the last price. The fill price and amount can differ, most of all for market orders and at the open.' : 'Perps are leveraged and can be liquidated. You can lose all of the margin you post.'}</p>
+    </div>`;
+  }
+  function renderOrder() { document.querySelectorAll('[data-order]').forEach(el => { el.innerHTML = orderHtml(el.closest('.sk-side') && route().sym === null || el.dataset.order === 'pick'); }); }
+  function refreshCalc() {
+    const c = calc(), s = c.s, spot = ord.mode === 'spot';
+    document.querySelectorAll('[data-order]').forEach(el => {
+      const k = el.querySelector('[data-calc]'); if (k) k.innerHTML = calcHtml();
+      const r = el.querySelector('[data-recv]'); if (r) r.innerHTML = receiveHtml();
+      const cv = el.querySelector('[data-conv]'); if (cv) cv.textContent = c.v ? (ord.unit === 'usd' ? `≈ ${qty(c.qty)} ${spot ? s.token : s.sym}` : `≈ ${usd(c.usd)}`) : (ord.unit === 'usd' ? 'In USD' : 'In ' + (spot ? 'shares' : 'units'));
+      const lv = el.querySelector('[data-levv]'); if (lv) lv.textContent = ord.lev + '×';
+    });
+  }
+
+  /* ================= FLOWS (sheets) ================= */
+  const hash = () => '0x' + Math.random().toString(16).slice(2, 10) + '…' + Math.random().toString(16).slice(2, 6);
+  function statusFlow(title, steps, onDone, doneHtml) {
+    let i = 0; const tx = hash();
+    sheet(`<div class="row between"><div class="nc-h2">${esc(title)}</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div><div data-body></div>`, (el, close) => {
+      const body = el.querySelector('[data-body]');
+      const draw = () => {
+        const fin = i >= steps.length;
+        body.innerHTML = fin ? doneHtml(tx) : `<p class="t-small n2 mt-4">Keep this open. Nothing is retried automatically.</p>
+          <div class="sk-progress"><i style="width:${(i / steps.length) * 100}%"></i></div>
+          <div class="sk-steps">${steps.map((s, k) => `<div class="sk-step ${k < i ? 'done' : k === i ? 'now' : ''}"><span class="dot" style="position:relative">${k < i ? icon('check', 14) : k + 1}</span><div class="col"><b class="t-label">${s[0]}</b><span class="t-small n2">${k === i ? s[1] : k < i ? 'Done' : s[2] || ''}</span>${k < i && s[3] ? `<a class="nc-link t-caption" href="#" onclick="return false">View on ${s[3]} ↗</a>` : ''}</div></div>`).join('')}</div>`;
+        if (fin) { onDone && onDone(); body.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', close)); }
+      };
+      draw();
+      const tick = () => { if (!document.body.contains(el)) return; i++; draw(); if (i < steps.length) setTimeout(tick, 1300); };
+      setTimeout(tick, 1400);
+    });
+  }
+
+  function reviewSheet() {
+    const c = calc(), s = c.s, spot = ord.mode === 'spot', buy = ord.side === 'buy';
+    const verb = spot ? (buy ? 'Buy' : 'Sell') : (buy ? 'Long' : 'Short');
+    const kvs = spot ? (buy ? [
+      ['Order', `${verb} · ${ord.type === 'market' ? 'Market' : 'Limit at ' + usd(c.px)}`], ['You pay', usd(c.usd) + ' USDC'], ['Price', usd(c.px) + ' per ' + s.token], ['Tokens before fee', qty(c.qty) + ' ' + s.token],
+      ['Ondo fee · 0.10%', '−' + qty(c.venue) + ' ' + s.token], ['Novra fee · 0.15%', '−' + qty(c.novra) + ' ' + s.token], ['Network cost', '~' + usd(c.gas)], ['Total cost', `<b>${usd(c.total)}</b>`], ['You receive', `<b>${qty(c.receive)} ${s.token}</b>`]]
+      : [['Order', `${verb} · ${ord.type === 'market' ? 'Market' : 'Limit at ' + usd(c.px)}`], ['You sell', qty(c.qty) + ' ' + s.token], ['Proceeds', usd(c.usd)], ['Ondo fee · 0.10%', '−' + usd(c.venue)], ['Novra fee · 0.15%', '−' + usd(c.novra)], ['Network cost', '−' + usd(c.gas)], ['You receive', `<b>${usd(c.receive)} USDC</b>`]])
+      : [['Order', `${verb} ${s.sym}-PERP · ${ord.type[0].toUpperCase() + ord.type.slice(1)}${ord.type !== 'market' ? ' at ' + usd(c.px) : ''}`], ['Size', usd(c.usd) + ` · ${qty(c.qty)} ${s.sym}`], ['Leverage', ord.lev + '×'], ['Margin', usd(c.margin)], ['Est. liquidation', usd(c.liq)], ['Funding', s.funding.toFixed(4) + '% / 1h'],
+        ...(ord.tpsl && (ord.tp || ord.sl) ? [['TP / SL', `${ord.tp ? usd(+ord.tp) : '—'} / ${ord.sl ? usd(+ord.sl) : '—'}`]] : []), ['Ondo fee · 0.035%', usd(c.venue)], ['Novra fee · 0.02%', usd(c.novra)], ['Network cost', '$0.00'], ['Total from balance', `<b>${usd(c.total)}</b>`]];
+    const sig = spot ? `<b>${verb} ${buy ? qty(c.receive) : qty(c.qty)} ${s.token}</b> ${buy ? 'for' : 'for about'} <b>${buy ? usd(c.usd) : usd(c.receive)} USDC</b> on Ondo Global Markets. ${buy ? 'You also approve the Ondo GM router (0x2F4a…91a0) to spend ' + usd(c.usd) + ' USDC' : 'The tokens move to the Ondo GM router (0x2F4a…91a0)'} on Ethereum.`
+      : `<b>${verb} ${s.sym}-PERP, ${usd(c.usd)} at ${ord.lev}×</b> on Ondo Perps, posting <b>${usd(c.margin)}</b> margin from your Ondo balance. This is an off-chain order signature: no gas.`;
+    sheet(`<div class="row between"><div class="nc-h2">Review ${verb.toLowerCase()}</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+      <div class="row gap-12 mt-16">${logo(s, 'lg')}<div class="col grow"><b class="t-h5">${verb} ${s.sym}</b><span class="t-small n2">${esc(s.full)} · ${spot ? 'Spot' : 'Perp'}</span></div>${sessPill(true)}</div>
+      <div class="mt-16">${kvs.map(([k, v]) => `<div class="nc-kv"><span>${k}</span><span>${v}</span></div>`).join('')}</div>
+      ${SESSION.closed && spot ? `<div class="sk-banner warn mt-12">${icon('clock', 14)}<span>Market closed. This limit order waits and fills when the market opens on ${SESSION.k === 'pre' ? 'today at 9:30 AM ET' : 'Monday at 9:30 AM ET'}.</span></div>` : ''}
+      <div class="nc-label mt-16" style="margin-bottom:6px">What you're signing</div><div class="sk-sign">${sig}</div>
+      <button class="nc-btn ink lg full mt-16" data-go-sign>${spot ? 'Confirm in wallet' : 'Sign order'}</button>
+      <p class="sk-fine mt-8" style="text-align:center">${spot ? (buy ? 'Fee taken from tokens received.' : 'Fee taken from USDC proceeds.') : 'Self-directed order. Novra does not give investment advice.'}</p>`, (el, close) => {
+      el.querySelector('[data-go-sign]').addEventListener('click', () => { close(); placeOrder(c, verb); });
+    });
+  }
+
+  function placeOrder(c, verb) {
+    const s = c.s, spot = ord.mode === 'spot', buy = ord.side === 'buy', limit = ord.type !== 'market';
+    const steps = spot ? (buy ? [['Approve USDC', 'Confirm the spending approval in your wallet…', 'One-time per amount', 'Etherscan'], ['Place buy order', 'Confirm the order in your wallet…', '', 'Etherscan'], [limit ? 'Order placed' : 'Order filled', limit ? 'Adding to the Ondo order book…' : 'Waiting for the fill from Ondo…', '']]
+      : [['Place sell order', 'Confirm the order in your wallet…', '', 'Etherscan'], [limit ? 'Order placed' : 'Order filled', 'Waiting for Ondo…', '']])
+      : [['Sign order', 'Confirm the signature in your wallet…', 'No gas'], ['Eligibility and session check', 'Checking size, leverage and market hours…', ''], [limit ? 'Order resting' : 'Position open', 'Waiting for Ondo Perps…', '']];
+    statusFlow(`${verb} ${s.sym}`, steps, () => {
+      if (limit) acct.orders.unshift({ id: Date.now(), sym: s.sym, mode: spot ? 'Spot' : 'Perp', side: spot ? (buy ? 'Buy' : 'Sell') : (buy ? 'Long' : 'Short'), type: ord.type === 'stop' ? 'Stop' : 'Limit', price: c.px, usd: c.usd, lev: spot ? null : ord.lev, placed: 'Just now' });
+      else if (spot) { if (buy) { acct.usdc -= c.total; acct.tokens[s.sym] = (acct.tokens[s.sym] || 0) + c.receive; acct.cost[s.sym] = acct.cost[s.sym] || c.px; } else { acct.usdc += c.receive; acct.tokens[s.sym] -= c.qty; if (acct.tokens[s.sym] < 1e-9) delete acct.tokens[s.sym]; } }
+      else { acct.usdc -= c.total; acct.positions.unshift({ sym: s.sym, side: buy ? 'Long' : 'Short', size: c.usd, entry: c.px, lev: ord.lev }); }
+      ord.amount = ''; ord.limit = '';
+      render();
+    }, tx => `<div class="col" style="align-items:center;text-align:center;padding:16px 0 4px"><span class="nc-coin lg" style="background:var(--accent1);color:var(--on-accent)">${icon('check', 22)}</span>
+      <b class="t-h4 mt-12">${limit ? 'Order placed' : spot ? (buy ? `You bought ${qty(c.receive)} ${s.token}` : `You sold ${qty(c.qty)} ${s.token}`) : `${verb} ${s.sym}-PERP is open`}</b>
+      <span class="t-small n2 mt-4">${limit ? `It fills at ${usd(c.px)} or better${SESSION.closed && spot ? ' after the market opens' : ''}. You can modify or cancel it under Orders.` : spot ? (buy ? `Paid ${usd(c.total)} incl. fees. Your balance is updated.` : `${usd(c.receive)} USDC added to your Ondo cash.`) : `Margin ${usd(c.margin)} · liquidation ~${usd(c.liq)}.`}</span>
+      <a class="nc-link t-caption mt-8" href="#" onclick="return false">Tx ${tx} ↗</a>
+      <div class="row gap-8 mt-16" style="width:100%"><button class="nc-btn ghost grow" data-done>Done</button><a class="nc-btn ink grow" href="/v3/portfolio">View portfolio</a></div></div>`);
+  }
+
+  function setupSheet(then) {
+    let step = 0, net = 'Arbitrum', amt = '1000', agree = [false, false];
+    const steps = ['Sign in to Ondo', 'Accept Ondo terms', 'Equity disclosure', 'Add USDC'];
+    sheet(`<div data-body></div>`, (el, close) => {
+      const draw = () => {
+        let body;
+        if (step === 0) body = `<p class="t-body n2">Stocks run on Ondo Global Markets. Sign a message to create your Ondo account with this wallet. It's free and sends no transaction.</p>
+          <div class="nc-label mt-16" style="margin-bottom:6px">What you're signing</div><div class="sk-sign"><b>Sign in to Ondo Global Markets</b> as ${user.walletShort}. A sign-in message (SIWE) only: no funds move and no gas.</div>
+          <button class="nc-btn ink lg full mt-16" data-next>Sign in with wallet</button>`;
+        else if (step === 1) body = `<p class="t-body n2">Ondo issues the tokens and holds the real shares. Read and accept its terms to continue.</p>
+          <div class="col gap-8 mt-16"><a class="nc-card pad row gap-12" href="#" onclick="return false" style="border-radius:16px">${icon('book', 20)}<span class="col grow"><b class="t-label">Ondo Global Markets terms</b><span class="t-caption n2">Updated Nov 2026 · 12 min read</span></span>${icon('arrowUpRight', 16)}</a>
+          <label class="sk-check"><input type="checkbox" data-agree="0" ${agree[0] ? 'checked' : ''}><span>I've read and accept the Ondo Global Markets terms and privacy notice.</span></label></div>
+          <button class="nc-btn ink lg full mt-16" data-next ${agree[0] ? '' : 'disabled'}>Accept and continue</button>`;
+        else if (step === 2) body = `<p class="t-body n2">You'll see this once.</p>
+          <div class="col gap-8 mt-12 t-small" style="line-height:19px">${['Tokens track US shares but are not the shares themselves. You hold a claim on the share via Ondo, not a brokerage account.', 'Prices move with the US market. You can lose money. Outside market hours, spot orders wait for the open.', 'Perps are leveraged and can be liquidated. You can lose all the margin you post.', 'Not available to US persons or residents of restricted regions. Novra does not give investment advice.'].map(t => `<div class="row gap-8" style="align-items:flex-start">${icon('info', 16)}<span>${t}</span></div>`).join('')}</div>
+          <label class="sk-check mt-12"><input type="checkbox" data-agree="1" ${agree[1] ? 'checked' : ''}><span>I understand the risks and I'm not a US person.</span></label>
+          <button class="nc-btn ink lg full mt-16" data-next ${agree[1] ? '' : 'disabled'}>I understand</button>`;
+        else body = `<p class="t-body n2">Move USDC from your Novra wallet to your Ondo account. You can add more any time.</p>
+          <div class="sk-box mt-16"><span class="row between t-caption n2"><span>Amount</span><span>Novra wallet: ${usd(NC.balance.available)}</span></span><div class="row gap-8"><input inputmode="decimal" data-amt value="${amt}"><span class="sk-asset">${coin('usdc', 'sm')}USDC</span></div></div>
+          <div class="nc-label mt-12" style="margin-bottom:6px">Network</div><div class="sk-net">${[['Arbitrum', '~$0.04 · 1 min'], ['Ethereum', '~$1.80 · 3 min']].map(([n, d]) => `<button class="${net === n ? 'active' : ''}" data-net="${n}"><b class="t-label">${n}</b><span class="t-caption n2">${d}</span></button>`).join('')}</div>
+          <div class="mt-12"><div class="nc-kv"><span>Novra fee</span><span>$0.00</span></div><div class="nc-kv"><span>Network cost</span><span>~${net === 'Arbitrum' ? '$0.04' : '$1.80'}</span></div><div class="nc-kv"><span>Arrives on Ondo</span><span>${usd(+amt || 0)} USDC</span></div></div>
+          <div class="sk-sign mt-12"><b>Send ${usd(+amt || 0)} USDC</b> from ${user.walletShort} to your Ondo deposit address on ${net}.</div>
+          <button class="nc-btn lime lg full mt-16" data-next ${+amt >= 1 && +amt <= NC.balance.available ? '' : 'disabled'}>Deposit and finish</button>
+          <button class="nc-link t-small mt-8" style="display:block;width:100%;text-align:center" data-skip>Skip for now</button>`;
+        el.innerHTML = `<div class="row between"><div class="col"><span class="t-caption n2">Set up Stocks · step ${step + 1} of 4</span><div class="nc-h2">${steps[step]}</div></div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+          <div class="sk-progress" style="margin-bottom:16px"><i style="width:${(step + 1) * 25}%"></i></div>${body}`;
+        el.querySelectorAll('[data-agree]').forEach(c => c.addEventListener('change', () => { agree[+c.dataset.agree] = c.checked; draw(); }));
+        el.querySelectorAll('[data-net]').forEach(b => b.addEventListener('click', () => { net = b.dataset.net; draw(); }));
+        const a = el.querySelector('[data-amt]'); if (a) a.addEventListener('change', () => { amt = a.value; draw(); });
+        const sk = el.querySelector('[data-skip]'); if (sk) sk.addEventListener('click', () => { acct.setup = true; close(); toast('Stocks is set up. Add USDC when you\'re ready.'); render(); });
+        el.querySelector('[data-next]').addEventListener('click', e => {
+          const b = e.currentTarget; b.disabled = true; b.innerHTML = step === 3 ? 'Confirm in wallet…' : step === 0 ? 'Waiting for signature…' : 'Saving…';
+          setTimeout(() => { if (step < 3) { step++; draw(); } else { acct.setup = true; acct.usdc += +amt; close(); toast(`Stocks is ready. ${usd(+amt)} USDC arriving on Ondo.`); render(); then && setTimeout(then, 250); } }, step === 0 || step === 3 ? 1100 : 450);
+        });
+      };
+      draw();
+    });
+  }
+
+  function fundSheet(d) {
+    let amt = '500', net = 'Arbitrum', dir = d || 'in';
+    sheet(`<div data-body></div>`, (el, close) => {
+      const draw = () => {
+        const max = dir === 'in' ? NC.balance.available : acct.usdc;
+        el.innerHTML = `<div class="row between"><div class="nc-h2">${dir === 'in' ? 'Add USDC to Ondo' : 'Move USDC to wallet'}</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+          <div class="nc-tf mt-12" style="width:100%"><button style="flex:1" class="${dir === 'in' ? 'active' : ''}" data-dir="in">Add to Ondo</button><button style="flex:1" class="${dir === 'out' ? 'active' : ''}" data-dir="out">Move to wallet</button></div>
+          <div class="sk-box mt-12"><span class="row between t-caption n2"><span>Amount</span><span>${dir === 'in' ? 'Novra wallet' : 'Ondo cash'}: ${usd(max)}</span></span><div class="row gap-8"><input inputmode="decimal" data-amt value="${amt}"><span class="sk-asset">${coin('usdc', 'sm')}USDC</span></div></div>
+          <div class="nc-label mt-12" style="margin-bottom:6px">Network</div><div class="sk-net">${[['Arbitrum', '~$0.04 · 1 min'], ['Ethereum', '~$1.80 · 3 min']].map(([n, d]) => `<button class="${net === n ? 'active' : ''}" data-net="${n}"><b class="t-label">${n}</b><span class="t-caption n2">${d}</span></button>`).join('')}</div>
+          <div class="mt-12"><div class="nc-kv"><span>Novra fee</span><span>$0.00</span></div><div class="nc-kv"><span>Network cost</span><span>~${net === 'Arbitrum' ? '$0.04' : '$1.80'}</span></div></div>
+          <div class="sk-sign mt-12"><b>Send ${usd(+amt || 0)} USDC</b> ${dir === 'in' ? `from ${user.walletShort} to your Ondo account` : `from your Ondo account to ${user.walletShort}`} on ${net}.</div>
+          <button class="nc-btn ink lg full mt-16" data-ok ${+amt >= 1 && +amt <= max ? '' : 'disabled'}>Confirm in wallet</button>`;
+        el.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => { dir = b.dataset.dir; draw(); }));
+        el.querySelectorAll('[data-net]').forEach(b => b.addEventListener('click', () => { net = b.dataset.net; draw(); }));
+        const a = el.querySelector('[data-amt]'); a.addEventListener('change', () => { amt = a.value; draw(); });
+        el.querySelector('[data-ok]').addEventListener('click', () => {
+          close(); const v = +amt;
+          statusFlow(dir === 'in' ? 'Add USDC' : 'Move USDC', [['Send USDC', 'Confirm the transfer in your wallet…', '', net === 'Arbitrum' ? 'Arbiscan' : 'Etherscan'], ['Arriving', `Waiting for ${net} confirmations…`, '']],
+            () => { acct.usdc += dir === 'in' ? v : -v; render(); },
+            tx => `<div class="col" style="align-items:center;text-align:center;padding:16px 0 4px"><span class="nc-coin lg" style="background:var(--accent1);color:var(--on-accent)">${icon('check', 22)}</span><b class="t-h4 mt-12">${usd(v)} USDC ${dir === 'in' ? 'added' : 'moved'}</b><span class="t-small n2 mt-4">Ondo cash is now ${usd(acct.usdc)}.</span><a class="nc-link t-caption mt-8" href="#" onclick="return false">Tx ${tx} ↗</a><button class="nc-btn ink full mt-16" data-done>Done</button></div>`);
+        });
+      };
+      draw();
+    });
+  }
+  function withdrawSheet(s) {
+    const held = acct.tokens[s.sym] || 0; let amt = String(held);
+    sheet(`<div data-body></div>`, (el, close) => {
+      const draw = () => {
+        const v = +amt || 0;
+        el.innerHTML = `<div class="row between"><div class="nc-h2">Withdraw ${s.token}</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+          <p class="t-small n2 mt-4">Send stock tokens to your own Ethereum wallet. They keep tracking ${s.sym} and can be sent back to sell later.</p>
+          <div class="sk-box mt-16"><span class="row between t-caption n2"><span>Amount</span><button class="nc-link t-caption" data-max>Max ${qty(held)}</button></span><div class="row gap-8"><input inputmode="decimal" data-amt value="${amt}"><span class="sk-asset">${logo(s, 'sm')}${s.token}</span></div><span class="t-caption n3">≈ ${usd(v * s.price)}</span></div>
+          <div class="nc-label mt-12" style="margin-bottom:6px">To</div>
+          <div class="nc-card pad row gap-12" style="border-radius:16px;padding:12px 14px">${icon('wallet', 20)}<span class="col grow"><b class="t-label">Your Novra wallet</b><span class="t-caption n2">${user.walletShort} · Ethereum</span></span>${icon('check', 16)}</div>
+          <div class="mt-12"><div class="nc-kv"><span>Ondo fee</span><span>$0.00</span></div><div class="nc-kv"><span>Novra fee</span><span>$0.00</span></div><div class="nc-kv"><span>Network cost</span><span>~$1.20 (Ethereum)</span></div></div>
+          ${v > held ? `<div class="sk-err mt-8">${icon('alert', 14)}You hold ${qty(held)} ${s.token}.</div>` : ''}
+          <div class="sk-sign mt-12"><b>Withdraw ${qty(v)} ${s.token}</b> from Ondo Global Markets to ${user.walletShort} on Ethereum.</div>
+          <button class="nc-btn ink lg full mt-16" data-ok ${v > 0 && v <= held ? '' : 'disabled'}>Confirm in wallet</button>`;
+        const a = el.querySelector('[data-amt]'); a.addEventListener('change', () => { amt = a.value; draw(); });
+        el.querySelector('[data-max]').addEventListener('click', () => { amt = String(held); draw(); });
+        el.querySelector('[data-ok]').addEventListener('click', () => {
+          close();
+          statusFlow(`Withdraw ${s.token}`, [['Request withdrawal', 'Confirm in your wallet…', '', 'Etherscan'], ['Ondo releases tokens', 'Usually under 2 minutes…', ''], ['In your wallet', 'Waiting for Ethereum confirmation…', '', 'Etherscan']],
+            () => { acct.tokens[s.sym] = held - v; if (acct.tokens[s.sym] < 1e-9) delete acct.tokens[s.sym]; render(); },
+            tx => `<div class="col" style="align-items:center;text-align:center;padding:16px 0 4px"><span class="nc-coin lg" style="background:var(--accent1);color:var(--on-accent)">${icon('check', 22)}</span><b class="t-h4 mt-12">${qty(v)} ${s.token} sent to your wallet</b><span class="t-small n2 mt-4">They now show under Wallet in Portfolio. Send them back to Ondo to sell.</span><a class="nc-link t-caption mt-8" href="#" onclick="return false">Tx ${tx} ↗</a><button class="nc-btn ink full mt-16" data-done>Done</button></div>`);
+        });
+      };
+      draw();
+    });
+  }
+  function pickSheet() {
+    sheet(`<div class="row between"><div class="nc-h2">Choose a token</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+      <label class="sk-find mt-12" style="width:100%">${icon('search', 16)}<input data-pq placeholder="Search ticker or name" style="width:100%"></label><div class="sk-plist" data-pl></div>`, (el, close) => {
+      const list = q => el.querySelector('[data-pl]').innerHTML = STOCKS.filter(s => !q || (s.sym + s.name).toLowerCase().includes(q.toLowerCase())).map(s => `<button data-p="${s.sym}">${logo(s)}<span class="col grow"><b class="t-label">${s.sym}</b><span class="t-caption n2">${esc(s.name)}</span></span><span class="col" style="align-items:flex-end"><span class="t-label num">${usd(s.price)}</span><span class="t-caption">${chg(s.chg)}</span></span></button>`).join('');
+      list(''); const i = el.querySelector('[data-pq]'); i.focus(); i.addEventListener('input', () => list(i.value));
+      el.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { st.sym = b.dataset.p; ord.amount = ''; ord.limit = ''; close(); renderOrder(); } });
+    });
+  }
+  function modifySheet(o) {
+    let p = String(o.price), a = String(o.usd);
+    sheet(`<div class="row between"><div class="nc-h2">Modify order</div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div>
+      <p class="t-small n2 mt-4">${o.side} ${o.sym} · ${o.mode} ${o.type}${o.lev ? ' · ' + o.lev + '×' : ''}</p>
+      <div class="sk-box mt-16"><span class="t-caption n2">Limit price</span><input class="sm" data-p value="${p}"></div>
+      <div class="sk-box mt-8"><span class="t-caption n2">Amount (USD)</span><input class="sm" data-a value="${a}"></div>
+      <div class="sk-sign mt-12"><b>Replace</b> your ${o.side.toLowerCase()} order on Ondo. ${o.mode === 'Perp' ? 'Off-chain signature, no gas.' : 'Network cost ~$0.38.'}</div>
+      <button class="nc-btn ink lg full mt-16" data-ok>Sign and update</button>`, (el, close) => {
+      el.querySelector('[data-ok]').addEventListener('click', () => { o.price = +el.querySelector('[data-p]').value || o.price; o.usd = +el.querySelector('[data-a]').value || o.usd; close(); toast('Order updated'); render(); });
+    });
+  }
+  function mobileOrder(side) {
+    ord.side = side;
+    sheet(`<div class="row between" style="margin-bottom:12px"><div class="row" style="gap:12px">${logo(cur(), 'sm')}<div class="nc-h2">${cur().sym} <span class="t-small n2">${usd(cur().price)}</span></div></div><button class="nc-icon-btn" data-close aria-label="Close">${icon('close', 18)}</button></div><div data-order="sheet"></div>`, (el, close) => {
+      el.style.padding = '16px 12px'; renderOrder();
+      const obs = new MutationObserver(() => { if (!document.body.contains(el)) { obs.disconnect(); renderOrder(); } });
+      obs.observe(document.body, { childList: true });
+    });
+  }
+
+  /* ================= ROUTER + EVENTS ================= */
+  function route() { const m = location.hash.match(/^#\/([A-Z0-9]+)/); return { sym: m && by(m[1]) ? m[1] : null }; }
+  function render() {
+    const r = route();
+    if (r.sym) { if (st.sym !== r.sym) { st.sym = r.sym; ord.amount = ''; ord.limit = ''; } main.innerHTML = viewToken(by(r.sym)); bindChart(); }
+    else main.innerHTML = viewMarket();
+    const s = cur();
+    mbar.className = 'sk-mbar ' + (r.sym ? 'on' : '');
+    mbar.innerHTML = r.sym ? (s.spot ? `<button class="nc-btn ghost lg" data-mob="sell" ${acct.tokens[s.sym] ? '' : 'disabled'}>Sell</button><button class="nc-btn ink lg" data-mob="buy">Buy ${s.sym}</button>` : `<button class="nc-btn ghost lg" data-mob="sell">Short</button><button class="nc-btn ink lg" data-mob="buy">Long ${s.sym}</button>`) : '';
+    renderOrder();
+  }
+  window.addEventListener('hashchange', () => { st.tab = 'balance'; render(); window.scrollTo(0, 0); });
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const f = t.closest('[data-follow]'); if (f) { e.stopPropagation(); const k = f.dataset.follow; follows.has(k) ? follows.delete(k) : follows.add(k); saveFollows(); toast(follows.has(k) ? `Following ${k}. You'll get price alerts.` : `Unfollowed ${k}`); render(); return; }
+    const g = t.closest('[data-go]'); if (g && !t.closest('button:not([data-go])')) { go(g.dataset.go); return; }
+    let x;
+    if ((x = t.closest('[data-sort]'))) { st.sort = x.dataset.sort; updList(); main.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('active', b === x)); return; }
+    if ((x = t.closest('[data-type]'))) { st.type = x.dataset.type; render(); return; }
+    if ((x = t.closest('[data-coll]'))) { st.coll = st.coll === x.dataset.coll ? null : x.dataset.coll; render(); document.getElementById('all').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (t.closest('[data-followed]')) { st.followed = !st.followed; render(); return; }
+    if (t.closest('[data-reset]')) { Object.assign(st, { type: 'All', sector: 'All', coll: null, q: '', followed: false }); render(); return; }
+    if (t.closest('[data-retry]')) { toast('Retrying…'); return; }
+    if ((x = t.closest('[data-mover]'))) { st.mover = x.dataset.mover; render(); return; }
+    if ((x = t.closest('[data-range]'))) { st.range = x.dataset.range; render(); return; }
+    if ((x = t.closest('[data-tab]'))) { st.tab = x.dataset.tab; render(); return; }
+    if ((x = t.closest('[data-cancel]'))) { const id = +x.dataset.cancel; acct.orders = acct.orders.filter(o => o.id !== id); toast('Order cancelled. Funds released.'); render(); return; }
+    if ((x = t.closest('[data-modify]'))) { modifySheet(acct.orders.find(o => o.id === +x.dataset.modify)); return; }
+    if ((x = t.closest('[data-close-pos]'))) { acct.positions = acct.positions.filter(p => p.sym !== x.dataset.closePos); toast('Position closed at market'); render(); return; }
+    if ((x = t.closest('[data-mob]'))) { mobileOrder(x.dataset.mob); return; }
+    if (t.closest('[data-copy]')) { toast('Contract address copied'); return; }
+    if (t.closest('[data-share]')) { toast('Link copied'); return; }
+    // order panel
+    if ((x = t.closest('[data-mode]'))) { ord.mode = x.dataset.mode; ord.unit = 'usd'; ord.type = SESSION.closed && ord.mode === 'spot' ? 'limit' : 'market'; renderOrder(); return; }
+    if ((x = t.closest('[data-side]'))) { ord.side = x.dataset.side; ord.unit = ord.mode === 'spot' && ord.side === 'sell' ? 'qty' : 'usd'; ord.amount = ''; renderOrder(); return; }
+    if ((x = t.closest('[data-otype]'))) { ord.type = x.dataset.otype; renderOrder(); return; }
+    if ((x = t.closest('[data-pctsize]'))) { ord.unit = 'usd'; ord.amount = (acct.usdc * ord.lev * (+x.dataset.pctsize / 100) * 0.995).toFixed(2); renderOrder(); return; }
+    if ((x = t.closest('[data-act]'))) {
+      const a = x.dataset.act, s = route().sym ? by(route().sym) : cur();
+      if (a === 'setup') setupSheet();
+      else if (a === 'fund' || a === 'withdraw-usdc') { if (!acct.setup) setupSheet(); else fundSheet(a === 'fund' ? 'in' : 'out'); }
+      else if (a === 'review') reviewSheet();
+      else if (a === 'pick') pickSheet();
+      else if (a === 'unit') { const c = calc(); ord.unit = ord.unit === 'usd' ? 'qty' : 'usd'; ord.amount = c.v ? (ord.unit === 'usd' ? c.usd.toFixed(2) : String(+c.qty.toFixed(6))) : ''; renderOrder(); }
+      else if (a === 'max') { const c = calc(); if (ord.side === 'buy') { ord.unit = 'usd'; ord.amount = Math.max(0, acct.usdc - FEE.gas).toFixed(2); } else { ord.unit = 'qty'; ord.amount = String(acct.tokens[c.s.sym] || 0); } renderOrder(); }
+      else if (a === 'mid') { ord.limit = cur().price.toFixed(2); renderOrder(); }
+      else if (a === 'tpsl-toggle') { ord.tpsl = !ord.tpsl; renderOrder(); }
+      else if (a === 'tpsl') { st.tab = 'balance'; ord.mode = 'perp'; ord.tpsl = true; renderOrder(); if (innerWidth < 1181) mobileOrder(ord.side); }
+      else if (a === 'buy' || a === 'sell') { ord.mode = 'spot'; ord.side = a; ord.unit = a === 'sell' ? 'qty' : 'usd'; ord.amount = ''; if (innerWidth < 1181) mobileOrder(a); else renderOrder(); }
+      else if (a === 'withdraw') withdrawSheet(s);
+    }
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.matches('[data-q]')) { st.q = t.value; updList(); return; }
+    if (t.matches('[data-sector]')) { st.sector = t.value; updList(); return; }
+    if (t.matches('[data-f]')) {
+      const k = t.dataset.f;
+      if (k === 'lev') ord.lev = +t.value; else { t.value = t.value.replace(/[^0-9.]/g, ''); ord[k] = t.value; }
+      document.querySelectorAll(`[data-order] [data-f="${k}"]`).forEach(o => { if (o !== t) o.value = t.value; });
+      refreshCalc();
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.sk-lrow[data-go]')) go(e.target.dataset.go); });
+  function updList() { const l = document.getElementById('sk-list'); if (l) l.innerHTML = listHtml(); }
+
+  render();
+  if (st.loading) setTimeout(() => { st.loading = DSTATE === 'loading'; updList(); }, 650);
+})();
+</script>
+</body>
+</html>
