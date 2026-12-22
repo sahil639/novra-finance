@@ -1,0 +1,90 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{{symbols}}</svg>
+<div class="bx lx tv-page">
+  <header class="tv-nav lx-wrap">
+    <a class="lx-logo" href="/landing-v3">{{wordmark}}</a>
+    <nav aria-label="Variants"><a href="#current">Current</a><a href="#v1">1</a><a href="#v2">2</a><a href="#v3">3</a></nav>
+  </header>
+
+  <main class="lx-wrap tv-list">
+    <h1 class="sr-only">Trade section variants</h1>
+
+    <section id="current">
+      <p class="tv-tag"><b>Current</b> Three moving columns</p>
+      {{current}}
+    </section>
+
+    <!-- Variant 1: one row per market -->
+    <section id="v1">
+      <p class="tv-tag"><b>Variant 1</b> One row per market</p>
+      <article class="bt-card tv tv-1" data-tv>
+        {{copy}}
+        <ul class="mk">
+          <li><h4>Crypto</h4><div class="mk-logos">{{logos:logos/btc|Bitcoin,logos/eth|Ethereum,logos/sol|Solana,logos/xrp|XRP,logos/doge|Dogecoin}}</div></li>
+          <li><h4>Stocks</h4><div class="mk-logos">{{logos:logos/nvda|NVIDIA,logos/tsla|Tesla,logos/aapl|Apple,logos/msft|Microsoft,marks/google|Google}}</div></li>
+          <li><h4>ETFs</h4><div class="mk-logos">{{logos:logos/spy|SPDR S&amp;P 500,logos/qqq|Invesco QQQ,logos/tlt|iShares 20+ Year Treasury Bond,logos/gld|SPDR Gold,logos/arkk|ARK Innovation}}</div></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Variant 2: trade screen in an iPhone -->
+    <section id="v2">
+      <p class="tv-tag"><b>Variant 2</b> Mobile trade screen in an iPhone</p>
+      <article class="bt-card tv tv-2" data-tv data-device>
+        {{copy+tabs}}
+        <div class="dv dv-phone" data-fit="414" role="img" aria-label="Novra trade screen on an iPhone">
+          <div class="dv-in" aria-hidden="true">
+            <i class="ip-btn b1"></i><i class="ip-btn b2"></i><i class="ip-btn b3"></i><i class="ip-btn b4"></i>
+            <div class="ip"><div class="ui ui-m">
+              <i class="ip-island"></i>
+              <div class="m-status"><span>9:41</span><svg viewBox="0 0 66 14" width="66" height="14" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3.500" width="3" height="9.500" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M30 3c2.600 0 5 1 6.800 2.700l-1.500 1.600A7.700 7.700 0 0 0 30 5.200c-2 0-3.900.800-5.300 2.100l-1.500-1.600A9.800 9.800 0 0 1 30 3Zm0 4.200c1.500 0 2.900.600 3.900 1.500L30 12.900l-3.900-4.200c1-.900 2.400-1.500 3.900-1.500Z"/><rect x="42.500" y="1.500" width="20" height="11" rx="3.300" fill="none" stroke="currentColor" opacity=".4"/><rect x="44" y="3" width="17" height="8" rx="2"/><path d="M64 5v4c.900-.300 1.500-1.100 1.500-2S64.900 5.300 64 5Z" opacity=".5"/></svg></div>
+              <div class="m-top">{{wordmark}}<span class="grow"></span>{{i:search:22}}<span class="ava">AM</span></div>
+              <div class="u-tabs" data-ui-tabs></div>
+              <div class="u-pair"><img data-f="logo" src="/assets/brand/logos/btc.svg" alt=""><div><b><span data-f="pair"></span><em data-f="badge"></em></b><small data-f="name"></small></div>{{i:chevronDown:18}}<span class="grow"></span><div class="r"><b data-f="price"></b><small class="up" data-f="chg"></small></div></div>
+              <div class="u-seg"><span class="on">Chart</span><span>Book</span><span>Order</span></div>
+              <div class="u-card u-chart"><div class="u-tf"><span>15m</span><span class="on">1h</span><span>4h</span><span>1D</span><span>1W</span></div><svg data-chart="318,218,34"></svg></div>
+              <div class="m-act"><span class="buy" data-f="buy"></span><span class="sell" data-f="sell"></span></div>
+              <div class="u-card m-rows" data-rows></div>
+              <div class="m-bar"><span>{{i:home:22}}Home</span><span class="on">{{i:trade:22}}Trade</span><span>{{i:invest:22}}Invest</span><span>{{i:earn:22}}Earn</span><span>{{i:portfolio:22}}Portfolio</span></div>
+            </div></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Variant 3: trade screen in a MacBook -->
+    <section id="v3">
+      <p class="tv-tag"><b>Variant 3</b> Desktop trade screen in a MacBook</p>
+      <article class="bt-card tv tv-3" data-tv data-device>
+        {{copy+tabs}}
+        <div class="dv dv-mac" data-fit="1240" role="img" aria-label="Novra trade screen on a MacBook">
+          <div class="dv-in" aria-hidden="true">
+            <div class="mb-lid"><i class="mb-notch"></i><div class="ui ui-d">
+              <aside class="d-side">{{wordmark}}<span>{{i:home:20}}</span><span class="on">{{i:trade:20}}</span><span>{{i:stocks:20}}</span><span>{{i:invest:20}}</span><span>{{i:earn:20}}</span><span>{{i:portfolio:20}}</span><i class="grow"></i><span class="ava">AM</span></aside>
+              <div class="d-main">
+                <div class="d-top"><div class="u-tabs" data-ui-tabs></div><span class="grow"></span><span class="d-search">{{i:search:16}}Search markets</span><span class="d-dep">Deposit</span></div>
+                <div class="d-pairbar"><div class="u-pair"><img data-f="logo" src="/assets/brand/logos/btc.svg" alt=""><div><b><span data-f="pair"></span><em data-f="badge"></em></b><small data-f="name"></small></div>{{i:chevronDown:16}}</div>
+                  <dl><dt>Price</dt><dd data-f="price"></dd></dl><dl><dt>24h change</dt><dd class="up" data-f="chg"></dd></dl><dl><dt>24h volume</dt><dd data-f="vol"></dd></dl><dl><dt data-f="xk"></dt><dd data-f="xv"></dd></dl></div>
+                <div class="d-grid">
+                  <div class="u-card d-book"><div class="d-h"><b>Order book</b></div><div class="bk bk-h"><span>Price</span><span>Size</span></div><div data-book></div></div>
+                  <div class="u-card u-chart"><div class="u-tf"><span>5m</span><span>15m</span><span class="on">1h</span><span>4h</span><span>1D</span><span>1W</span></div><svg data-chart="478,408,52"></svg></div>
+                  <div class="u-card d-ticket">
+                    <div class="tk-t"><span class="on">Market</span><span>Limit</span></div>
+                    <div class="tk-bs"><span class="on">Buy</span><span>Sell</span></div>
+                    <div class="kv"><span>Available</span><b>$6,419.18</b></div>
+                    <div class="tk-in"><span>Amount</span><b>$500.00</b></div>
+                    <div class="tk-sl"><i></i></div>
+                    <div class="kv"><span>You get</span><b data-f="get"></b></div>
+                    <div class="kv"><span>Total fees</span><b data-f="fee"></b></div>
+                    <div class="kv"><span>Network fee</span><b class="up">Free</b></div>
+                    <div class="tk-go" data-f="buy"></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+            <div class="mb-base"><i></i></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>

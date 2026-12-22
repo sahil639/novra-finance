@@ -130,6 +130,23 @@ page("landing-v3/index.html", "Novra · One account for global finance", "A self
 wordmark = re.search(r'<svg class="wm".*?</svg>', (ROOT / "src/landing3.html").read_text(), re.S).group(0)
 page("landing-v3/gradient/index.html", "Gradient container · Novra", "Animated green gradient container with film grain.", "/landing-v3/gradient",
      (ROOT / "src/landing-gradient.html").read_text().replace("{{wordmark}}", wordmark), [], css=["/assets/brand/brand.css", "/assets/brand/landing.css"])
+# Variants of the landing "Trade every global market" card, next to the current one
+def trade_variants():
+    land, core = (ROOT / "src/landing3.html").read_text(), (ROOT / "assets/core.js").read_text()
+    html = (ROOT / "src/landing-trade-variants.html").read_text()
+    current = re.search(r'<article class="bt-card bt-big rv" id="trade">.*?</article>', land, re.S).group(0).replace(' rv" id="trade"', '"')
+    text = re.search(r'<div class="bt-copy">(.*?)</div>', current, re.S).group(1)
+    tabs = '<div class="mt" role="group" aria-label="Market">' + "".join(f'<button type="button" aria-pressed="false">{m}</button>' for m in ("Crypto", "Stocks", "ETFs")) + "</div>"
+    used = sorted(set(re.findall(r"\{\{i:(\w+):", html)))
+    symbols = "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24" fill="none">' + re.search(rf"^    {n}: '(.*?)'", core, re.M).group(1) + "</symbol>" for n in used)
+    logos = lambda m: "".join(f'<img src="/assets/brand/{f}.svg" alt="{n}" title="{n}" width="64" height="64" style="--i:{i}">' for i, (f, n) in enumerate(x.split("|") for x in m[1].split(",")))
+    html = re.sub(r"\{\{logos:(.*?)\}\}", logos, html)
+    html = re.sub(r"\{\{i:(\w+):(\d+)\}\}", r'<svg class="ic" width="\2" height="\2"><use href="#i-\1"/></svg>', html)
+    for k, v in {"symbols": symbols, "wordmark": wordmark, "current": current, "copy": f'<div class="bt-copy">{text}</div>', "copy+tabs": f'<div class="bt-copy">{text}{tabs}</div>'}.items():
+        html = html.replace("{{" + k + "}}", v)
+    return html
+page("landing-v3/trade-variants/index.html", "Trade section variants · Novra", "Three alternatives for the landing page trade section.", "/landing-v3/trade-variants",
+     trade_variants(), ["/assets/pages/trade-variants.js"], css=["/assets/brand/brand.css", "/assets/brand/landing.css", "/assets/brand/trade-variants.css"])
 page("landing-v4/index.html", "Novra · The account that runs your whole financial life", "Novra keeps an eye on your money and the markets, so it can take care of things before you even have to ask.", "/landing-v4",
      (ROOT / "src/landing4.html").read_text(), ["/assets/landing4/liquid-glass.js", "/assets/landing4/phone-deck.js", "/assets/landing4/landing4.js"],
      css=["https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Caveat:wght@500;600&display=swap", "/assets/landing4/liquid-glass.css", "/assets/landing4/landing4.css"])

@@ -11,6 +11,7 @@ Figma file: `KKyTxicXyVQLqrLrrGYg99`. **Source of truth is now page `2536:38182`
 _Last updated 2026-12-22._
 
 ### Done (repo, live on `main`)
+- **Trade card variants** `/landing-v3/trade-variants` (`src/landing-trade-variants.html`, `assets/brand/trade-variants.css`, `assets/pages/trade-variants.js`): current card + 1 stacked market rows, 2 trade screen in iPhone, 3 trade screen in MacBook. Demo trade UI is redrawn HTML (Crypto/Stocks/ETFs). User has not picked one yet; landing page unchanged.
 - **Gradient container** `/landing-v3/gradient` (`src/landing-gradient.html`): CSS-only moving green gradient + grain, modelled on papaya.finance. Colours, speed, grain, size = variables at the top of the file; streak shapes = `scripts/make-flow-masks.py` → `assets/brand/flow/`. Not linked from the landing page yet.
 - **Hub v3 (2026-12-22):** lime glossy icon tiles (PRD, Design system, Landing · Template, Archive) + Versions V3/V2/V1. **V3** = chosen concepts copied by `build.py` to `/v3/…`: Home=dashboard/a, Stocks=stocks/a, Invest=invest/b, Earn=earn/b, Portfolio=portfolio/a, Profile=profile/b (links stay in V3; Trade tab → /v3/stocks). `/archive` lists /concepts, /landing-v4, onboarding concept, landing v1/v2, generator, screens (URLs still work).
 - Hub cleanup (Landing Draft / Landing Animated / Generator cards removed); PDF product-UI update merged into the PRD.
