@@ -126,6 +126,10 @@ page("generator/index.html", "Design generator · Novra", "Generate seeded desig
      (ROOT / "src/generator.html").read_text(), ["/assets/pages/generator.js"], css=["/assets/brand/brand.css"])
 page("landing-v3/index.html", "Novra · One account for global finance", "A self-custodial on-chain finance account: trade global markets, invest in real-world assets and manage your money in one platform.", "/landing-v3",
      (ROOT / "src/landing3.html").read_text(), ["/assets/pages/landing3.js", "/assets/pages/hero-gradient.js", "/assets/pages/globe.js"], css=["/assets/brand/brand.css", "/assets/brand/landing.css"])
+# Animated green gradient container (CSS only), a section of the landing template
+wordmark = re.search(r'<svg class="wm".*?</svg>', (ROOT / "src/landing3.html").read_text(), re.S).group(0)
+page("landing-v3/gradient/index.html", "Gradient container · Novra", "Animated green gradient container with film grain.", "/landing-v3/gradient",
+     (ROOT / "src/landing-gradient.html").read_text().replace("{{wordmark}}", wordmark), [], css=["/assets/brand/brand.css", "/assets/brand/landing.css"])
 page("landing-v4/index.html", "Novra · The account that runs your whole financial life", "Novra keeps an eye on your money and the markets, so it can take care of things before you even have to ask.", "/landing-v4",
      (ROOT / "src/landing4.html").read_text(), ["/assets/landing4/liquid-glass.js", "/assets/landing4/phone-deck.js", "/assets/landing4/landing4.js"],
      css=["https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Caveat:wght@500;600&display=swap", "/assets/landing4/liquid-glass.css", "/assets/landing4/landing4.css"])
