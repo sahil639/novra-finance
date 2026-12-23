@@ -1,0 +1,40 @@
+/* Owntra design tokens. Names use the same groups a Figma variable collection would: color, space, radius, shadow, size.
+   Every colour, gap, corner and shadow in app.css comes from here. */
+:root{
+  /* type */
+  --serif:"EB Garamond",Georgia,serif; --sans:Inter,-apple-system,system-ui,sans-serif;
+
+  /* color / neutral */
+  --white:#ffffff; --black:#000000; --ink:#0b0b0c; --ink-2:#1d1d20; --ink-3:#2b2b2e;
+  --text:#111827; --t2:#565d6b; --t3:#6b7280;
+  --line:#e5e7eb; --line2:#d1d5db; --line3:#9ca3af;
+  --bg:var(--white); --soft:#f7f7f6; --soft-2:#eff0f2;
+  --on-dark:#d6d8dc; --on-dark-2:#b3b8c2; --glass:rgba(255,255,255,.12); --glass-line:rgba(255,255,255,.45); --scrim:rgba(8,8,10,.6);
+
+  /* color / brand and status. Green is also the "active step" colour. */
+  --amber:#b8691a; --amber-soft:#fbf3e8; --amber-line:#ecd3b0; --warn:#855300;
+  --ok:#17704a; --ok-soft:#eaf5ef; --ok-line:#b9dccb;
+  --bad:#b3261e; --bad-soft:#fcefed; --bad-line:#e6b8b4;
+  --info:#2a5f9e; --info-soft:#edf3fa; --info-line:#bdd2ea;
+  --sticky:#fff3a8; --sticky-line:#e9d25c; --sticky-text:#4a3f05;
+  --paper:#f6f0e2; --paper-line:#8b6a35; --paper-text:#16130d;
+
+  /* color / charts, checked for colour blindness */
+  --chart-1:#b8691a; --chart-2:#2f6db5; --chart-3:#2e9470; --chart-4:#9a4f9e; --chart-soft:#e2bf95; --chart-grid:#eceef1;
+
+  /* space: the number is the pixel value */
+  --space-2:2px; --space-4:4px; --space-6:6px; --space-8:8px; --space-12:12px; --space-16:16px; --space-20:20px; --space-24:24px;
+  --space-32:32px; --space-40:40px; --space-48:48px; --space-56:56px; --space-64:64px; --space-80:80px; --space-96:96px; --space-120:120px; --space-160:160px;
+
+  /* radius */
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-full:999px;
+
+  /* shadow */
+  --shadow-sm:0 1px 2px rgba(11,11,12,.06),0 1px 3px rgba(11,11,12,.05);
+  --shadow-md:0 4px 12px rgba(11,11,12,.10);
+  --shadow-lg:0 12px 28px rgba(11,11,12,.14),0 2px 6px rgba(11,11,12,.06);
+  --ring:0 0 0 3px rgba(11,11,12,.14); --ring-bad:0 0 0 3px rgba(179,38,30,.16);
+
+  /* size */
+  --control:48px; --control-s:40px; --side:236px; --steps:288px; --card-media:168px;
+}

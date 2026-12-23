@@ -48,9 +48,13 @@ _Last updated 2026-12-22._
 ## Owntra MVP (separate project, added 2026-12-23)
 
 Clickable prototype at `/owntra/`, linked from the hub under "Other projects". Not a Novra product: own brand, own CSS/JS, no Novra styles.
-- Files: `owntra/index.html` + `assets/owntra/` (`data.js` sample deals, `core.js` state/router/parts/charts, `public.js`, `onboarding.js`, `investor.js`, `invest.js`, `admin.js`). Hand-written; `build.py` only owns the hub card (`src/hub.html`).
+- Files: `owntra/index.html` + `assets/owntra/` (`tokens.css` all colours/space/radius/shadows, `app.css`, `data.js` sample companies + client notes + risk points, `core.js` state/router/cards/charts, `ui.js` dropdown/sticky notes/tags/illustrations, `kit.js` component sheet, `public.js`, `onboarding.js`, `investor.js`, `invest.js`, `admin.js`). Hand-written; `build.py` only owns the hub card (`src/hub.html`).
 - Style follows owntra.org: EB Garamond for headlines and big numbers, Inter for UI, black/white, amber photos. Photos and logo load live from owntra.org, not copied into the repo.
 - Investor app and admin share one localStorage state (`owntra.v1`). "Demo" button = jump to any stage. `/owntra/#/demo/{visitor,new,pending,approved,investor,admin}`.
+- **Rules:** use tokens only (no one-off px or hex); never a native `<select>`, use `O.dd` / `O.f({opts})`; no pattern textures; client questions go in `D.notes` and show via `O.sticky(id)` (hide in Demo panel).
+- **Naming:** investor area = "Opportunities"; buttons say "Explore deals" (exact brief wording); admin keeps "Deals".
+- Onboarding risk quiz was replaced by a list + one tick box at the user's request (brief asks for a quiz). Any step: `/owntra/#/demo/step/{1-9}`, selfie states `/demo/step/4/{start,ask,blocked,live,ready,review,check,fail,done}`. All components: `/owntra/#/design-system`.
+- Next: user reviews, then import every screen into Figma with the client notes as stickies.
 - Secondary market is a "Soon" preview; deposits are included. All companies are invented.
 
 ## Decisions

@@ -32,15 +32,32 @@ window.OD = (function () {
     marks: { saltpan: 1.34, monsoon: .94, copperline: 1.12 },
     commonRisks: ['You could lose all of the money you invest.', 'There is no public market for these shares. You may hold them for 5 to 8 years or longer.', 'Later funding rounds can reduce your share of the company.', 'Past growth does not predict future results.'],
     docs: [['Pitch deck', '24 pages', 'Company'], ['Financial statements, last 3 years', '48 pages', 'Financial'], ['Term sheet', '6 pages', 'Legal'], ['Shareholders’ agreement (SHA)', '72 pages', 'Legal'], ['Certificate of incorporation', '2 pages', 'Legal']],
-    quiz: [
-      ['If the company fails, what could happen to your money?', ['I get back at least half', 'I could lose all of it', 'Owntra refunds me'], 1, 'Start-ups can fail. If one does, you may lose everything you put in, and nobody refunds it.'],
-      ['How easily can you sell private company shares?', ['Any time, like listed shares', 'Within a week', 'It may not be possible for years'], 2, 'Private shares have no open market. You may not find a buyer when you want one.'],
-      ['The company raises more money later. What may happen to your share?', ['It may get smaller', 'It always stays the same', 'It grows on its own'], 0, 'New shares are created in later rounds, so your percentage can shrink. This is called dilution.'],
-      ['Are returns on these investments guaranteed?', ['Yes, after five years', 'Yes, if the company is profitable', 'No, never'], 2, 'No return is promised, even when a company is doing well.'],
-      ['How long should you expect to hold an investment?', ['A few months', 'About one year', '5 to 8 years, or longer'], 2, 'Most private companies take many years to list or be bought.']
+    /* Risk step. Replace an icon by changing its name here (icons live in core.js). */
+    riskPoints: [
+      ['drop', 'You could lose all your money', 'Private companies can fail. If one does, nobody refunds what you put in.'],
+      ['lock', 'You may not be able to sell', 'These shares have no open market. You may not find a buyer when you want one.'],
+      ['pie', 'Your share can get smaller', 'When a company raises more money, it creates new shares. Your percentage can shrink. This is called dilution.'],
+      ['noguar', 'Returns are never guaranteed', 'No return is promised, even when a company is doing well.'],
+      ['hour', 'You may wait 5 to 8 years', 'Most private companies take many years to list or be bought. Some never do.']
     ],
+    /* Questions for the client. Each one shows as a yellow sticky note on its screen. */
+    notes: [
+      { id: 'access', screen: 'Onboarding, step 1', q: 'Should investors finish onboarding before they can see the dashboard?', why: 'Your two documents differ. The product map puts onboarding before the dashboard. The MVP brief shows a dashboard banner until approval. We built the banner version.' },
+      { id: 'selfie', screen: 'Onboarding, step 4 (Selfie)', q: 'Do you want selfie verification handled by a third-party verification provider?', why: 'A provider may replace this screen with its own.' },
+      { id: 'demat', screen: 'Onboarding, step 6 (Demat)', q: 'Is the demat step required?', why: 'The MVP brief marks it optional, so investors can skip it here.' },
+      { id: 'risk', screen: 'Onboarding, step 8 (Risks)', q: 'Are you happy to show the risks as a list instead of a quiz?', why: 'The MVP brief asks for a five-question quiz. Please check with your legal team that one tick box is enough.' },
+      { id: 'naming', screen: 'Discover', q: 'Can we call this area “Opportunities” instead of “Deals”?', why: 'The brief uses “Deals” as a working name. The “Explore deals” button keeps the exact wording from the brief.' }
+    ],
+    states: {
+      India: ['Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'],
+      Singapore: ['Central', 'East', 'North', 'North-East', 'West'],
+      'United Arab Emirates': ['Abu Dhabi', 'Ajman', 'Dubai', 'Fujairah', 'Ras Al Khaimah', 'Sharjah', 'Umm Al Quwain'],
+      Indonesia: ['Aceh', 'Bali', 'Bangka Belitung Islands', 'Banten', 'Bengkulu', 'Central Java', 'Central Kalimantan', 'Central Papua', 'Central Sulawesi', 'East Java', 'East Kalimantan', 'East Nusa Tenggara', 'Gorontalo', 'Highland Papua', 'Jakarta', 'Jambi', 'Lampung', 'Maluku', 'North Kalimantan', 'North Maluku', 'North Sulawesi', 'North Sumatra', 'Papua', 'Riau', 'Riau Islands', 'South Kalimantan', 'South Papua', 'South Sulawesi', 'South Sumatra', 'Southeast Sulawesi', 'Southwest Papua', 'West Java', 'West Kalimantan', 'West Nusa Tenggara', 'West Papua', 'West Sulawesi', 'West Sumatra', 'Yogyakarta'],
+      'South Korea': ['Busan', 'Chungcheongbuk', 'Chungcheongnam', 'Daegu', 'Daejeon', 'Gangwon', 'Gwangju', 'Gyeonggi', 'Gyeongsangbuk', 'Gyeongsangnam', 'Incheon', 'Jeju', 'Jeollabuk', 'Jeollanam', 'Sejong', 'Seoul', 'Ulsan'],
+      'Hong Kong': ['Hong Kong Island', 'Kowloon', 'New Territories']
+    },
     decl: ['I can afford to lose the full amount I invest.', 'I understand these shares cannot be easily sold.', 'I am investing my own funds, from lawful sources.', 'I will keep deal information confidential.', 'I understand Owntra does not give investment advice.', 'My information is true and complete.'],
-    faqs: [['Who can invest on Owntra?', 'Adults who pass identity checks and meet one of three eligibility routes: accredited, income and net worth, or investing experience.'], ['What is the smallest amount I can invest?', 'Each deal sets its own minimum. Most start between $2,500 and $10,000.'], ['When can I get my money back?', 'Usually when the company lists or is bought. That can take 5 to 8 years, and it may never happen.'], ['What does Owntra charge?', 'A platform fee when you invest and, on some deals, a share of profit called carry. Both are shown before you commit.'], ['Can I sell my holding early?', 'Not in this version. A marketplace for eligible holdings is planned.']],
+    faqs: [['Who can invest on Owntra?', 'Adults who pass identity checks and meet one of three eligibility routes: accredited, income and net worth, or investing experience.'], ['What is the smallest amount I can invest?', 'Each opportunity sets its own minimum. Most start between $2,500 and $10,000.'], ['When can I get my money back?', 'Usually when the company lists or is bought. That can take 5 to 8 years, and it may never happen.'], ['What does Owntra charge?', 'A platform fee when you invest and, on some investments, a share of profit called carry. Both are shown before you commit.'], ['Can I sell my holding early?', 'Not in this version. A marketplace for eligible holdings is planned.']],
     investors: [
       { id: 'i1', name: 'Rhea Kapadia', type: 'Individual', status: 'Submitted', date: 1, route: 'Self-declared', city: 'Mumbai' }, { id: 'i2', name: 'Joon Park', type: 'Individual', status: 'Submitted', date: 1, route: 'Accredited investor', city: 'Seoul' }, { id: 'i3', name: 'Imran Sheikh', type: 'Individual', status: 'Needs information', date: 3, route: 'Experience', city: 'Dubai' },
       { id: 'i4', name: 'Lakshmi Nair', type: 'Individual', status: 'Approved', date: 8, route: 'Accredited investor', city: 'Kochi' }, { id: 'i5', name: 'Marcus Teo', type: 'Individual', status: 'Approved', date: 12, route: 'Self-declared', city: 'Singapore' }, { id: 'i6', name: 'Gita Solanki', type: 'Individual', status: 'Rejected', date: 15, route: 'Self-declared', city: 'Surat' }
