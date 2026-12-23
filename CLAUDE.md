@@ -45,6 +45,14 @@ _Last updated 2026-12-22._
 1. Client answers to the red notes.
 2. Optional: swap the C/D flow annotations to Flow/* instances.
 
+## Owntra MVP (separate project, added 2026-12-23)
+
+Clickable prototype at `/owntra/`, linked from the hub under "Other projects". Not a Novra product: own brand, own CSS/JS, no Novra styles.
+- Files: `owntra/index.html` + `assets/owntra/` (`data.js` sample deals, `core.js` state/router/parts/charts, `public.js`, `onboarding.js`, `investor.js`, `invest.js`, `admin.js`). Hand-written; `build.py` only owns the hub card (`src/hub.html`).
+- Style follows owntra.org: EB Garamond for headlines and big numbers, Inter for UI, black/white, amber photos. Photos and logo load live from owntra.org, not copied into the repo.
+- Investor app and admin share one localStorage state (`owntra.v1`). "Demo" button = jump to any stage. `/owntra/#/demo/{visitor,new,pending,approved,investor,admin}`.
+- Secondary market is a "Soon" preview; deposits are included. All companies are invented.
+
 ## Decisions
 - Logo = the NOVRA wordmark SVG the user supplied (not the old Novra mark).
 - Brand logos: official marks from Iconify only (downloads approved by user); no LI.FI or dedicated Coinbase Wallet mark was available, so LI.FI stays a generic globe and Coinbase uses the Coinbase mark.

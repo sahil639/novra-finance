@@ -1214,6 +1214,8 @@ a.trow:hover, .trow.click:hover { background: var(--surface2); cursor: pointer; 
 .hub-version-main:hover { background: var(--surface1-hovered); }
 .hub-num { width: var(--size-control-lg); color: var(--neutral1); flex-shrink: 0; }
 .hub-open { flex-shrink: 0; }
+/* Owntra keeps its own serif and black, so it reads as a separate project */
+.hub-owntra { width: var(--size-control-lg); height: var(--size-control-lg); flex-shrink: 0; display: grid; place-items: center; border-radius: 4px; background: #0b0b0c; color: #fff; font: 400 30px/1 "EB Garamond", Georgia, serif; }
 .hub-pages { padding: var(--space-0) var(--space-24) var(--space-24) calc(var(--space-24) * 2 + var(--size-control-lg)); }
 /* Design system page */
 .ds-hero { padding-top: var(--space-32); }
