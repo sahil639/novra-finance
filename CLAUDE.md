@@ -54,7 +54,9 @@ Clickable prototype at `/owntra/`, linked from the hub under "Other projects". N
 - **Rules:** use tokens only (no one-off px or hex); never a native `<select>`, use `O.dd` / `O.f({opts})`; no pattern textures; client questions go in `D.notes` and show via `O.sticky(id)` (hide in Demo panel).
 - **Naming:** investor area = "Opportunities"; buttons say "Explore deals" (exact brief wording); admin keeps "Deals".
 - Onboarding risk quiz was replaced by a list + one tick box at the user's request (brief asks for a quiz). Any step: `/owntra/#/demo/step/{1-9}`, selfie states `/demo/step/4/{start,ask,blocked,live,ready,review,check,fail,done}`. All components: `/owntra/#/design-system`.
-- Next: user reviews, then import every screen into Figma with the client notes as stickies.
+- **Figma (2026-12-23):** file `mK0EcAfZKWQD2WuPccqbEy`. Page `2023:768` "owntra" = 231 screens (120 desktop, 111 mobile; admin is desktop only) in 17 journey sections plus "Start here", with numbered labels, explanations, arrows and 5 client questions as yellow notes. Page `2028:768` "owntra · Design system" = variables (`Owntra / Color, Space, Radius, Size`), text and shadow styles, and all component masters grouped by use; screens are instances, so edit the master. Other pages in that file belong to the user: do not touch.
+- Arrows in Figma are drawn lines (`Arrow: …`), not live connectors: move them by hand when a screen moves.
+- Next: user reviews the Figma file, then client answers to the 5 yellow notes.
 - Secondary market is a "Soon" preview; deposits are included. All companies are invented.
 
 ## Decisions
