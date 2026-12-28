@@ -13,6 +13,7 @@
     <section><h2>Buttons</h2><div class="row wrap"><button class="btn">Primary</button><button class="btn alt">Secondary</button><button class="btn danger">Danger</button><button class="btn" disabled>Disabled</button><button class="btn busy"><span class="spin"></span>Loading</button><button class="btn s">Small</button></div></section>
     <section><h2>Status tags and pills</h2><div class="row wrap">${['halden', 'loomwork', 'saltpan', 'copperline'].map(x => O.status(O.deal(x))).join('')}</div>${O.tags(O.deal('halden'))}</section>
     <section><h2>Company card</h2><div class="cards">${['halden', 'loomwork', 'saltpan'].map(card).join('')}</div><div class="cards">${card('halden').replace('class="deal ', 'class="is-hover deal ')}</div><p class="sm t2">Above: live, coming soon, closed. Below: hover.</p></section>
+    <section><h2>Company table</h2>${O.dealTable(['halden', 'loomwork', 'saltpan'].map(O.deal))}</section>
     <section><h2>Step list</h2><div style="width:var(--steps);max-width:100%" class="kit-steps">${O.steps(3)}</div></section>
     <section><h2>Selfie camera</h2><div class="g4">${['start', 'live', 'ready', 'review', 'check', 'fail', 'done'].map(s => spec(s[0].toUpperCase() + s.slice(1), `<div class="cam ${s}">${O.camArt(s)}</div>`)).join('')}</div></section>
     <section><h2>PAN card</h2><div class="g2">${O.panCard()}${O.panCard(1, 'ABC•••••4F', 'Asha Raman')}</div></section>
