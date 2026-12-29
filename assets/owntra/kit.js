@@ -14,6 +14,8 @@
     <section><h2>Status tags and pills</h2><div class="row wrap">${['halden', 'loomwork', 'saltpan', 'copperline'].map(x => O.status(O.deal(x))).join('')}</div>${O.tags(O.deal('halden'))}</section>
     <section><h2>Company card</h2><div class="cards">${['halden', 'loomwork', 'saltpan'].map(card).join('')}</div><div class="cards">${card('halden').replace('class="deal ', 'class="is-hover deal ')}</div><p class="sm t2">Above: live, coming soon, closed. Below: hover.</p></section>
     <section><h2>Company table</h2>${O.dealTable(['halden', 'loomwork', 'saltpan'].map(O.deal))}</section>
+    <section><h2>Money by sector</h2><div class="card pad">${O.pie([['Logistics', 12000], ['Consumer', 10000], ['Energy', 7500], ['Data centres', 5000]])}</div></section>
+    <section><h2>Crypto payment</h2><div class="row wrap top" style="gap:var(--space-24)">${O.qr()}<div class="grow">${O.addr('0x71C4 88A2 SAMP LE00 3F9B 52D7 SAMP LE00 9E0F 6A1C')}</div></div></section>
     <section><h2>Step list</h2><div style="width:var(--steps);max-width:100%" class="kit-steps">${O.steps(3)}</div></section>
     <section><h2>Selfie camera</h2><div class="g4">${['start', 'live', 'ready', 'review', 'check', 'fail', 'done'].map(s => spec(s[0].toUpperCase() + s.slice(1), `<div class="cam ${s}">${O.camArt(s)}</div>`)).join('')}</div></section>
     <section><h2>PAN card</h2><div class="g2">${O.panCard()}${O.panCard(1, 'ABC•••••4F', 'Asha Raman')}</div></section>

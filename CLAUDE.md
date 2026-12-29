@@ -62,8 +62,8 @@ Clickable prototype at `/owntra/`, linked from the hub under "Other projects". N
 - **Figma merge (2026-12-29):** the Dec 28 round and the next client feedback are both merged into page `2023:768`. Edit there in place, no duplicate screens. Replaced originals = page `2083:7838` "owntra · Old versions"; `2067:8935` "owntra · Client changes (merged)" is history only (step 1 scroll option still lives there, not final).
   - Company page has four tabs: About (with roadmap), Team & financials, Documents, Investment terms. Invest: network choice (BEP-20 / ERC-20 / Base) → payment address + QR → checking → done, plus address ran out / paid too little. My investments: sector pie, Stage + Country filters, detail with equity terms and roadmap. One Profile page (info, KYC, security, bank, notifications, documents). Discover for visitors, no login. Secondary market removed for now.
   - Masters in section `2067:4193`: Company row, Investment row, View switch, Sector pie, QR code, Address row (QR and address are samples, not real). User photo = AI-made image on the Avatar Small and Large masters; Medium keeps initials for founders.
-  - The `/owntra/` prototype does **not** have this feedback yet.
-- In the prototype, Secondary market is still a "Soon" preview; deposits are included. All companies are invented.
+  - The `/owntra/` prototype matches this (2026-12-29). Crypto payment states: `/owntra/#/demo/pay/{net,send,expired,short,check,done}` (also in the Demo panel). Parts: `O.pie`, `O.qr`, `O.addr`, `O.av` (photo = `assets/owntra/asha.jpg`, AI-made), `O.roadmap`. QR and addresses are fake on purpose; keep them unusable.
+- Secondary market is removed from the prototype too; deposits are included. All companies are invented.
 
 ## Decisions
 - Logo = the NOVRA wordmark SVG the user supplied (not the old Novra mark).

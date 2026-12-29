@@ -54,6 +54,16 @@
   O.state = d => ({ Live: 'live', 'Coming soon': 'soon' }[d.status] || 'closed');
   O.status = d => { const s = O.state(d); return `<span class="st ${s}">${s === 'live' ? '<i class="st-dot"></i>' : i(s === 'soon' ? 'clock' : 'lock', 14)}${d.status}${s === 'closed' ? '' : `<span class="st-d">${O.left(d)}</span>`}</span>`; };
 
+  O.country = d => D.country[d.city] || 'India';
+  /* The user's picture. People without a photo get their initials. */
+  O.av = (big = '') => { const u = O.S.user || { name: 'A' }; return `<span class="av ${big}">${u.photo || u.name === 'Asha Raman' ? '<img src="/assets/owntra/asha.jpg" alt="">' : esc(u.name.split(' ').map(x => x[0]).slice(0, 2).join('').toUpperCase())}</span>`; };
+
+  /* ---------- crypto payment parts. The code and the address are samples: neither works. ---------- */
+  O.qr = () => { const N = 29, fin = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x <= a + 7 && y >= b - 1 && y <= b + 7); let r = 7452, p = ''; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { r = (r * 48271) % 2147483647; const f = fin(x, y), mid = Math.abs(x - 14) < 4 && Math.abs(y - 14) < 4; let on = r % 100 < 50 && !mid; if (f) { const m = Math.max(Math.abs(x - f[0] - 3), Math.abs(y - f[1] - 3)); on = m === 3 || m < 2; } if (on) p += `M${x} ${y}h1v1h-1z`; } return `<div class="qr"><svg viewBox="0 0 ${N} ${N}" role="img" aria-label="Sample QR code. It does not work." shape-rendering="crispEdges"><path d="${p}" fill="var(--ink)"/></svg><span>${i('coin', 26)}</span></div>`; };
+  O.newAddr = () => { const h = () => Math.floor(Math.random() * 65536).toString(16).toUpperCase().padStart(4, '0'); return `0x${h()} ${h()} SAMP LE00 ${h()} ${h()} SAMP LE00 ${h()} ${h()}`; };
+  O.addr = a => `<div class="stack" style="--g:var(--space-8)"><h4>Payment address</h4><div class="addr"><span class="num grow">${a}</span><button type="button" class="btn alt s" data-act="copyAddr" data-a="${a.replace(/ /g, '')}">Copy</button></div></div>`;
+  O.A.copyAddr = async el => { try { await navigator.clipboard.writeText(el.dataset.a); O.toast('Sample address copied'); } catch (e) { O.toast('Could not copy. Select the address instead.'); } };
+
   /* ---------- illustrations ---------- */
   O.panCard = (ok, num, name) => `<figure class="pan-art"><svg viewBox="0 0 360 232" role="img" aria-label="Sample PAN card${ok ? ', verified' : ''}"><defs>
     <linearGradient id="pc-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f3fb"/><stop offset=".5" stop-color="#b9dcf0"/><stop offset="1" stop-color="#86b9dc"/></linearGradient>
