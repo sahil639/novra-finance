@@ -14,12 +14,9 @@
   .ib-tabs { margin-bottom: 24px; }
   .ib-tabs a { display: inline-flex; align-items: center; gap: 6px; }
   .ib-tabs .cnt { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--accent1); color: var(--on-accent); }
-  .ib-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: end; padding: 36px; border-radius: 28px; min-height: 0; }
+  .ib-hero { padding: 36px; border-radius: 28px; min-height: 0; }
   .ib-hero h2 { font-family: var(--font-display); font-size: 44px; line-height: 48px; letter-spacing: -0.035em; font-weight: var(--weight-medium); }
   .ib-hero h2 em { font-style: normal; color: #7c8e26; }
-  .ib-hstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .ib-hstats > div { padding: 16px; border-radius: 18px; background: rgba(255,255,255,.7); border: 1px solid var(--ink-line); backdrop-filter: blur(8px); }
-  .ib-hstats b { display: block; font-family: var(--font-display); font-size: 26px; letter-spacing: -0.02em; font-weight: var(--weight-medium); margin-top: 4px; }
   .ib-cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
   .ib-cat { text-align: left; padding: 16px; border-radius: 18px; background: var(--surface1); border: 1px solid var(--surface3); display: flex; flex-direction: column; gap: 10px; transition: transform var(--duration), border-color var(--duration); }
   .ib-cat:hover { transform: translateY(-2px); }
@@ -35,8 +32,6 @@
   .ib-ret { font-family: var(--font-display); font-size: 30px; line-height: 32px; letter-spacing: -0.03em; font-weight: var(--weight-medium); }
   .ib-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 0; border-top: 1px solid var(--surface3); border-bottom: 1px solid var(--surface3); }
   .ib-terms b { display: block; font-size: 13px; font-weight: var(--weight-medium); margin-top: 2px; }
-  .ib-prog { height: 6px; border-radius: 999px; background: var(--surface3); overflow: hidden; }
-  .ib-prog i { display: block; height: 100%; background: var(--ink); border-radius: inherit; }
   .ib-deal.is-closed { opacity: .72; }
   .ib-deal.is-closed .ib-band { filter: grayscale(1); }
 
@@ -65,7 +60,6 @@
   .ib-perf .nc-chart { height: 240px; }
 
   @media (max-width: 1180px) {
-    .ib-hero { grid-template-columns: minmax(0, 1fr); }
     .ib-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ib-dp { grid-template-columns: minmax(0, 1fr) 340px; }
@@ -73,9 +67,8 @@
   @media (max-width: 1023px) { .ib-dp { grid-template-columns: minmax(0, 1fr); } .ib-dp-side { position: static; } .ib-mtop { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 767px) {
     .ib-tabs { margin-bottom: 16px; }
-    .ib-hero { padding: 24px 20px; gap: 20px; border-radius: 24px; }
+    .ib-hero { padding: 24px 20px; border-radius: 24px; }
     .ib-hero h2 { font-size: 30px; line-height: 34px; }
-    .ib-hstats { gap: 8px; } .ib-hstats > div { padding: 12px; } .ib-hstats b { font-size: 18px; }
     .ib-cats { display: flex; overflow-x: auto; scrollbar-width: none; margin: 20px -16px 0; padding: 0 16px; }
     .ib-cat { min-width: 150px; flex-shrink: 0; }
     .ib-grid, .ib-icards { grid-template-columns: minmax(0, 1fr); }
@@ -107,7 +100,6 @@
   const tabs = active => `<nav class="nc-tabs ib-tabs"><a class="${active === 'offers' ? 'active' : ''}" href="#">Offerings</a><a class="${active === 'mine' ? 'active' : ''}" href="#mine">My investments ${S.pending.length ? `<span class="cnt">${S.pending.length}</span>` : ''}</a></nav>`;
 
   function dealCard(d) {
-    const funded = d.raised ? Math.round(d.raised * 100) : null;
     return `<article class="nc-card ib-deal ${INV.closed(d) ? 'is-closed' : ''}" data-go="${d.id}" tabindex="0" role="link" aria-label="${esc(d.name)}">
       <div class="ib-band" style="background:${BAND[d.cat]};color:${darkBand(d.cat) ? 'var(--on-ink)' : 'var(--on-accent)'}">
         <span class="nc-pill" style="background:${darkBand(d.cat) ? 'rgba(255,255,255,.14)' : 'rgba(11,11,10,.08)'};color:inherit">${esc(INV.cat(d).label)}</span>${INV.statusPill(d)}
@@ -117,7 +109,7 @@
         <div><b class="t-h5">${esc(d.name)}</b><div class="t-small n2">${esc(d.issuer)}</div></div>
         <div><div class="ib-ret">${esc(INV.retShort(d))}</div><div class="t-caption n2">${esc(INV.retLabel(d))}</div></div>
         <div class="ib-terms"><div><span class="t-caption n3">Term</span><b>${esc(d.term)}</b></div><div><span class="t-caption n3">Minimum</span><b>${INV.fmtMin(d.min)}</b></div><div><span class="t-caption n3">Payouts</span><b>${esc(d.dist)}</b></div></div>
-        ${funded !== null ? `<div class="col gap-6" style="gap:6px"><div class="row between t-caption"><span><b class="n1">${funded}%</b> <span class="n2">funded</span></span><span class="n2">${NC.fmt.compact(d.size)} raise</span></div><div class="ib-prog"><i style="width:${funded}%"></i></div></div>` : `<div class="t-caption n2 row gap-6" style="gap:6px">${icon('check', 14)} Open-ended fund · always open</div>`}
+        ${d.raised ? '' : `<div class="t-caption n2 row gap-6" style="gap:6px">${icon('check', 14)} Open-ended fund · always open</div>`}
         <div class="row between mt-4" style="margin-top:auto"><span class="row gap-4">${INV.kycPill(d)}<span class="nc-pill">${esc(d.chain)}</span></span><span class="nc-link n1">${INV.closed(d) ? 'Join waitlist' : 'View deal'} ${icon('chevronRight', 14)}</span></div>
       </div></article>`;
   }
@@ -130,7 +122,6 @@
     return `${tabs('offers')}
       <section class="nc-card nc-banner ib-hero">
         <div><span class="nc-pill lime">Curated by Novra</span><h2 class="mt-16">Explore and invest in curated <em>real-world assets</em></h2><p class="muted mt-12" style="font-size:16px;line-height:24px;max-width:460px">Start growing wealth by investing in real assets: Treasuries, private credit, funds and pre-IPO companies, settled on-chain.</p></div>
-        <div class="ib-hstats"><div><span class="t-caption muted">Open now</span><b>${deals.filter(d => !INV.closed(d)).length}</b></div><div><span class="t-caption muted">Up to</span><b>11%</b></div><div><span class="t-caption muted">From</span><b>$10</b></div></div>
       </section>
       <div class="ib-cats">${cats.map(c => { const m = INV.CAT[c] || { label: 'All deals', sub: 'Every open offering', icon: 'grid', color: 'var(--surface2)' }; return `<button class="ib-cat ${st.cat === c ? 'active' : ''}" data-cat="${c}"><span class="ic" style="background:${c === 'All' ? 'var(--surface2)' : m.color};color:${c === 'Fixed income' ? 'var(--accent1)' : 'var(--neutral1)'}">${icon(m.icon, 18)}</span><span class="col"><b class="t-label-sm">${esc(m.label)}</b><span class="t-caption n2">${esc(m.sub)}</span></span><span class="t-caption n3">${counts(c)} ${counts(c) === 1 ? 'deal' : 'deals'}</span></button>`; }).join('')}</div>
       <div class="nc-sec-head wrap" style="margin-top:32px"><h2>Open offerings <span class="n3" style="font-weight:400">${open.length}</span></h2>
