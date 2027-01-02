@@ -26,7 +26,7 @@ html.nc-root, html.nc-root body { background: var(--bg-page); color: var(--neutr
 .nc-ticker .tk img { width: 14px; height: 14px; border-radius: 50%; }
 .nc-ticker .tk b { font-weight: var(--weight-medium); }
 .nc-ticker .tk .u { color: var(--tick-up); } .nc-ticker .tk .d { color: var(--tick-down); }
-.nc-ticker .tk-live { color: var(--accent1); font-weight: var(--weight-medium); }
+.nc-ticker .tk-live { width: auto; height: auto; border-radius: 0; background: none; animation: none; color: var(--accent1); font-weight: var(--weight-medium); }
 @keyframes nc-tick { to { transform: translateX(-50%); } }
 
 /* ---------- Brand ---------- */
