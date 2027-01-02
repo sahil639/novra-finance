@@ -389,7 +389,7 @@
         <div class="nc-card sk-mine">
           ${acct.setup ? `<div class="row between"><span class="nc-label">Your stocks</span><a class="nc-link t-caption" href="/concepts/portfolio/a/">Portfolio</a></div>
             <div class="sk-num" style="font-size:32px;line-height:38px">${money(mine, { split: true })}</div>
-            <div class="t-small">${chg(mineChg / (mine - mineChg) * 100)} <span class="n2">${money(mineChg, { sign: true })} today</span></div>
+            <div class="t-small">${chg(mine ? mineChg / (mine - mineChg) * 100 : 0)} <span class="n2">${money(mineChg, { sign: true })} today</span></div>
             <div class="nc-kv" style="border-top:1px solid var(--surface3);margin-top:6px;padding-top:12px"><span>Ondo cash</span><span>${usd(acct.usdc)} USDC</span></div>
             <div class="nc-kv"><span>Open orders</span><span>${acct.orders.length}</span></div>
             <div class="nc-kv"><span>Perp positions</span><span>${acct.positions.length}</span></div>
